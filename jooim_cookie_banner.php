@@ -6,13 +6,13 @@ if (!defined('_PS_VERSION_')) {
 class Jooim_Cookie_Banner extends Module
 {
     private const REPOSITORY = 'https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner';
-    private const KEYS = ['JOO_CB_POLICY', 'JOO_CB_REVISION', 'JOO_CB_INVENTORY', 'JOO_CB_UPDATE'];
+    private const KEYS = ['JOO_CB_POLICY', 'JOO_CB_REVISION', 'JOO_CB_INVENTORY', 'JOO_CB_UPDATE', 'JOO_CB_GOOGLE'];
 
     public function __construct()
     {
         $this->name = 'jooim_cookie_banner';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
@@ -64,16 +64,37 @@ class Jooim_Cookie_Banner extends Module
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
+    public function googleSettings()
+    {
+        $settings = (array) json_decode($this->shopValue('JOO_CB_GOOGLE', '{}'), true);
+        return [
+            'mode' => ($settings['mode'] ?? '') === 'advanced' ? 'advanced' : 'basic',
+            'gtm' => is_string($settings['gtm'] ?? null) && preg_match('/^GTM-[A-Z0-9]+$/D', $settings['gtm']) ? $settings['gtm'] : '',
+            'wait' => min(2000, max(0, (int) ($settings['wait'] ?? 500))),
+            'redaction' => ($settings['redaction'] ?? true) === true,
+            'passthrough' => ($settings['passthrough'] ?? false) === true,
+        ];
+    }
+
     public function hookDisplayHeader()
     {
         $this->context->controller->registerStylesheet('joo-cookie', 'modules/' . $this->name . '/views/css/consent.css', ['media' => 'all', 'priority' => 50]);
         $this->context->controller->registerJavascript('joo-cookie', 'modules/' . $this->name . '/views/js/consent.js', ['position' => 'bottom', 'priority' => 50]);
+        $google = $this->googleSettings();
+        // A synchronous local script prevents footer asset order from racing consent defaults.
+        return '<script src="' . $this->escape($this->_path . 'views/js/consent-core.js?v=' . $this->version)
+            . '" data-joo-shop="' . (int) $this->context->shop->id
+            . '" data-joo-path="' . $this->escape($this->context->shop->getBaseURI())
+            . '" data-joo-revision="' . max(1, (int) $this->shopValue('JOO_CB_REVISION', 1))
+            . '" data-joo-mode="' . $google['mode'] . '" data-joo-gtm="' . $this->escape($google['gtm'])
+            . '" data-joo-wait="' . $google['wait'] . '" data-joo-redaction="' . (int) $google['redaction']
+            . '" data-joo-passthrough="' . (int) $google['passthrough'] . '"></script>';
     }
 
     public function hookDisplayFooter()
     {
         $labels = [];
-        foreach (['title', 'message', 'accept', 'reject', 'save', 'settings', 'withdraw', 'necessary', 'preferences', 'analytics', 'marketing', 'policy', 'close', 'attribution'] as $key) {
+        foreach (['title', 'message', 'accept', 'reject', 'save', 'settings', 'withdraw', 'necessary', 'preferences', 'analytics', 'marketing', 'policy', 'close', 'attribution', 'ad_user_data', 'ad_personalization', 'advanced_notice'] as $key) {
             $labels[$key] = $this->text($key);
         }
         $inventory = json_decode($this->shopValue('JOO_CB_INVENTORY', '{}'), true);
@@ -81,6 +102,7 @@ class Jooim_Cookie_Banner extends Module
         $fallback = (int) Configuration::get('PS_LANG_DEFAULT', null, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
         $this->context->smarty->assign([
             'joo_labels' => $labels,
+            'joo_advanced' => $this->googleSettings()['mode'] === 'advanced',
             'joo_shop' => (int) $this->context->shop->id,
             'joo_path' => $this->context->shop->getBaseURI(),
             'joo_revision' => max(1, (int) $this->shopValue('JOO_CB_REVISION', 1)),
@@ -118,6 +140,16 @@ class Jooim_Cookie_Banner extends Module
                 $inventory = Tools::getValue('joo_inventory', []);
                 $valid = is_string($url) && strlen($url) <= 2048 && filter_var($url, FILTER_VALIDATE_URL) && strtolower((string) parse_url($url, PHP_URL_SCHEME)) === 'https';
                 $valid = $valid && is_scalar($revision) && ctype_digit((string) $revision) && (int) $revision > 0 && (int) $revision <= 2147483647 && is_array($inventory);
+                $mode = Tools::getValue('joo_google_mode', 'basic');
+                $gtm = Tools::getValue('joo_gtm', '');
+                $wait = Tools::getValue('joo_wait', '500');
+                $valid = $valid && in_array($mode, ['basic', 'advanced'], true) && is_string($gtm)
+                    && ($gtm === '' || preg_match('/^GTM-[A-Z0-9]+$/D', $gtm))
+                    && is_scalar($wait) && ctype_digit((string) $wait) && (int) $wait <= 2000
+                    && ($mode !== 'advanced' || Tools::getValue('joo_advanced_confirm') === '1');
+                $google = ['mode' => $mode, 'gtm' => $gtm, 'wait' => (int) $wait,
+                    'redaction' => Tools::getValue('joo_redaction', '1') === '1',
+                    'passthrough' => Tools::getValue('joo_passthrough', '0') === '1'];
                 $clean = [];
                 foreach (Language::getLanguages(false) as $language) {
                     $id = (int) $language['id_lang'];
@@ -129,9 +161,10 @@ class Jooim_Cookie_Banner extends Module
                     }
                 }
                 if (!$valid) {
-                    $output .= $this->displayError('Enter an HTTPS policy URL, a positive revision and valid inventory text.');
+                    $output .= $this->displayError('Invalid settings. Check the HTTPS policy URL, revision, inventory, GTM ID, consent wait and Advanced confirmation.');
                 } else {
-                    $ok = Configuration::updateValue('JOO_CB_POLICY', $url, false, $group, $shop);
+                    $ok = Configuration::updateValue('JOO_CB_GOOGLE', json_encode($google), false, $group, $shop);
+                    $ok = Configuration::updateValue('JOO_CB_POLICY', $url, false, $group, $shop) && $ok;
                     $ok = Configuration::updateValue('JOO_CB_REVISION', (int) $revision, false, $group, $shop) && $ok;
                     $ok = Configuration::updateValue('JOO_CB_INVENTORY', json_encode($clean), false, $group, $shop) && $ok;
                     $output .= $ok ? $this->displayConfirmation('Saved for this shop.') : $this->displayError('Could not save all settings.');
@@ -148,6 +181,15 @@ class Jooim_Cookie_Banner extends Module
             $id = (int) $language['id_lang'];
             $output .= '<p><label>Purposes, vendors, cookie names and lifetimes (' . $e($language['name']) . ')<textarea class="form-control" name="joo_inventory[' . $id . ']" rows="5">' . $e($inventory[$id] ?? '') . '</textarea></label></p>';
         }
+        $google = $this->googleSettings();
+        $output .= '<h3>Google Consent Mode v2</h3><p>Basic blocks Google tags until consent. Advanced allows restricted cookieless Google requests before consent; enable only after reviewing your disclosures and legal basis. Meta and Heureka remain blocked until their category is granted.</p>'
+            . '<label>Google mode <select class="form-control" name="joo_google_mode"><option value="basic"' . ($google['mode'] === 'basic' ? ' selected' : '') . '>Basic (recommended)</option><option value="advanced"' . ($google['mode'] === 'advanced' ? ' selected' : '') . '>Advanced (cookieless measurement)</option></select></label>'
+            . '<p><label><input type="checkbox" name="joo_advanced_confirm" value="1"> I understand and authorize cookieless Google measurement before optional consent when Advanced is selected.</label></p>'
+            . '<label>Optional GTM container ID <input class="form-control" name="joo_gtm" value="' . $e($google['gtm']) . '" placeholder="GTM-XXXXXXX"></label><p>Leave empty for direct gtag/Joobox GA4. With GTM, import gtm/joobox-consent.tpl on Consent Initialization, configure category-specific triggers and remove duplicate Google tags. Do not also install the container in the theme.</p>'
+            . '<label>Consent wait (milliseconds, 0–2000) <input class="form-control" name="joo_wait" type="number" min="0" max="2000" value="' . $google['wait'] . '"></label>'
+            . '<p><label>Ads data redaction <select name="joo_redaction"><option value="1"' . ($google['redaction'] ? ' selected' : '') . '>Enabled</option><option value="0"' . (!$google['redaction'] ? ' selected' : '') . '>Disabled</option></select></label></p>'
+            . '<p><label>URL passthrough <select name="joo_passthrough"><option value="0"' . (!$google['passthrough'] ? ' selected' : '') . '>Disabled (recommended)</option><option value="1"' . ($google['passthrough'] ? ' selected' : '') . '>Enabled</option></select></label></p>'
+            . '<p>Diagnostics: window.JooboxConsent.diagnostics(). Consent schema 2 requires a new choice after upgrading. Do not place tracking scripts before this module in displayHeader.</p>';
         $output .= '<button class="btn btn-primary" name="joo_save" value="1">Save</button></form>';
         $update = (array) json_decode($this->shopValue('JOO_CB_UPDATE', '{}'), true);
         $latest = $update['version'] ?? '';

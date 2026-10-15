@@ -14,5 +14,8 @@
   "attribution": "PrestaShop modul tvrtke",
   "support_button": "Zatraži Joobox podršku",
   "message": "Nužna pohrana omogućuje rad trgovine. Neobavezna ostaje isključena do vašeg odabira. Svrhe i dobavljači navedeni su u pravilima kolačića. Privolu možete odbiti, promijeniti ili povući u bilo kojem trenutku u podnožju.",
-  "support": "Ovaj besplatni GitHub modul pruža se bez pojedinačne tehničke podrške. Instalacija, konfiguracija, testiranje u produkciji, ažuriranja i rješavanje problema dostupni su korisnicima usluge Joobox PrestaShop Cloud ili druge plaćene usluge izričito ugovorene s JOO INTERNET MEDIA LTD."
+  "support": "Ovaj besplatni GitHub modul pruža se bez pojedinačne tehničke podrške. Instalacija, konfiguracija, testiranje u produkciji, ažuriranja i rješavanje problema dostupni su korisnicima usluge Joobox PrestaShop Cloud ili druge plaćene usluge izričito ugovorene s JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Slanje korisničkih podataka Googleu za oglašavanje",
+  "ad_personalization": "Personalizirano oglašavanje Googlea",
+  "advanced_notice": "Google može provoditi ograničeno mjerenje bez kolačića prije vašeg odabira. Neobavezni kolačići ostaju isključeni do privole."
 }

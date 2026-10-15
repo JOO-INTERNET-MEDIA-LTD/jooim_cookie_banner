@@ -2,7 +2,7 @@
 /** Integration contract tests with in-memory PrestaShop stubs. */
 define('_PS_VERSION_', '9.0.0');
 class Module {
-    public $name, $tab, $version, $author, $bootstrap, $need_instance, $ps_versions_compliancy, $context, $displayName, $description;
+    public $name, $tab, $version, $author, $bootstrap, $need_instance, $ps_versions_compliancy, $_path = '/modules/jooim_cookie_banner/', $context, $displayName, $description;
     public function __construct() { $this->context = $GLOBALS['context']; }
     public function install() { return true; }
     public function uninstall() { return true; }
@@ -30,11 +30,16 @@ $GLOBALS['context'] = (object) [
  'shop' => new class { public $id = 1; public $id_shop_group = 1; public function getBaseURI() { return '/shop/'; } },
  'language' => (object) ['iso_code'=>'en','id'=>1],
  'employee' => new class { public $editable = true; public function hasAuthOnShop($id) { return true; } public function can($action,$tab) { return $this->editable; } },
+ 'controller' => new class { public $scripts = []; public function registerStylesheet($a,$b,$c) {} public function registerJavascript($a,$b,$c) { $this->scripts[$a]=$c; } },
  'smarty' => new class { public $assigned; public function assign($values) { $this->assigned=$values; } }
 ];
 require dirname(__DIR__).'/jooim_cookie_banner.php';
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $module = new Jooim_Cookie_Banner();
+check($module->googleSettings()['mode'] === 'basic', 'Default Basic');
+$header = $module->hookDisplayHeader();
+check(strpos($header, 'consent-core.js?v=1.1.0') !== false && strpos($header, ' defer') === false && strpos($header, ' async') === false, 'Synchronous head initialization');
+check(strpos($header, 'data-joo-shop="1"') !== false, 'Head shop context');
 check($module->install(), 'Installation hooks');
 check($GLOBALS['hooks'] === ['displayHeader','displayFooter'], 'Expected hooks');
 $_POST = ['joo_save'=>1,'joo_token'=>'invalid'];
@@ -47,8 +52,19 @@ $_POST['joo_policy']='https://example.org/cookies';
 $_POST['joo_inventory']=[1=>'<script>removed</script>Vendor A: analytics, 30 days',2=>'Slovenský inventár'];
 check(strpos($module->getContent(),'Saved for this shop')!==false,'Valid save');
 check(Configuration::$data[1]['JOO_CB_POLICY']==='https://example.org/cookies','Shop 1 saved');
+$_POST['joo_google_mode']='advanced';
+$module->getContent();
+check($module->googleSettings()['mode']==='basic', 'Advanced requires explicit confirmation');
+$_POST['joo_advanced_confirm']='1';
+$_POST['joo_gtm']='GTM-TEST123';
+$module->getContent();
+check($module->googleSettings()['mode']==='advanced' && $module->googleSettings()['gtm']==='GTM-TEST123', 'Advanced confirmed and scoped settings saved');
+$_POST['joo_gtm']='https://untrusted.invalid';
+$module->getContent();
+check($module->googleSettings()['gtm']==='GTM-TEST123','Invalid container rejected');
 $module->context->shop->id=2;
 $_POST=[];
+check($module->googleSettings()['mode']==='basic' && $module->googleSettings()['gtm']==='', 'No Google configuration leakage');
 check(strpos($module->getContent(),'value="https://example.org/cookies"')===false,'No shop 1 leakage');
 $module->context->shop->id=1;
 $module->hookDisplayFooter();

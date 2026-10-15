@@ -14,5 +14,8 @@
   "attribution": "PrestaShop-module van",
   "support_button": "Joobox-ondersteuning krijgen",
   "message": "Noodzakelijke opslag ondersteunt de winkel. Optionele opslag blijft uit tot uw keuze. Bekijk doelen en aanbieders in het cookiebeleid. U kunt toestemming altijd weigeren, wijzigen of intrekken via de voettekst.",
-  "support": "Deze gratis GitHub-module wordt zonder individuele technische ondersteuning aangeboden. Installatie, configuratie, productietests, updates en probleemoplossing zijn beschikbaar voor klanten van Joobox PrestaShop Cloud of een andere betaalde dienst die uitdrukkelijk met JOO INTERNET MEDIA LTD is overeengekomen."
+  "support": "Deze gratis GitHub-module wordt zonder individuele technische ondersteuning aangeboden. Installatie, configuratie, productietests, updates en probleemoplossing zijn beschikbaar voor klanten van Joobox PrestaShop Cloud of een andere betaalde dienst die uitdrukkelijk met JOO INTERNET MEDIA LTD is overeengekomen.",
+  "ad_user_data": "Gebruikersgegevens voor advertenties naar Google sturen",
+  "ad_personalization": "Gepersonaliseerde advertenties van Google",
+  "advanced_notice": "Google kan vóór uw keuze beperkte metingen zonder cookies uitvoeren. Optionele cookies blijven uit totdat u toestemming geeft."
 }

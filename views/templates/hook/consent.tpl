@@ -7,6 +7,7 @@
   <section id="joo-banner" aria-label="{$joo_labels.title|escape:'htmlall':'UTF-8'}" hidden>
     <h2>{$joo_labels.title|escape:'htmlall':'UTF-8'}</h2>
     <p>{$joo_labels.message|escape:'htmlall':'UTF-8'}</p>
+    {if $joo_advanced}<p>{$joo_labels.advanced_notice|escape:'htmlall':'UTF-8'}</p>{/if}
     <button type="button" data-joo="reject">{$joo_labels.reject|escape:'htmlall':'UTF-8'}</button>
     <button type="button" data-joo="accept">{$joo_labels.accept|escape:'htmlall':'UTF-8'}</button>
     <button type="button" data-joo="open">{$joo_labels.settings|escape:'htmlall':'UTF-8'}</button>
@@ -14,10 +15,11 @@
   <dialog id="joo-dialog" aria-labelledby="joo-title">
     <h2 id="joo-title">{$joo_labels.title|escape:'htmlall':'UTF-8'}</h2>
     <p>{$joo_labels.message|escape:'htmlall':'UTF-8'}</p>
+    {if $joo_advanced}<p>{$joo_labels.advanced_notice|escape:'htmlall':'UTF-8'}</p>{/if}
     {if $joo_policy}<p><a href="{$joo_policy|escape:'htmlall':'UTF-8'}">{$joo_labels.policy|escape:'htmlall':'UTF-8'}</a></p>{/if}
     <p class="joo-inventory">{$joo_inventory|escape:'htmlall':'UTF-8'}</p>
     <p><label><input type="checkbox" checked disabled> {$joo_labels.necessary|escape:'htmlall':'UTF-8'}</label></p>
-    {foreach ['preferences', 'analytics', 'marketing'] as $category}
+    {foreach ['preferences', 'analytics', 'marketing', 'ad_user_data', 'ad_personalization'] as $category}
     <p><label><input type="checkbox" data-category="{$category|escape:'htmlall':'UTF-8'}"> {$joo_labels[$category]|escape:'htmlall':'UTF-8'}</label></p>
     {/foreach}
     <button type="button" data-joo="reject">{$joo_labels.reject|escape:'htmlall':'UTF-8'}</button>
@@ -25,5 +27,6 @@
     <button type="button" data-joo="save">{$joo_labels.save|escape:'htmlall':'UTF-8'}</button>
     <button type="button" data-joo="close">{$joo_labels.close|escape:'htmlall':'UTF-8'}</button>
   </dialog>
-  <noscript><p>{$joo_labels.message|escape:'htmlall':'UTF-8'}</p>{if $joo_policy}<a href="{$joo_policy|escape:'htmlall':'UTF-8'}">{$joo_labels.policy|escape:'htmlall':'UTF-8'}</a>{/if}</noscript>
+  <noscript><p>{$joo_labels.message|escape:'htmlall':'UTF-8'}</p>
+    {if $joo_advanced}<p>{$joo_labels.advanced_notice|escape:'htmlall':'UTF-8'}</p>{/if}{if $joo_policy}<a href="{$joo_policy|escape:'htmlall':'UTF-8'}">{$joo_labels.policy|escape:'htmlall':'UTF-8'}</a>{/if}</noscript>
 </div>

@@ -14,5 +14,8 @@
   "attribution": "PrestaShop-modul készítője",
   "support_button": "Joobox-támogatás kérése",
   "message": "A szükséges tárolás biztosítja az áruház működését. Az opcionális tárolás a választásig kikapcsolva marad. A célok és szolgáltatók a sütiszabályzatban találhatók. A hozzájárulás bármikor elutasítható, módosítható vagy visszavonható a láblécben.",
-  "support": "Ez az ingyenes GitHub-modul egyéni technikai támogatás nélkül érhető el. A telepítés, konfigurálás, éles környezetben végzett tesztelés, frissítés és hibaelhárítás a Joobox PrestaShop Cloud vagy a JOO INTERNET MEDIA LTD-vel kifejezetten megállapodott más fizetős szolgáltatás ügyfelei számára érhető el."
+  "support": "Ez az ingyenes GitHub-modul egyéni technikai támogatás nélkül érhető el. A telepítés, konfigurálás, éles környezetben végzett tesztelés, frissítés és hibaelhárítás a Joobox PrestaShop Cloud vagy a JOO INTERNET MEDIA LTD-vel kifejezetten megállapodott más fizetős szolgáltatás ügyfelei számára érhető el.",
+  "ad_user_data": "Felhasználói adatok küldése a Google-nak hirdetéshez",
+  "ad_personalization": "Személyre szabott Google-hirdetések",
+  "advanced_notice": "A Google korlátozott mérést végezhet sütik nélkül a választás előtt. Az opcionális sütik a hozzájárulásig kikapcsolva maradnak."
 }

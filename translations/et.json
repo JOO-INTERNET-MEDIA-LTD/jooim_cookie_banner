@@ -14,5 +14,8 @@
   "attribution": "PrestaShopi mooduli autor",
   "support_button": "Hangi Jooboxi tuge",
   "message": "Vajalik salvestamine toetab poodi. Valikuline salvestamine on kuni teie valikuni välja lülitatud. Eesmärgid ja pakkujad on küpsisepoliitikas. Saate nõusolekust keelduda, seda muuta või tagasi võtta igal ajal jaluses.",
-  "support": "See tasuta GitHubi moodul on saadaval ilma individuaalse tehnilise toeta. Paigaldamine, seadistamine, tootmiskeskkonnas testimine, uuendused ja tõrkeotsing on saadaval Joobox PrestaShop Cloudi või muu JOO INTERNET MEDIA LTD-ga sõnaselgelt kokkulepitud tasulise teenuse klientidele."
+  "support": "See tasuta GitHubi moodul on saadaval ilma individuaalse tehnilise toeta. Paigaldamine, seadistamine, tootmiskeskkonnas testimine, uuendused ja tõrkeotsing on saadaval Joobox PrestaShop Cloudi või muu JOO INTERNET MEDIA LTD-ga sõnaselgelt kokkulepitud tasulise teenuse klientidele.",
+  "ad_user_data": "Kasutajaandmete saatmine Google’ile reklaami jaoks",
+  "ad_personalization": "Google’i isikupärastatud reklaam",
+  "advanced_notice": "Google võib enne teie valikut teha piiratud mõõtmist ilma küpsisteta. Valikulised küpsised on kuni nõusolekuni välja lülitatud."
 }

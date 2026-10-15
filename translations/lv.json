@@ -14,5 +14,8 @@
   "attribution": "PrestaShop modulis no",
   "support_button": "Saņemt Joobox atbalstu",
   "message": "Nepieciešamā glabāšana nodrošina veikala darbību. Neobligātā paliek izslēgta līdz jūsu izvēlei. Mērķi un piegādātāji ir sīkdatņu politikā. Piekrišanu var noraidīt, mainīt vai atsaukt jebkurā laikā kājenē.",
-  "support": "Šis bezmaksas GitHub modulis tiek nodrošināts bez individuāla tehniskā atbalsta. Instalēšana, konfigurēšana, testēšana produkcijā, atjauninājumi un problēmu risināšana ir pieejama Joobox PrestaShop Cloud vai cita maksas pakalpojuma klientiem, kas skaidri saskaņots ar JOO INTERNET MEDIA LTD."
+  "support": "Šis bezmaksas GitHub modulis tiek nodrošināts bez individuāla tehniskā atbalsta. Instalēšana, konfigurēšana, testēšana produkcijā, atjauninājumi un problēmu risināšana ir pieejama Joobox PrestaShop Cloud vai cita maksas pakalpojuma klientiem, kas skaidri saskaņots ar JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Lietotāju datu nosūtīšana Google reklāmas nolūkiem",
+  "ad_personalization": "Google personalizētā reklāma",
+  "advanced_notice": "Google var veikt ierobežotus mērījumus bez sīkdatnēm pirms jūsu izvēles. Neobligātās sīkdatnes paliek izslēgtas līdz piekrišanai."
 }

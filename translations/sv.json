@@ -14,5 +14,8 @@
   "attribution": "PrestaShop-modul från",
   "support_button": "Få Joobox-support",
   "message": "Nödvändig lagring stöder butiken. Valfri lagring är avstängd tills du väljer. Läs om ändamål och leverantörer i cookiepolicyn. Du kan när som helst avvisa, ändra eller återkalla samtycke i sidfoten.",
-  "support": "Denna kostnadsfria GitHub-modul tillhandahålls utan individuell teknisk support. Installation, konfiguration, produktionstestning, uppdateringar och felsökning är tillgängliga för kunder till Joobox PrestaShop Cloud eller annan betaltjänst som uttryckligen avtalats med JOO INTERNET MEDIA LTD."
+  "support": "Denna kostnadsfria GitHub-modul tillhandahålls utan individuell teknisk support. Installation, konfiguration, produktionstestning, uppdateringar och felsökning är tillgängliga för kunder till Joobox PrestaShop Cloud eller annan betaltjänst som uttryckligen avtalats med JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Skicka användardata till Google för annonsering",
+  "ad_personalization": "Anpassad annonsering från Google",
+  "advanced_notice": "Google kan utföra begränsad mätning utan cookies före ditt val. Valfria cookies förblir avstängda tills du samtycker."
 }

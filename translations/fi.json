@@ -14,5 +14,8 @@
   "attribution": "PrestaShop-moduulin tekijä",
   "support_button": "Hanki Joobox-tukea",
   "message": "Välttämätön tallennus tukee kauppaa. Valinnainen tallennus on pois käytöstä valintaasi asti. Lue tarkoitukset ja toimittajat evästekäytännöstä. Voit milloin tahansa hylätä, muuttaa tai peruuttaa suostumuksen alatunnisteesta.",
-  "support": "Tämä ilmainen GitHub-moduuli toimitetaan ilman henkilökohtaista teknistä tukea. Asennus, määritys, tuotantotestaus, päivitykset ja vianmääritys ovat saatavilla Joobox PrestaShop Cloudin tai muun JOO INTERNET MEDIA LTD:n kanssa nimenomaisesti sovitun maksullisen palvelun asiakkaille."
+  "support": "Tämä ilmainen GitHub-moduuli toimitetaan ilman henkilökohtaista teknistä tukea. Asennus, määritys, tuotantotestaus, päivitykset ja vianmääritys ovat saatavilla Joobox PrestaShop Cloudin tai muun JOO INTERNET MEDIA LTD:n kanssa nimenomaisesti sovitun maksullisen palvelun asiakkaille.",
+  "ad_user_data": "Lähetä käyttäjätietoja Googlelle mainontaa varten",
+  "ad_personalization": "Googlen personoitu mainonta",
+  "advanced_notice": "Google voi tehdä rajoitettua mittausta ilman evästeitä ennen valintaasi. Valinnaiset evästeet pysyvät pois käytöstä suostumukseesi asti."
 }
