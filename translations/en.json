@@ -14,5 +14,8 @@
   "close": "Close without saving",
   "attribution": "PrestaShop module by",
   "support_button": "Get Joobox support",
-  "support": "This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD."
+  "support": "This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Send advertising user data to Google",
+  "ad_personalization": "Personalized advertising by Google",
+  "advanced_notice": "Google may use restricted measurement without cookies before you choose. Optional cookies remain disabled until you consent."
 }

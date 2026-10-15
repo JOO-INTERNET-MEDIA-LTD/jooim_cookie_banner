@@ -14,5 +14,8 @@
   "attribution": "PrestaShop modulis iš",
   "support_button": "Gauti Joobox pagalbą",
   "message": "Būtinas saugojimas užtikrina parduotuvės veikimą. Nebūtinas lieka išjungtas iki jūsų pasirinkimo. Tikslai ir tiekėjai aprašyti slapukų politikoje. Sutikimą galite atmesti, pakeisti ar atšaukti bet kada poraštėje.",
-  "support": "Šis nemokamas GitHub modulis teikiamas be individualios techninės pagalbos. Diegimas, konfigūravimas, bandymai gamybinėje aplinkoje, atnaujinimai ir trikčių šalinimas prieinami Joobox PrestaShop Cloud arba kitos mokamos paslaugos, aiškiai suderintos su JOO INTERNET MEDIA LTD, klientams."
+  "support": "Šis nemokamas GitHub modulis teikiamas be individualios techninės pagalbos. Diegimas, konfigūravimas, bandymai gamybinėje aplinkoje, atnaujinimai ir trikčių šalinimas prieinami Joobox PrestaShop Cloud arba kitos mokamos paslaugos, aiškiai suderintos su JOO INTERNET MEDIA LTD, klientams.",
+  "ad_user_data": "Naudotojų duomenų siuntimas Google reklamos tikslais",
+  "ad_personalization": "Google suasmeninta reklama",
+  "advanced_notice": "Google gali atlikti ribotą matavimą be slapukų prieš jūsų pasirinkimą. Nebūtini slapukai lieka išjungti iki sutikimo."
 }

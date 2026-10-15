@@ -7,8 +7,8 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 version = re.search(r"\$this->version = '([0-9.]+)'", (root/'jooim_cookie_banner.php').read_text()).group(1)
 files = [root/name for name in ['jooim_cookie_banner.php','index.php','README.md','LICENSE','config.xml']]
-for directory in ['views', 'translations']:
-    files.extend(p for p in (root/directory).rglob('*') if p.is_file() and p.suffix in ['.php','.tpl','.css','.js','.json'])
+for directory in ['views', 'translations', 'gtm', 'upgrade']:
+    files.extend(p for p in (root/directory).rglob('*') if p.is_file() and p.suffix in ['.php','.tpl','.css','.js','.json','.md'])
 dist = root/'dist'
 dist.mkdir(exist_ok=True)
 archive = dist/('jooim_cookie_banner-'+version+'.zip')

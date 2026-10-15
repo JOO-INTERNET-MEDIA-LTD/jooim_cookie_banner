@@ -14,5 +14,8 @@
   "attribution": "Módulo PrestaShop por",
   "support_button": "Obter suporte Joobox",
   "message": "O armazenamento necessário permite o funcionamento da loja. O opcional fica desativado até à sua escolha. Consulte finalidades e fornecedores na política de cookies. Pode recusar, alterar ou retirar o consentimento a qualquer momento no rodapé.",
-  "support": "Este módulo GitHub gratuito é fornecido sem suporte técnico individual. A instalação, configuração, testes em produção, atualizações e resolução de problemas estão disponíveis para clientes do Joobox PrestaShop Cloud ou de outro serviço pago expressamente acordado com a JOO INTERNET MEDIA LTD."
+  "support": "Este módulo GitHub gratuito é fornecido sem suporte técnico individual. A instalação, configuração, testes em produção, atualizações e resolução de problemas estão disponíveis para clientes do Joobox PrestaShop Cloud ou de outro serviço pago expressamente acordado com a JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Enviar dados do utilizador à Google para publicidade",
+  "ad_personalization": "Publicidade personalizada da Google",
+  "advanced_notice": "A Google pode efetuar medições limitadas sem cookies antes da sua escolha. Os cookies opcionais permanecem desativados sem consentimento."
 }

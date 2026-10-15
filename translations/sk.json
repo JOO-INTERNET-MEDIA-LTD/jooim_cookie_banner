@@ -14,5 +14,8 @@
   "attribution": "PrestaShop modul od",
   "support_button": "Získať Joobox podporu",
   "message": "Nevyhnutné úložisko zabezpečuje chod obchodu. Voliteľné úložisko zostáva vypnuté do vašej voľby. Účely a dodávateľov nájdete v zásadách cookies. Súhlas môžete kedykoľvek odmietnuť, zmeniť alebo odvolať v pätičke.",
-  "support": "Tento bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné pre zákazníkov služby Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej so spoločnosťou JOO INTERNET MEDIA LTD."
+  "support": "Tento bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné pre zákazníkov služby Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej so spoločnosťou JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Odosielať údaje používateľov Googlu na reklamné účely",
+  "ad_personalization": "Personalizovaná reklama Google",
+  "advanced_notice": "Google môže pred vašou voľbou vykonávať obmedzené meranie bez cookies. Voliteľné cookies zostávajú vypnuté do udelenia súhlasu."
 }

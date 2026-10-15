@@ -93,3 +93,5 @@ for locale, row in rows.items():
     data = dict(zip(keys, values))
     data.update(message=messages[locale], support=support[locale])
     (root / 'translations' / (locale+'.json')).write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+# Preserve the additional Google-specific purpose labels when rebuilding catalogs.
+exec((root / 'tools/google-labels.py').read_text())

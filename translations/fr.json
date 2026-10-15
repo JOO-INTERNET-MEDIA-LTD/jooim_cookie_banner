@@ -14,5 +14,8 @@
   "attribution": "Module PrestaShop par",
   "support_button": "Obtenir le support Joobox",
   "message": "Le stockage nécessaire permet le fonctionnement de la boutique. Le stockage facultatif reste désactivé jusqu’à votre choix. Consultez les finalités et fournisseurs dans la politique des cookies. Vous pouvez refuser, modifier ou retirer votre consentement à tout moment dans le pied de page.",
-  "support": "Ce module GitHub gratuit est fourni sans assistance technique individuelle. L’installation, la configuration, les tests en production, les mises à jour et le dépannage sont disponibles pour les clients de Joobox PrestaShop Cloud ou d’un autre service payant expressément convenu avec JOO INTERNET MEDIA LTD."
+  "support": "Ce module GitHub gratuit est fourni sans assistance technique individuelle. L’installation, la configuration, les tests en production, les mises à jour et le dépannage sont disponibles pour les clients de Joobox PrestaShop Cloud ou d’un autre service payant expressément convenu avec JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Envoyer des données utilisateur publicitaires à Google",
+  "ad_personalization": "Publicité personnalisée par Google",
+  "advanced_notice": "Google peut effectuer des mesures limitées sans cookies avant votre choix. Les cookies facultatifs restent désactivés sans votre consentement."
 }

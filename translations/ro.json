@@ -14,5 +14,8 @@
   "attribution": "Modul PrestaShop de la",
   "support_button": "Obține asistență Joobox",
   "message": "Stocarea necesară susține magazinul. Stocarea opțională rămâne oprită până alegi. Consultă scopurile și furnizorii în politica de cookie-uri. Poți refuza, modifica sau retrage consimțământul oricând din subsolul paginii.",
-  "support": "Acest modul GitHub gratuit este oferit fără asistență tehnică individuală. Instalarea, configurarea, testarea în producție, actualizările și depanarea sunt disponibile clienților Joobox PrestaShop Cloud sau ai altui serviciu plătit convenit expres cu JOO INTERNET MEDIA LTD."
+  "support": "Acest modul GitHub gratuit este oferit fără asistență tehnică individuală. Instalarea, configurarea, testarea în producție, actualizările și depanarea sunt disponibile clienților Joobox PrestaShop Cloud sau ai altui serviciu plătit convenit expres cu JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Trimiterea datelor utilizatorului către Google pentru publicitate",
+  "ad_personalization": "Publicitate personalizată Google",
+  "advanced_notice": "Google poate efectua măsurători limitate fără cookie-uri înainte de alegerea ta. Cookie-urile opționale rămân oprite până la consimțământ."
 }

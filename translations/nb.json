@@ -14,5 +14,8 @@
   "attribution": "PrestaShop-modul fra",
   "support_button": "Få Joobox-støtte",
   "message": "Nødvendig lagring støtter butikken. Valgfri lagring er avslått til du velger. Se formål og leverandører i retningslinjene. Du kan alltid avslå, endre eller trekke tilbake samtykket i bunnteksten.",
-  "support": "Denne gratis GitHub-modulen leveres uten individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstesting, oppdateringer og feilsøking er tilgjengelig for kunder av Joobox PrestaShop Cloud eller en annen betalt tjeneste uttrykkelig avtalt med JOO INTERNET MEDIA LTD."
+  "support": "Denne gratis GitHub-modulen leveres uten individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstesting, oppdateringer og feilsøking er tilgjengelig for kunder av Joobox PrestaShop Cloud eller en annen betalt tjeneste uttrykkelig avtalt med JOO INTERNET MEDIA LTD.",
+  "ad_user_data": "Send brukerdata til Google for annonsering",
+  "ad_personalization": "Personlig tilpasset annonsering fra Google",
+  "advanced_notice": "Google kan utføre begrenset måling uten informasjonskapsler før du velger. Valgfrie informasjonskapsler er avslått til du samtykker."
 }
