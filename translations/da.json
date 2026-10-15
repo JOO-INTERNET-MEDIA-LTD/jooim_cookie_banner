@@ -1,0 +1,18 @@
+{
+  "title": "Dine cookievalg",
+  "accept": "Acceptér alle",
+  "reject": "Afvis valgfrie",
+  "save": "Gem valg",
+  "settings": "Cookieindstillinger",
+  "withdraw": "Træk samtykke tilbage",
+  "necessary": "Nødvendige — altid aktive",
+  "preferences": "Præferencer",
+  "analytics": "Statistik",
+  "marketing": "Marketing",
+  "policy": "Cookiepolitik og leverandører",
+  "close": "Luk uden at gemme",
+  "attribution": "PrestaShop-modul fra",
+  "support_button": "Få Joobox-support",
+  "message": "Nødvendig lagring understøtter butikken. Valgfri lagring er slået fra indtil dit valg. Se formål og leverandører i cookiepolitikken. Du kan altid afvise, ændre eller trække samtykke tilbage i sidefoden.",
+  "support": "Dette gratis GitHub-modul leveres uden individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er tilgængelige for kunder hos Joobox PrestaShop Cloud eller en anden betalt tjeneste, der udtrykkeligt er aftalt med JOO INTERNET MEDIA LTD."
+}

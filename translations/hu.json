@@ -1,0 +1,18 @@
+{
+  "title": "Sütibeállítások",
+  "accept": "Összes elfogadása",
+  "reject": "Opcionálisak elutasítása",
+  "save": "Választások mentése",
+  "settings": "Sütibeállítások",
+  "withdraw": "Hozzájárulás visszavonása",
+  "necessary": "Szükséges — mindig aktív",
+  "preferences": "Beállítások",
+  "analytics": "Analitika",
+  "marketing": "Marketing",
+  "policy": "Sütiszabályzat és szolgáltatók",
+  "close": "Bezárás mentés nélkül",
+  "attribution": "PrestaShop-modul készítője",
+  "support_button": "Joobox-támogatás kérése",
+  "message": "A szükséges tárolás biztosítja az áruház működését. Az opcionális tárolás a választásig kikapcsolva marad. A célok és szolgáltatók a sütiszabályzatban találhatók. A hozzájárulás bármikor elutasítható, módosítható vagy visszavonható a láblécben.",
+  "support": "Ez az ingyenes GitHub-modul egyéni technikai támogatás nélkül érhető el. A telepítés, konfigurálás, éles környezetben végzett tesztelés, frissítés és hibaelhárítás a Joobox PrestaShop Cloud vagy a JOO INTERNET MEDIA LTD-vel kifejezetten megállapodott más fizetős szolgáltatás ügyfelei számára érhető el."
+}

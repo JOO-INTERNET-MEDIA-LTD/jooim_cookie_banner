@@ -1,0 +1,18 @@
+{
+  "title": "Jūsu sīkdatņu izvēle",
+  "accept": "Pieņemt visas",
+  "reject": "Noraidīt neobligātās",
+  "save": "Saglabāt izvēli",
+  "settings": "Sīkdatņu iestatījumi",
+  "withdraw": "Atsaukt piekrišanu",
+  "necessary": "Nepieciešamās — vienmēr aktīvas",
+  "preferences": "Preferences",
+  "analytics": "Analītika",
+  "marketing": "Mārketings",
+  "policy": "Sīkdatņu politika un piegādātāji",
+  "close": "Aizvērt nesaglabājot",
+  "attribution": "PrestaShop modulis no",
+  "support_button": "Saņemt Joobox atbalstu",
+  "message": "Nepieciešamā glabāšana nodrošina veikala darbību. Neobligātā paliek izslēgta līdz jūsu izvēlei. Mērķi un piegādātāji ir sīkdatņu politikā. Piekrišanu var noraidīt, mainīt vai atsaukt jebkurā laikā kājenē.",
+  "support": "Šis bezmaksas GitHub modulis tiek nodrošināts bez individuāla tehniskā atbalsta. Instalēšana, konfigurēšana, testēšana produkcijā, atjauninājumi un problēmu risināšana ir pieejama Joobox PrestaShop Cloud vai cita maksas pakalpojuma klientiem, kas skaidri saskaņots ar JOO INTERNET MEDIA LTD."
+}

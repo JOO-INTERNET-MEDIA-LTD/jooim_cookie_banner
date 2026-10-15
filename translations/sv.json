@@ -1,0 +1,18 @@
+{
+  "title": "Dina cookieval",
+  "accept": "Acceptera alla",
+  "reject": "Avvisa valfria",
+  "save": "Spara val",
+  "settings": "Cookieinställningar",
+  "withdraw": "Återkalla samtycke",
+  "necessary": "Nödvändiga — alltid aktiva",
+  "preferences": "Inställningar",
+  "analytics": "Statistik",
+  "marketing": "Marknadsföring",
+  "policy": "Cookiepolicy och leverantörer",
+  "close": "Stäng utan att spara",
+  "attribution": "PrestaShop-modul från",
+  "support_button": "Få Joobox-support",
+  "message": "Nödvändig lagring stöder butiken. Valfri lagring är avstängd tills du väljer. Läs om ändamål och leverantörer i cookiepolicyn. Du kan när som helst avvisa, ändra eller återkalla samtycke i sidfoten.",
+  "support": "Denna kostnadsfria GitHub-modul tillhandahålls utan individuell teknisk support. Installation, konfiguration, produktionstestning, uppdateringar och felsökning är tillgängliga för kunder till Joobox PrestaShop Cloud eller annan betaltjänst som uttryckligen avtalats med JOO INTERNET MEDIA LTD."
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Tus preferencias de cookies",
+  "accept": "Aceptar todas",
+  "reject": "Rechazar opcionales",
+  "save": "Guardar preferencias",
+  "settings": "Configuración de cookies",
+  "withdraw": "Retirar el consentimiento",
+  "necessary": "Necesarias — siempre activas",
+  "preferences": "Preferencias",
+  "analytics": "Analítica",
+  "marketing": "Marketing",
+  "policy": "Política de cookies y proveedores",
+  "close": "Cerrar sin guardar",
+  "attribution": "Módulo PrestaShop de",
+  "support_button": "Obtener soporte Joobox",
+  "message": "El almacenamiento necesario permite el funcionamiento de la tienda. El opcional permanece desactivado hasta que elijas. Consulta los fines y proveedores en la política de cookies. Puedes rechazar, cambiar o retirar tu consentimiento en cualquier momento desde el pie de página.",
+  "support": "Este módulo gratuito de GitHub se ofrece sin soporte técnico individual. La instalación, configuración, pruebas en producción, actualizaciones y resolución de problemas están disponibles para clientes de Joobox PrestaShop Cloud u otro servicio de pago acordado expresamente con JOO INTERNET MEDIA LTD."
+}

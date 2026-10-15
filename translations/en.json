@@ -1,0 +1,18 @@
+{
+  "title": "Your cookie choices",
+  "message": "Necessary storage supports the shop. Optional storage stays off until you choose. Review purposes and vendors in the cookie policy. You can refuse, change or withdraw consent at any time using the footer controls.",
+  "accept": "Accept all",
+  "reject": "Reject optional",
+  "save": "Save choices",
+  "settings": "Cookie settings",
+  "withdraw": "Withdraw cookie consent",
+  "necessary": "Necessary — always active",
+  "preferences": "Preferences",
+  "analytics": "Analytics",
+  "marketing": "Marketing",
+  "policy": "Cookie policy and vendors",
+  "close": "Close without saving",
+  "attribution": "PrestaShop module by",
+  "support_button": "Get Joobox support",
+  "support": "This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD."
+}

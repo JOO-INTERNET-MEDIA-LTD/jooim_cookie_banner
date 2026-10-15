@@ -1,0 +1,18 @@
+{
+  "title": "Vaše voľby cookies",
+  "accept": "Prijať všetky",
+  "reject": "Odmietnuť voliteľné",
+  "save": "Uložiť voľby",
+  "settings": "Nastavenia cookies",
+  "withdraw": "Odvolať súhlas",
+  "necessary": "Nevyhnutné — vždy aktívne",
+  "preferences": "Predvoľby",
+  "analytics": "Analytika",
+  "marketing": "Marketing",
+  "policy": "Zásady cookies a dodávatelia",
+  "close": "Zavrieť bez uloženia",
+  "attribution": "PrestaShop modul od",
+  "support_button": "Získať Joobox podporu",
+  "message": "Nevyhnutné úložisko zabezpečuje chod obchodu. Voliteľné úložisko zostáva vypnuté do vašej voľby. Účely a dodávateľov nájdete v zásadách cookies. Súhlas môžete kedykoľvek odmietnuť, zmeniť alebo odvolať v pätičke.",
+  "support": "Tento bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné pre zákazníkov služby Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej so spoločnosťou JOO INTERNET MEDIA LTD."
+}
