@@ -1,0 +1,18 @@
+{
+  "title": "Vaš odabir kolačića",
+  "accept": "Prihvati sve",
+  "reject": "Odbij neobavezne",
+  "save": "Spremi odabir",
+  "settings": "Postavke kolačića",
+  "withdraw": "Povuci privolu",
+  "necessary": "Nužni — uvijek aktivni",
+  "preferences": "Postavke",
+  "analytics": "Analitika",
+  "marketing": "Marketing",
+  "policy": "Pravila kolačića i dobavljači",
+  "close": "Zatvori bez spremanja",
+  "attribution": "PrestaShop modul tvrtke",
+  "support_button": "Zatraži Joobox podršku",
+  "message": "Nužna pohrana omogućuje rad trgovine. Neobavezna ostaje isključena do vašeg odabira. Svrhe i dobavljači navedeni su u pravilima kolačića. Privolu možete odbiti, promijeniti ili povući u bilo kojem trenutku u podnožju.",
+  "support": "Ovaj besplatni GitHub modul pruža se bez pojedinačne tehničke podrške. Instalacija, konfiguracija, testiranje u produkciji, ažuriranja i rješavanje problema dostupni su korisnicima usluge Joobox PrestaShop Cloud ili druge plaćene usluge izričito ugovorene s JOO INTERNET MEDIA LTD."
+}

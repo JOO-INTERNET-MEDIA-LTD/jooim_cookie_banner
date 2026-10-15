@@ -1,0 +1,18 @@
+{
+  "title": "Vos choix de cookies",
+  "accept": "Tout accepter",
+  "reject": "Refuser les cookies facultatifs",
+  "save": "Enregistrer mes choix",
+  "settings": "Paramètres des cookies",
+  "withdraw": "Retirer le consentement",
+  "necessary": "Nécessaires — toujours actifs",
+  "preferences": "Préférences",
+  "analytics": "Statistiques",
+  "marketing": "Marketing",
+  "policy": "Politique des cookies et fournisseurs",
+  "close": "Fermer sans enregistrer",
+  "attribution": "Module PrestaShop par",
+  "support_button": "Obtenir le support Joobox",
+  "message": "Le stockage nécessaire permet le fonctionnement de la boutique. Le stockage facultatif reste désactivé jusqu’à votre choix. Consultez les finalités et fournisseurs dans la politique des cookies. Vous pouvez refuser, modifier ou retirer votre consentement à tout moment dans le pied de page.",
+  "support": "Ce module GitHub gratuit est fourni sans assistance technique individuelle. L’installation, la configuration, les tests en production, les mises à jour et le dépannage sont disponibles pour les clients de Joobox PrestaShop Cloud ou d’un autre service payant expressément convenu avec JOO INTERNET MEDIA LTD."
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Jūsų slapukų pasirinkimai",
+  "accept": "Priimti visus",
+  "reject": "Atmesti nebūtinus",
+  "save": "Išsaugoti pasirinkimus",
+  "settings": "Slapukų nustatymai",
+  "withdraw": "Atšaukti sutikimą",
+  "necessary": "Būtini — visada aktyvūs",
+  "preferences": "Nuostatos",
+  "analytics": "Analitika",
+  "marketing": "Rinkodara",
+  "policy": "Slapukų politika ir tiekėjai",
+  "close": "Uždaryti neišsaugant",
+  "attribution": "PrestaShop modulis iš",
+  "support_button": "Gauti Joobox pagalbą",
+  "message": "Būtinas saugojimas užtikrina parduotuvės veikimą. Nebūtinas lieka išjungtas iki jūsų pasirinkimo. Tikslai ir tiekėjai aprašyti slapukų politikoje. Sutikimą galite atmesti, pakeisti ar atšaukti bet kada poraštėje.",
+  "support": "Šis nemokamas GitHub modulis teikiamas be individualios techninės pagalbos. Diegimas, konfigūravimas, bandymai gamybinėje aplinkoje, atnaujinimai ir trikčių šalinimas prieinami Joobox PrestaShop Cloud arba kitos mokamos paslaugos, aiškiai suderintos su JOO INTERNET MEDIA LTD, klientams."
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Evästevalintasi",
+  "accept": "Hyväksy kaikki",
+  "reject": "Hylkää valinnaiset",
+  "save": "Tallenna valinnat",
+  "settings": "Evästeasetukset",
+  "withdraw": "Peruuta suostumus",
+  "necessary": "Välttämättömät — aina käytössä",
+  "preferences": "Asetukset",
+  "analytics": "Analytiikka",
+  "marketing": "Markkinointi",
+  "policy": "Evästekäytäntö ja toimittajat",
+  "close": "Sulje tallentamatta",
+  "attribution": "PrestaShop-moduulin tekijä",
+  "support_button": "Hanki Joobox-tukea",
+  "message": "Välttämätön tallennus tukee kauppaa. Valinnainen tallennus on pois käytöstä valintaasi asti. Lue tarkoitukset ja toimittajat evästekäytännöstä. Voit milloin tahansa hylätä, muuttaa tai peruuttaa suostumuksen alatunnisteesta.",
+  "support": "Tämä ilmainen GitHub-moduuli toimitetaan ilman henkilökohtaista teknistä tukea. Asennus, määritys, tuotantotestaus, päivitykset ja vianmääritys ovat saatavilla Joobox PrestaShop Cloudin tai muun JOO INTERNET MEDIA LTD:n kanssa nimenomaisesti sovitun maksullisen palvelun asiakkaille."
+}
