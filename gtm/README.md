@@ -6,6 +6,8 @@ Create Templates → Tag Templates → New → menu → Import and select `joobo
 - Accesses global variables: read `JooboxConsent.settings` and `JooboxConsent.version`; execute `JooboxConsent.onGoogleConsent`.
 - Writes data layer (`write_data_layer`): allow only `ads_data_redaction` and `url_passthrough` for `gtagSet`.
 
+Enable native Google signal publication in the Joobox banner. The template does nothing when publication is disabled or an external CMP owns consent.
+
 Create one tag with this template on **Consent Initialization – All Pages**, once per page. Do not implement consent with a Custom HTML tag or gtag commands. Remove conflicting CMP/default tags. The banner's head engine must execute before the container. The banner can load the configured GTM container itself; remove duplicate theme/GTM-module loaders and do not add a noscript iframe that contacts Google without consent.
 
 Basic: add additional consent checks to Google tags so denied categories never cause measurement. Use a custom event trigger `joobox_consent_update` with conditions on `joobox_consent.analytics_storage` or the relevant advertising signal, as well as any necessary page triggers. A marketing-only grant must not trigger analytics. Non-Google tags always require their own category checks, including in Advanced mode.

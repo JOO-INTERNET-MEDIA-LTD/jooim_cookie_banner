@@ -4,7 +4,7 @@ ___INFO___
   "id": "cvt_JOOBOX_CONSENT_V2",
   "version": 1,
   "displayName": "Joobox Consent Mode v2",
-  "description": "Native Google consent bridge for Joobox Cookie Banner 1.1.0+. Fire on Consent Initialization – All Pages.",
+  "description": "Native Google consent bridge for jooim Cookie banner 1.1.0+. Fire on Consent Initialization – All Pages.",
   "containerContexts": [
     "WEB"
   ]
@@ -21,6 +21,10 @@ const callInWindow = require('callInWindow');
 const copyFromWindow = require('copyFromWindow');
 const gtagSet = require('gtagSet');
 const settings = copyFromWindow('JooboxConsent.settings') || {};
+// Only the selected native publisher may update this container.
+if (settings.googleOwner !== 'joobox') {
+  data.gtmOnSuccess();
+} else {
 setDefaultConsentState({
   analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied',
   ad_personalization: 'denied', functionality_storage: 'denied',
@@ -35,6 +39,7 @@ if (copyFromWindow('JooboxConsent.version') === '2.0') {
 } else {
   // Defaults stay denied when the CMP is missing; never manufacture a grant.
   data.gtmOnFailure();
+}
 }
 
 

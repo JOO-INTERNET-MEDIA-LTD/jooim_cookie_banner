@@ -14,7 +14,7 @@ permissions=[
  permission('access_consent','consentTypes',[row({'consentType':s,'read':False,'write':True}) for s in signals]),
  permission('access_globals','keys',[row({'key':k,'read':r,'write':False,'execute':e}) for k,r,e in [('JooboxConsent.settings',True,False),('JooboxConsent.version',True,False),('JooboxConsent.onGoogleConsent',False,True)]]),
  permission('write_data_layer','keyPatterns',[value(s) for s in ['ads_data_redaction','url_passthrough']])]
-info={'type':'TAG','id':'cvt_JOOBOX_CONSENT_V2','version':1,'displayName':'Joobox Consent Mode v2','description':'Native Google consent bridge for Joobox Cookie Banner 1.1.0+. Fire on Consent Initialization – All Pages.','containerContexts':['WEB']}
+info={'type':'TAG','id':'cvt_JOOBOX_CONSENT_V2','version':1,'displayName':'Joobox Consent Mode v2','description':'Native Google consent bridge for jooim Cookie banner 1.1.0+. Fire on Consent Initialization – All Pages.','containerContexts':['WEB']}
 sections=[('INFO',json.dumps(info,ensure_ascii=False,indent=2)),('TEMPLATE_PARAMETERS','[]'),('SANDBOXED_JS_FOR_WEB_TEMPLATE',(root/'gtm/consent-template.js').read_text()),('WEB_PERMISSIONS',json.dumps(permissions,indent=2)),('TESTS','scenarios: []'),('NOTES','JOO INTERNET MEDIA LTD. See module LICENSE. Validate in GTM Preview before publication.')]
 (root/'gtm/joobox-consent.tpl').write_text('\n\n'.join('___'+name+'___\n'+body for name,body in sections)+'\n')
 print('Generated gtm/joobox-consent.tpl')

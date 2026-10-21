@@ -1,12 +1,13 @@
-# Cookie Banner for PrestaShop
+# GDPR Cookie Consent & Google Consent Mode v2 for PrestaShop
 
 Give customers control over optional cookies and storage, with shop-specific preferences and consent withdrawal from the storefront footer.
 
 | | |
 | --- | --- |
 | Module | `jooim_cookie_banner` |
-| Version | `1.1.0` |
+| Version | `1.02.00` |
 | Target platforms | PrestaShop 8.x and 9.x |
+| PHP | 7.4-compatible module syntax; use the PHP version required by your PrestaShop release |
 | Author | JOO INTERNET MEDIA LTD |
 | License | [Joobox Module License 1.0](LICENSE), a custom MIT-derived license |
 
@@ -24,8 +25,8 @@ Give customers control over optional cookies and storage, with shop-specific pre
 - Language-specific disclosures for purposes, vendors, cookie names and storage lifetimes, with fallback to the shop's default language.
 - Responsive banner, native preferences dialog and visible keyboard focus styles.
 - JavaScript integration API with start and cleanup callbacks, consent events and page reload after consent is reduced, when the decision can be persisted.
-- English source text and 27 bundled language catalogs for customer controls and the Joobox support notice.
-- Joobox support links and a manual, read-only GitHub release check. Updates are never installed automatically.
+- English source text and multilingual catalogs for customer controls and the Joobox support notice.
+- Joobox support links and a cached, read-only GitHub release check. Updates are never installed automatically.
 - Frontend footer attribution linking to [joobox.eu](https://joobox.eu/).
 - No third-party runtime dependencies, external fonts or module telemetry.
 
@@ -51,6 +52,8 @@ Configure each shop separately. The configuration page requires access to the se
 | --- | --- |
 | HTTPS cookie-policy URL | Links customers to the shop's cookie disclosures. |
 | Policy revision | Positive integer identifying the current policy. Increase it when purposes or vendors change so previous choices are no longer accepted on subsequent page loads. |
+| Consent source | Native Joobox, Cookiebot or custom adapter. Native Joobox is the default. |
+| Publish Google consent signals | Enabled for native Joobox by default; disable when another explicitly configured integration owns Google consent. |
 | Google mode | Basic by default. Advanced requires explicit administrator confirmation and allows restricted Google measurement before optional consent. |
 | Optional GTM container ID | Validated `GTM-…` ID. Leave empty for direct gtag / Joobox GA4. Do not install the same container elsewhere. |
 | Consent wait | `wait_for_update`, from 0 to 2000 milliseconds; default 500. |
@@ -59,6 +62,20 @@ Configure each shop separately. The configuration page requires access to the se
 | Translated inventory | Plain-text disclosure of purposes, vendors, cookie/storage names and lifetimes for each configured language. |
 
 The inventory follows the customer's current language, with fallback to the selected shop's default language. The bundled interface text falls back to English for unsupported languages. Shop currency and tax settings are not changed by this module.
+
+### Settings and storefront text tabs
+
+Under the module icon and name, **Settings** contains consent/Google configuration and the per-language vendor inventory. **Storefront texts** lets you select any language installed for the current shop and edit all customer-facing headings, messages, button labels, purpose names, policy-link text, Advanced-mode notice and footer attribution prefix.
+
+Inputs are prefilled with the saved text or the selected language’s default text. Short labels use single-line fields; only the consent message and Advanced-mode notice use textareas. Save each language separately. Texts are plain text and are escaped when displayed. An empty field uses that language's bundled translation, falling back to English for an unsupported locale. **Restore default texts** clears only the selected shop/language overrides. Text saves never change Google settings or policy revision. Increase the policy revision separately when the purposes or vendors change. The required `joobox.eu` link remains intact.
+
+Tabs support keyboard navigation; without JavaScript, both sections and their individual language forms remain accessible. Changes require POST, CSRF, module-edit/configure permission and access to the selected shop.
+
+### One shared Joobox footer attribution
+
+All 11 JOObox modules use the same standalone attribution manager. One visible existing Joobox homepage link in the footer takes priority; otherwise the first visible dedicated module credit remains. Duplicate credits are hidden without removing cookie controls, withdrawal links or other footer content. The manager handles repeated scripts, dynamic footer insertion, hidden containers and replacement of the selected credit. It performs no tracking or storage and has no dependency on an installed banner.
+
+Update the cooperating modules together and clear compiled Smarty/theme caches, especially where a theme overrides module footer templates. Legacy overrides containing their own removal scripts must be updated too. With JavaScript disabled the module credits remain visible as fallback; cross-module deduplication requires JavaScript. `python3 tools/sync-attribution.py --check` verifies the vendored manager copies in the sibling repositories.
 
 ### Categories and customer choices
 
@@ -71,7 +88,7 @@ The inventory follows the customer's current language, with fallback to the sele
 | Google advertising user data | Disabled | Independently controls `ad_user_data`. |
 | Google personalized advertising | Disabled | Independently controls `ad_personalization`. |
 
-Rejecting optional storage keeps every optional category disabled. Closing the preferences dialog without saving does not grant consent. Customers can reopen settings or withdraw optional consent using the footer controls.
+Rejecting optional storage keeps every optional category disabled. Closing the preferences dialog without saving does not grant consent. Customers can reopen settings or withdraw optional consent using the footer controls. Withdrawal immediately denies optional categories and reopens the introductory banner, including after its cleanup reload. A minimal denied withdrawal marker prevents an older granted receipt from being reused; explicit rejection instead remembers the refusal and closes the banner.
 
 ### Storage and expiry
 
@@ -165,21 +182,62 @@ Increase the policy revision when the purposes or vendors change. Existing conse
 
 Uninstalling removes the module's stored configuration, including policy settings, inventories and update-check results. Existing browser cookies expire naturally; uninstalling does not remotely delete them. Review any integrations that depend on the module before disabling or uninstalling it.
 
+## Consent sources and interoperability
+
+Choose the same **Consent source** in every participating module for each shop:
+
+| Source | Setup and authority |
+| --- | --- |
+| Automatic | Existing native Joobox consent takes priority. Without an expected native banner, an unambiguous Cookiebot instance can be detected. |
+| jooim Cookie banner | Requires the banner's public API; a missing API keeps optional tracking blocked. |
+| Cookiebot | Install and configure Cookiebot separately. Only `hasResponse === true`, `consent.method === 'explicit'` and actual boolean category decisions are mapped. Cookiebot owns Google consent commands. |
+| Custom CMP adapter | Connect your CMP's verified decisions using the example below. GA4 owns Basic Google signals; no second banner is displayed. |
+
+The shared interface keeps `JooboxConsent.version === '2.0'` and adds `protocolVersion === '2.1'`. `getState(category)` returns `granted`, `denied` or `unknown`; `allowed(category)` is true only for a grant. Analytics and marketing are independent. Missing categories, unknown sources and conflicting source/shop configurations never grant tracking. Use the matching audit implementation in all modules when using these new provider settings; older release tags may not contain them.
+
+For a custom CMP, configure **Custom CMP adapter** and publish its actual current state after the provider script is available, on restoration and on every change:
+
+```js
+// Example only: these states must come from the visitor's actual CMP decision.
+window.JooboxConsentProvider.publish('custom', '1', {
+  analytics: 'granted',
+  marketing: 'denied',
+  preferences: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+});
+```
+
+Replace `1` with the current shop ID. Handle `joobox:provider-open` and `joobox:provider-withdraw` by opening or withdrawing through the real CMP. External CMPs own persistence, cleanup and their consent UI. A native Joobox banner configured for an external provider delegates footer actions and hides its own choice dialog.
+
+External integrations can read `window.JooboxConsent.getState('analytics')`, register lifecycle callbacks with `register(category, start, stop)`, or use `subscribe(callback, {id: 'your-integration'})`; subscriptions immediately receive the restored state and return an unsubscribe function. Repeated IDs retain one subscriber. `diagnostics()` identifies source/shop/conflicts without verifying vendor delivery. Google commands, `gtag` presence or `__tcfapi` presence alone never authorize Meta or Heureka. TCF requires a custom adapter that checks both applicable purposes and the particular vendor's authorization; automatic TCF/GPP adapters are not supplied.
+
+## Staging checks and troubleshooting
+
+1. Test a fresh visitor, stored acceptance, stored refusal, analytics-only, marketing-only and both categories. Check requests and storage in browser developer tools; a configured ID alone is not proof of delivery.
+2. Grant consent after page load, then withdraw during a pending request. Confirm future events stop. Already transmitted events cannot be recalled; external SDK-owned retries may continue.
+3. Repeat initialization and consent notifications. Review the documented per-page deduplication limits and repeat order confirmation in another tab.
+4. Test two shops with different IDs, languages, currencies and tax rules. Confirm each shop uses its own saved settings and authority.
+5. If tracking stays blocked, inspect `window.JooboxConsent.diagnostics()`, source selection, privacy signals, CSP, ad blockers and required theme hooks. Never force a grant to make a test pass.
+6. Review Back Office duplicate-module warnings and manually inspect theme/GTM tags. Detection covers known enabled module names; it cannot discover every third-party installation or safely disable one.
+
+Back Office diagnostics describe saved configuration. They cannot read arbitrary visitors' decisions or verify remote acceptance. Keep early consent scripts in their documented order; do not combine/defer them through theme optimizers without checking the result.
+
 ## Languages
 
 English, French, German, Polish, Czech, Slovak, Spanish, Italian, Portuguese, Dutch, Luxembourgish, Danish, Swedish, Norwegian Bokmål, Finnish, Ukrainian, Bulgarian, Croatian, Estonian, Greek, Hungarian, Irish, Latvian, Lithuanian, Maltese, Romanian and Slovenian are bundled for the customer controls and Joobox support notice.
 
 Belgian stores use French, Dutch or German; Canadian stores use English or French. Norwegian `no` maps to the `nb` catalog.
 
-Merchant-authored inventories are configured independently for each shop language. General administration labels and runtime diagnostics remain in English. Native-speaker review of bundled translations is recommended before publication.
+Merchant-authored inventories and storefront texts are configured independently for each shop language. Administration labels, options, help and messages use English source text with the bundled translations. Native-speaker review of bundled translations is recommended before publication.
 
 ## Support
 
 This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.
 
-[Get Joobox support](https://joobox.eu/prestashop-moduly/) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner)
+[Get Joobox support](https://support.joobox.eu) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner)
 
-The update panel shows the installed module version, the latest stable GitHub release version, the last check time in UTC and the update status. The check runs only when requested by an authorized administrator and stores its last result for the selected shop. There are no storefront requests to GitHub.
+The update panel shows the installed module version, the latest stable GitHub release version, the last check time in UTC and the update status. Checks are cached for six hours and store their last result for the selected shop; authorized administrators can request a refresh. There are no storefront requests to GitHub.
 
 An unavailable check is reported as unavailable; it does not imply that the module is up to date. Download and install updates manually using the installation ZIP from the release assets.
 
@@ -189,6 +247,7 @@ Run the isolated PHP regression checks:
 
 ```sh
 php tests/module.php
+php tests/texts.php
 ```
 
 On macOS, run the consent-state JavaScript checks using the system JavaScriptCore framework:
@@ -200,25 +259,25 @@ python3 tests/run-js.py
 Build an installation archive with Python 3:
 
 ```sh
-python3 tools/build.py
+python3 tools/build.py --candidate
 ```
 
 The build creates:
 
 ```text
-dist/jooim_cookie_banner-1.1.0.zip
-dist/jooim_cookie_banner-1.1.0.zip.sha256
+dist/audit-candidate/jooim_cookie_banner-1.02.00.zip
+dist/audit-candidate/jooim_cookie_banner-1.02.00.zip.sha256
 ```
 
 The local `docs/` and `dist/` directories are ignored by Git. Installation archives exclude project documentation, Git metadata, tests and build tools. The public README and license are included in the installation archive.
 
 ### Validation status
 
-Version 1.1.0 passed isolated PHP checks covering hooks, CSRF protection, permissions, policy URL validation, shop isolation, inventories, translations and uninstall cleanup. JavaScriptCore checks cover default denial, restoration, all four Google signals, granular saving, withdrawal, cleanup, live expiry, privacy signals, GTM callbacks, both module load orders and all three automatic vendor adapters. Cross-module tests require the sibling repositories checked out at their integrated versions. PHP syntax, local documentation links, package integrity and SHA-256 were also checked.
+Local regression checks use PrestaShop API doubles and browser fixtures. They cover consent, validation, shop isolation and tracking lifecycles; they do not certify real PrestaShop compatibility. Module runtime syntax targets PHP 7.4+, while each PrestaShop release imposes its own PHP requirements. Automated execution in this audit uses PHP 8.4 and macOS JavaScriptCore; PHP 7.4/8.1 execution remains unverified.
 
-These checks use PrestaShop API doubles and a minimal DOM fixture; they do not establish full platform or browser compatibility.
+**Real PrestaShop 8/9 installation, upgrades, multishop checkout, themes, CSP/optimizers and vendor dashboard/network acceptance remain staging release gates.** New technical labels may fall back to English; native-speaker review of translations remains necessary. Packages under `dist/audit-candidate/` are review builds using unchanged source versions, not newly approved releases.
 
-**Real PrestaShop 8/9 installation, theme rendering, checkout, multishop and browser/network acceptance testing remain pending.** PHPStan was not run because the project did not have the required tooling and dependencies. Vendor-specific cleanup, accessibility, content security policies and translated text also need validation on the target shop.
+PHPStan was not run: this repository has no installed analysis environment or platform stubs.
 
 ## Official references
 
@@ -237,3 +296,55 @@ These checks use PrestaShop API doubles and a minimal DOM fixture; they do not e
 This version is distributed under **[Joobox Module License 1.0](LICENSE)**, a custom MIT-derived license. **It is not the standard MIT License.** Earlier copies distributed under MIT retain their original license terms.
 
 Each online store using this module, including modified versions and every shop in a multishop installation, must retain a visible, readable and clickable footer link with the anchor text **joobox.eu** pointing to **https://joobox.eu/**. Distributors must preserve the attribution condition and functionality. See the license for the full terms.
+
+
+## Localization and appearance
+
+English is the source language. Bundled JSON dictionaries provide deterministic locale → language → English fallback; native PrestaShop XLIFF dictionaries and literal extraction manifests expose the same wordings under `International > Translations > Installed modules translations`. Installed languages are required for the native editor. Existing classic dictionaries remain available where present. Belgian locales use Dutch, French or German; Canadian locales use English or French. Norwegian Bokmål, Luxembourgish and Icelandic catalogs are included. These regional names do not imply separate languages.
+
+Catalog presence and structural validation do not certify translation quality. Some diagnostic and legacy wordings still fall back to English. Run `python3 tools/check-translations.py` for exact per-locale unchanged-English inventories in the ignored local `docs/appearance-localization/` directory. Native speaker review and installation-level native editor checks remain required.
+
+`Settings`, `Storefront texts` and `Appearance & Colors` are separate keyboard-accessible tabs. Storefront texts are prefilled for each installed language and can be overridden per shop. Empty overrides use the bundled defaults. Short labels use single-line inputs; only descriptive paragraphs use multiline fields.
+
+Appearance offers Light, Dark and Custom palettes, editable six-digit HEX colors and color pickers, individual resets and an explicit global reset. Tokens cover the banner, dialog, category controls, links and each action button in normal, hover and focus states. Position, card/full-width layout, spacing, radius, borders and mobile button arrangement are configurable. Preset changes preserve layout choices. Saved appearance is scoped to one shop through PrestaShop Configuration; no database migration or generated CSS file is required. Inline validated tokens apply immediately to newly rendered pages; clear any external full-page cache after saving.
+
+The sandboxed live preview uses the storefront component styles without loading the consent engine or vendor tags. It supports desktop/mobile widths, banner/dialog and hover/focus inspection. Contrast warnings never silently rewrite merchant colors and are advisory checks of selected pairs, not a WCAG certification. Test actual text, keyboard navigation, themes, CSP and mobile layouts before production use. Site CSP must permit the module's inline token styles and the isolated inline preview script/styles.
+
+
+## Consent journal and module categories
+
+Open **Consent** in the module settings for the selected shop. Enable **Record consent decisions**, choose a retention period (30–730 days; default 180), and save. Module classifications have their own **Module list** tab and independent save action. Recording is disabled until explicitly enabled. Saving initializes the two module-owned evidence tables for existing installations without changing the module version. No previous browser decisions are retrospectively reconstructed.
+
+The journal records explicit native-banner acceptance, rejection, custom choices and withdrawal. It stores a shop-specific pseudonymous browser reference, the authenticated customer ID **at server receipt** (zero for an anonymous session), browser-reported and server UTC timestamps, category choices, revision, language and a hash-linked snapshot of the current disclosure text, policy URL, vendor inventory and module classifications. A reference identifies a browser; it does not verify a natural person's identity. A delayed record may arrive in a different authenticated session. No names, email addresses, IP addresses or user-agent strings are collected by the journal. The browser receipt remains schema 2; the journal never grants tracking permission.
+
+The Consent tab shows the latest 50 records. **Download CSV** exports the selected UTC dates, including complete policy snapshots, for this shop only. The date interval is inclusive and limited to 367 calendar days. Exports require module configuration/edit access and a valid POST security token. UTF-8 CSV preserves commas, quotes and newlines; spreadsheet formula prefixes are neutralized. Rows are read in bounded batches into a temporary stream and offered for download only after all database reads succeed. Treat downloads and database backups as personal data, restrict access, and apply the shop's retention and data-subject-request procedures.
+
+First-party requests use a dedicated ModuleFrontController with same-origin checks, a cookie-bound shop-specific CSRF challenge and strict payload/rate limits. Cacheable storefront HTML contains no customer identifiers or private request tokens. Explicit actions enter a bounded tab-session queue before a withdrawal can trigger reload; retries keep the same event ID to avoid duplicate rows. Network or browser-storage restrictions can prevent delivery. A visible notice and retry control report failure; denying or withdrawing consent never waits for the journal. Cached pages whose policy digest or revision no longer matches are rejected instead of being attributed to different disclosures. Refresh the storefront and make a new decision in that case. The two recording-status texts can be customized in **Storefront texts**.
+
+Recording applies to the native banner only. Cookiebot and other selected external CMPs own their evidence. Expired evidence is purged when settings are opened, journal settings are saved or a decision is recorded; this is activity-based cleanup, not a background scheduler. Disabling recording preserves unexpired evidence; uninstalling deletes the module's journal tables. Choose retention and update privacy disclosures for the shop's actual processing purposes. A local record is evidence of a browser-reported action, not a legal certification.
+
+In **Module list**, select a card in the available list on the left, then click **Assign here** beside the destination category on the right. Use the **Remove** button on an assigned card (or **Return to list**) to unassign it, and **Save** to apply changes. Search matches display names and technical identifiers. Cards show the localized module display name and a local icon, with a neutral fallback if unavailable. Native category selectors remain usable without JavaScript. Category saves do not alter journal recording or retention.
+
+The list uses the installation-wide catalog of installed modules, including inactive modules. Assignments are saved only for the selected shop. Assign **Unassigned**, **Necessary**, **Preferences**, **Analytics** or **Marketing**. The cookie banner remains Necessary. Defaults classify GA4 and Heureka as Analytics and Meta as Marketing. Changed classifications automatically increase the policy revision, requiring fresh native choices on subsequent page loads; clear external full-page caches after saving. Classification is integration metadata: it does not intercept arbitrary module hooks, unload third-party SDKs or cancel existing server queues. Existing GA4/Meta/Heureka requirements remain enforced. New integrations can use the additive helper after the native/provider API and footer assets have loaded:
+
+```js
+const remove = window.JooboxConsentModules.register(
+  'my_analytics_module',
+  () => startOptionalMeasurement(),
+  () => stopOptionalMeasurement()
+);
+// Stop and remove this registration when the integration is disposed:
+// remove();
+```
+
+Unassigned/unknown modules fail closed. Mark a module Necessary only for strictly necessary shop functionality. The helper additionally preserves the original category requirement for known GA4/Meta/Heureka integrations even if their classification is changed. Do not load optional scripts before their start callback. Connect server-side processing separately to a verified consent check; this browser helper does not authorize server jobs.
+
+Verification for this feature:
+
+```sh
+php tests/journal.php
+php tests/module-list.php
+python3 tests/export.py
+```
+
+Before production use, test installation/initialization, native consent and withdrawal, customer login/logout, CSV download, database permissions and two-shop isolation on actual PrestaShop 8 and 9 installations. API doubles and local browser fixtures do not replace that platform acceptance.

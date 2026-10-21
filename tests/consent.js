@@ -10,7 +10,7 @@ function environment(options) {
   ['preferences','analytics','marketing','ad_user_data','ad_personalization'].forEach(function (key) { inputs.push({dataset:{category:key},checked:false}); });
   var banner = {hidden:true}, dialog = {open:false,showModal:function(){this.open=true;},close:function(){this.open=false;}};
   var root = {dataset:{},querySelectorAll:function(){return inputs;},contains:function(){return true;},addEventListener:function(k,f){handlers['root:'+k]=[f];}};
-  var document = {currentScript:{dataset:{jooShop:'1',jooPath:'/shop/',jooRevision:'1',jooMode:options.mode || 'basic',jooGtm:options.gtm || '',jooWait:'500'}},activeElement:null,
+  var document = {currentScript:{dataset:{jooShop:'1',jooPath:'/shop/',jooRevision:'1',jooMode:options.mode || 'basic',jooGtm:options.gtm || '',jooWait:'500',jooGoogle:options.googleOff?'0':'1'}},activeElement:null,
     head:{appendChild:function(s){scripts.push(s);}},createElement:function(){return {};},getElementById:function(id){return id==='joo-consent'?root:id==='joo-banner'?banner:dialog;}};
   Object.defineProperty(document,'cookie',{get:function(){if(options.noStorage)throw Error('unavailable');return jar;},set:function(value){writes.push(value);if(options.noStorage)throw Error('unavailable');if(options.readonlyStorage)return;if(value.indexOf('joo_consent_1=')===0) jar=[value.split(';')[0]].concat(jar.split(';').map(function(v){return v.trim();}).filter(function(v){return v && v.indexOf('joo_consent_1=')!==0;})).join('; ');}});
   var window = {location:{hostname:'shop.example.org',pathname:'/shop/product',protocol:'https:',reload:function(){reloads++;}},navigator:options.privacy || {},
@@ -85,4 +85,23 @@ var clean=environment({cookie:stored()});clean.setCookie(stored()+'; _ga_TEST=va
 check(clean.writes.some(function(value){return value.indexOf('_ga_TEST=; Max-Age=0')===0;}),'Analytics cookie cleanup');
 check(clean.writes.some(function(value){return value.indexOf('_fbp=; Max-Age=0')===0;}),'Meta cookie cleanup');
 check(!clean.writes.some(function(value){return value.indexOf('essential=')===0;}),'Necessary cookies preserved');
+var protocol=environment(), calls=0;
+check(protocol.api.protocolVersion==='2.1'&&protocol.api.getState('analytics')==='unknown'&&protocol.api.getState('necessary')==='granted','Tri-state protocol and necessary category');
+var subscriber=function(states,source){calls++;check(source.source==='joobox'&&source.shop==='1','Subscription source identity');};
+var unsub=protocol.api.subscribe(subscriber,{id:'test'});var again=protocol.api.subscribe(subscriber,{id:'test'});
+check(unsub===again&&calls===1,'Subscriptions deduplicate and immediately restore state');
+protocol.api.choose({analytics:true});check(calls===2&&protocol.api.getState('analytics')==='granted','Subscription grant');
+unsub();protocol.api.withdraw();check(calls===2&&protocol.api.getState('analytics')==='denied','Unsubscribe and denied state');
+var starts2=0,stops2=0,start2=function(){starts2++;},stop2=function(){stops2++;};
+protocol.api.register('analytics',start2,stop2);protocol.api.register('analytics',start2,stop2);protocol.api.choose({analytics:true});check(starts2===1,'Legacy register deduplicated');
+protocol.api.reportConflict();check(protocol.api.getState('analytics')==='denied'&&stops2===1&&protocol.api.diagnostics().conflict,'Conflicting authorities fail closed');
+var off=environment({googleOff:true});off.api.choose({analytics:true});check(!off.window.dataLayer.some(function(c){return c[0]==='consent';}),'Google publication is configurable without losing category consent');
+var withdrawn=environment({cookie:stored()});withdrawn.ui();withdrawn.click('withdraw');
+check(!withdrawn.api.allowed('analytics')&&!withdrawn.api.allowed('marketing')&&withdrawn.api.receipt()===null&&!withdrawn.banner.hidden,'Footer withdrawal denies and reopens introductory banner');
+var withdrawnPage=environment({cookie:withdrawn.document.cookie});withdrawnPage.ui();check(!withdrawnPage.banner.hidden&&!withdrawnPage.api.allowed('analytics'),'Withdrawal survives navigation while showing initial choices');
+withdrawnPage.click('reject');check(withdrawnPage.banner.hidden&&withdrawnPage.api.receipt()!==null,'Explicit rejection remains distinct from withdrawal');
+var audit=environment({cookie:stored()}),auditEvents=[];
+audit.window.addEventListener('joobox:decision',function(event){auditEvents.push(event.detail);check(audit.reloads()===0,'Audit action emitted before revocation reload');});
+audit.api.withdraw();check(auditEvents.length===1&&auditEvents[0].action==='withdraw'&&auditEvents[0].receipt.withdrawn===true,'Explicit withdrawal carries detached denied evidence');
+var restoreAudit=environment({cookie:stored()});restoreAudit.window.addEventListener('joobox:decision',function(){throw Error('Restoration is not a new choice');});restoreAudit.tick();
 print('PASS '+checks+' consent engine and UI assertions');
