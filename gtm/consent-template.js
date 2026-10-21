@@ -5,6 +5,10 @@ const callInWindow = require('callInWindow');
 const copyFromWindow = require('copyFromWindow');
 const gtagSet = require('gtagSet');
 const settings = copyFromWindow('JooboxConsent.settings') || {};
+// Only the selected native publisher may update this container.
+if (settings.googleOwner !== 'joobox') {
+  data.gtmOnSuccess();
+} else {
 setDefaultConsentState({
   analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied',
   ad_personalization: 'denied', functionality_storage: 'denied',
@@ -19,4 +23,5 @@ if (copyFromWindow('JooboxConsent.version') === '2.0') {
 } else {
   // Defaults stay denied when the CMP is missing; never manufacture a grant.
   data.gtmOnFailure();
+}
 }

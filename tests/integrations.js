@@ -78,4 +78,13 @@ new Function('require','data',readFile('gtm/consent-template.js'))(require,{gtmO
 check(success&&native[0][0]==='default'&&native[0][1].ad_user_data==='denied','Native GTM template defaults');
 g.window.JooboxConsent.choose({analytics:true});check(native[native.length-1][1].analytics_storage==='granted','Native template updates');
 g.window.JooboxConsent.withdraw();check(native[native.length-1][1].analytics_storage==='denied','Native template withdrawal');
+var writes=0;
+function disabledRequire(name){
+ if(name==='copyFromWindow')return function(){return {googleOwner:'disabled'};};
+ if(name==='setDefaultConsentState'||name==='updateConsentState'||name==='gtagSet')return function(){writes++;};
+ if(name==='callInWindow')return function(){throw Error('Disabled publisher registered a callback');};
+ throw Error(name);
+}
+new Function('require','data',readFile('gtm/consent-template.js'))(disabledRequire,{gtmOnSuccess:function(){},gtmOnFailure:function(){throw Error('Disabled publisher failed');}});
+check(writes===0,'Disabled Google publisher leaves native GTM ownership unchanged');
 print('PASS '+count+' cross-module and GTM native API assertions');

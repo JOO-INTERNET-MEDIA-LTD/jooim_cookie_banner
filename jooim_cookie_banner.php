@@ -1,34 +1,43 @@
 <?php
-/** Joobox Cookie Banner. See LICENSE. */
+/** jooim Cookie banner. See LICENSE. */
 if (!defined('_PS_VERSION_')) {
     exit;
 }
+require_once __DIR__ . '/classes/JooboxAdminUi.php';
+require_once __DIR__ . '/classes/JooboxTranslations.php';
+require_once __DIR__ . '/classes/JooboxReleaseCheck.php';
+require_once __DIR__ . '/classes/ConsentAppearance.php';
+require_once __DIR__ . '/classes/ConsentJournal.php';
+require_once __DIR__ . '/classes/ConsentAdministration.php';
+require_once __DIR__ . '/classes/ConsentModulePresentation.php';
 class Jooim_Cookie_Banner extends Module
 {
+    use JooimConsentAdministration;
     private const REPOSITORY = 'https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner';
-    private const KEYS = ['JOO_CB_POLICY', 'JOO_CB_REVISION', 'JOO_CB_INVENTORY', 'JOO_CB_UPDATE', 'JOO_CB_GOOGLE'];
+    private const KEYS = ['JOO_CB_POLICY', 'JOO_CB_REVISION', 'JOO_CB_INVENTORY', 'JOO_CB_UPDATE', 'JOO_CB_GOOGLE', 'JOO_CB_TEXTS', 'JOO_CB_APPEARANCE', 'JOO_CB_AUDIT', 'JOO_CB_MODULES'];
 
     public function __construct()
     {
         $this->name = 'jooim_cookie_banner';
         $this->tab = 'front_office_features';
-        $this->version = '1.1.0';
+        $this->version = '1.02.00';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
         parent::__construct();
-        $this->displayName = 'Joobox Cookie Banner';
-        $this->description = 'Shop-specific cookie preferences with explicit opt-in and withdrawal.';
+        $this->displayName = $this->text('module_name');
+        $this->description = $this->text('module_description');
     }
 
     public function install()
     {
-        return parent::install() && $this->registerHook('displayHeader') && $this->registerHook('displayFooter');
+        return parent::install() && (new JooimConsentJournal())->install() && $this->registerHook('displayHeader') && $this->registerHook('displayFooter');
     }
 
     public function uninstall()
     {
+        if (!(new JooimConsentJournal())->uninstall()) return false;
         foreach (self::KEYS as $key) {
             Configuration::deleteByName($key);
         }
@@ -37,26 +46,39 @@ class Jooim_Cookie_Banner extends Module
 
     private function shopValue($key, $default = '')
     {
+        if (in_array($key, ['JOO_CB_TEXTS','JOO_CB_APPEARANCE','JOO_CB_AUDIT','JOO_CB_MODULES'], true) && Shop::isFeatureActive() && !Configuration::hasKey($key, null, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id)) return $default;
         $value = Configuration::get($key, null, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
         return $value === false ? $default : $value;
     }
 
-    public function text($key)
+    public const FRONT_TEXTS = [
+        'title'=>'Banner heading', 'message'=>'Consent message', 'accept'=>'Accept button',
+        'reject'=>'Reject button', 'save'=>'Save button', 'settings'=>'Preferences button',
+        'withdraw'=>'Withdrawal button', 'necessary'=>'Necessary category', 'preferences'=>'Preferences category',
+        'analytics'=>'Analytics category', 'marketing'=>'Marketing category', 'policy'=>'Policy link',
+        'close'=>'Close button', 'attribution'=>'Footer attribution text', 'ad_user_data'=>'Advertising user data category',
+        'ad_personalization'=>'Advertising personalization category', 'advanced_notice'=>'Advanced mode notice', 'recording_error'=>'Recording error message', 'recording_retry'=>'Retry recording button',
+    ];
+
+    private function catalog($iso) { return JooboxModuleTranslations::catalog(__DIR__, $iso, $iso); }
+
+    public function text($key) { return JooboxModuleTranslations::text(__DIR__, $this->name, $this->context, $key); }
+
+    private function languages()
     {
-        static $catalogs = [];
-        $iso = strtolower((string) $this->context->language->iso_code);
-        if (!preg_match('/^[a-z]{2}$/D', $iso)) {
-            $iso = 'en';
+        return Language::getLanguages(false, (int) $this->context->shop->id);
+    }
+
+    private function storefrontTexts()
+    {
+        $overrides = (array) json_decode($this->shopValue('JOO_CB_TEXTS', '{}'), true);
+        $id = (int) $this->context->language->id;
+        $labels = [];
+        foreach (self::FRONT_TEXTS as $key => $label) {
+            $value = $overrides[$id][$key] ?? '';
+            $labels[$key] = is_string($value) && trim($value) !== '' ? $value : $this->text($key);
         }
-        if ($iso === 'no') {
-            $iso = 'nb';
-        }
-        if (!isset($catalogs[$iso])) {
-            $base = json_decode(file_get_contents(__DIR__ . '/translations/en.json'), true);
-            $path = __DIR__ . '/translations/' . $iso . '.json';
-            $catalogs[$iso] = array_merge($base, is_file($path) ? (array) json_decode(file_get_contents($path), true) : []);
-        }
-        return isset($catalogs[$iso][$key]) ? $catalogs[$iso][$key] : $key;
+        return $labels;
     }
 
     private function escape($value)
@@ -68,6 +90,8 @@ class Jooim_Cookie_Banner extends Module
     {
         $settings = (array) json_decode($this->shopValue('JOO_CB_GOOGLE', '{}'), true);
         return [
+            'source' => JooboxModuleAdminUi::validSource($settings['source'] ?? 'joobox') ? ($settings['source'] ?? 'joobox') : 'joobox',
+            'enabled' => ($settings['enabled'] ?? true) === true,
             'mode' => ($settings['mode'] ?? '') === 'advanced' ? 'advanced' : 'basic',
             'gtm' => is_string($settings['gtm'] ?? null) && preg_match('/^GTM-[A-Z0-9]+$/D', $settings['gtm']) ? $settings['gtm'] : '',
             'wait' => min(2000, max(0, (int) ($settings['wait'] ?? 500))),
@@ -79,29 +103,53 @@ class Jooim_Cookie_Banner extends Module
     public function hookDisplayHeader()
     {
         $this->context->controller->registerStylesheet('joo-cookie', 'modules/' . $this->name . '/views/css/consent.css', ['media' => 'all', 'priority' => 50]);
-        $this->context->controller->registerJavascript('joo-cookie', 'modules/' . $this->name . '/views/js/consent.js', ['position' => 'bottom', 'priority' => 50]);
+        $this->context->controller->registerJavascript('joo-cookie', 'modules/' . $this->name . '/views/js/consent.js', ['position' => 'bottom', 'priority' => 50, 'version' => $this->version . '-' . substr(hash_file('sha256', __DIR__ . '/views/js/consent.js'), 0, 12)]);
+        $this->context->controller->registerJavascript('joo-cookie-journal', 'modules/' . $this->name . '/views/js/consent-journal.js', ['position'=>'bottom','priority'=>49,'version'=>substr(hash_file('sha256',__DIR__.'/views/js/consent-journal.js'),0,12)]);
         $google = $this->googleSettings();
+        if ($google['source'] !== 'joobox' && $google['source'] !== 'auto') {
+            return JooboxModuleAdminUi::provider($this->_path . 'views/js/consent-provider.js?v=' . substr(hash_file('sha256', __DIR__ . '/views/js/consent-provider.js'), 0, 12), $this->context->shop->id, $google['source'], false);
+        }
         // A synchronous local script prevents footer asset order from racing consent defaults.
-        return '<script src="' . $this->escape($this->_path . 'views/js/consent-core.js?v=' . $this->version)
+        return '<script src="' . $this->escape($this->_path . 'views/js/consent-core.js?v=' . $this->version . '-' . substr(hash_file('sha256', __DIR__ . '/views/js/consent-core.js'), 0, 12))
             . '" data-joo-shop="' . (int) $this->context->shop->id
             . '" data-joo-path="' . $this->escape($this->context->shop->getBaseURI())
             . '" data-joo-revision="' . max(1, (int) $this->shopValue('JOO_CB_REVISION', 1))
-            . '" data-joo-mode="' . $google['mode'] . '" data-joo-gtm="' . $this->escape($google['gtm'])
+            . '" data-joo-google="' . (int) $google['enabled'] . '" data-joo-mode="' . $google['mode'] . '" data-joo-gtm="' . $this->escape($google['gtm'])
             . '" data-joo-wait="' . $google['wait'] . '" data-joo-redaction="' . (int) $google['redaction']
             . '" data-joo-passthrough="' . (int) $google['passthrough'] . '"></script>';
     }
 
+    public function appearanceSettings()
+    {
+        return JooimConsentAppearance::validate(json_decode($this->shopValue('JOO_CB_APPEARANCE', '{}'), true)) ?? JooimConsentAppearance::defaults();
+    }
+
+    private function appearancePreview()
+    {
+        $html = $this->hookDisplayFooter();
+        $html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $html);
+        $html = preg_replace('/href="[^"]*"/i', 'href="#"', $html);
+        $css = file_get_contents(__DIR__ . '/views/css/consent.css');
+        $script = file_get_contents(__DIR__ . '/views/js/appearance-preview.js');
+        return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; script-src &apos;unsafe-inline&apos;; img-src &apos;none&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;"><style>body{margin:0;font:14px Arial;}'.$css.'</style></head><body>'.$html.'<script>'.$script.'</script></body></html>';
+    }
+
     public function hookDisplayFooter()
     {
-        $labels = [];
-        foreach (['title', 'message', 'accept', 'reject', 'save', 'settings', 'withdraw', 'necessary', 'preferences', 'analytics', 'marketing', 'policy', 'close', 'attribution', 'ad_user_data', 'ad_personalization', 'advanced_notice'] as $key) {
-            $labels[$key] = $this->text($key);
-        }
+        $labels = $this->storefrontTexts();
+        $appearance = $this->appearanceSettings();
         $inventory = json_decode($this->shopValue('JOO_CB_INVENTORY', '{}'), true);
         $lang = (int) $this->context->language->id;
         $fallback = (int) Configuration::get('PS_LANG_DEFAULT', null, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
         $this->context->smarty->assign([
+            'joo_journal_url' => $this->journalSettings()['enabled'] ? $this->context->link->getModuleLink($this->name,'record',[],Tools::usingSecureMode()) : '',
+            'joo_policy_hash' => $this->journalSettings()['enabled'] ? $this->journalPolicyHash() : '',
+            'joo_modules' => json_encode($this->moduleCategories()),
+            'joo_journal_error' => $labels['recording_error'],
+            'joo_retry' => $labels['recording_retry'],
             'joo_labels' => $labels,
+            'joo_appearance_css'=>JooimConsentAppearance::style($appearance),
+            'joo_appearance'=>$appearance,
             'joo_advanced' => $this->googleSettings()['mode'] === 'advanced',
             'joo_shop' => (int) $this->context->shop->id,
             'joo_path' => $this->context->shop->getBaseURI(),
@@ -112,29 +160,83 @@ class Jooim_Cookie_Banner extends Module
         return $this->display(__FILE__, 'views/templates/hook/consent.tpl');
     }
 
+    public function isUsingNewTranslationSystem()
+    {
+        return true;
+    }
+
     public function getContent()
     {
-        if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
-            return $this->displayWarning('Select one shop to configure its cookie policy.');
+        if (Shop::isFeatureActive() && Shop::getContext() !== Shop::CONTEXT_SHOP) {
+            return $this->displayWarning($this->text('Select one shop to configure its cookie policy.'));
         }
         if (!$this->context->employee->hasAuthOnShop((int) $this->context->shop->id)) {
-            return $this->displayError('Permission denied.');
+            return $this->displayError($this->text('Permission denied.'));
         }
         $output = '';
+        $pending = null;
+        $frontPending = null;
+        $appearancePending = null;
+        $modulesSubmitted = Tools::isSubmit('joo_save_modules');
+        $consentSubmitted = Tools::isSubmit('joo_save_consent') || Tools::isSubmit('joo_export_consent');
+        $appearanceSubmitted = Tools::isSubmit('joo_save_appearance') || Tools::isSubmit('joo_reset_appearance');
+        $textsSubmitted = Tools::isSubmit('joo_save_texts') || Tools::isSubmit('joo_reset_texts');
         $token = Tools::getAdminTokenLite('AdminModules');
         $group = (int) $this->context->shop->id_shop_group;
         $shop = (int) $this->context->shop->id;
-        if (Tools::isSubmit('joo_save') || Tools::isSubmit('joo_check')) {
+        if (Tools::isSubmit('joo_save') || Tools::isSubmit('joo_check') || $textsSubmitted || $appearanceSubmitted || $consentSubmitted || $modulesSubmitted) {
             if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-                return $this->displayError('POST required.');
+                return $this->displayError($this->text('POST required.'));
             }
             if (!is_string(Tools::getValue('joo_token')) || !hash_equals($token, Tools::getValue('joo_token'))) {
-                return $this->displayError('Invalid security token.');
+                return $this->displayError($this->text('Invalid security token.'));
             }
-            if (!$this->context->employee->can('edit', 'AdminModules')) {
-                return $this->displayError('Permission denied.');
+            if (!$this->context->employee->can('edit', 'AdminModulesSf') || !$this->getPermission('configure')) {
+                return $this->displayError($this->text('Permission denied.'));
             }
-            if (Tools::isSubmit('joo_save')) {
+            if ($modulesSubmitted) {
+                $ok=$this->saveModuleCategories($group,$shop);
+                $output .= $ok ? $this->displayConfirmation($this->text('Module categories saved.')) : $this->displayError($this->text('Unable to save module categories.'));
+            } elseif ($consentSubmitted) {
+                if (Tools::isSubmit('joo_export_consent')) {
+                    if (!$this->exportConsentCsv($shop)) $output .= $this->displayError($this->text('Unable to export records. Check the date range and journal setup.'));
+                } else {
+                    $ok=$this->saveJournalSettings($group,$shop);
+                    $output .= $ok ? $this->displayConfirmation($this->text('Consent settings saved.')) : $this->displayError($this->text('Invalid consent settings or journal storage unavailable.'));
+                }
+            } elseif ($appearanceSubmitted) {
+                $values = Tools::isSubmit('joo_reset_appearance') ? JooimConsentAppearance::defaults() : JooimConsentAppearance::validate(Tools::getValue('joo_appearance', []));
+                if ($values === null) $output .= $this->displayError($this->text('Invalid appearance settings. Use HEX colors and values within the allowed ranges.'));
+                else {
+                    $appearancePending = $values;
+                    $ok = Configuration::updateValue('JOO_CB_APPEARANCE', json_encode($values), false, $group, $shop);
+                    $output .= $ok ? $this->displayConfirmation($this->text('Appearance saved for this shop.')) : $this->displayError($this->text('Could not save all settings.'));
+                }
+            } elseif ($textsSubmitted) {
+                $language = Tools::getValue('joo_text_language');
+                $values = Tools::getValue('joo_texts', []);
+                $ids = array_map(function ($row) { return (int) $row['id_lang']; }, $this->languages());
+                $valid = is_scalar($language) && ctype_digit((string) $language) && in_array((int) $language, $ids, true) && is_array($values);
+                $clean = [];
+                if (!Tools::isSubmit('joo_reset_texts')) {
+                    foreach (self::FRONT_TEXTS as $key => $label) {
+                        $value = is_array($values) ? ($values[$key] ?? null) : null;
+                        if (!is_string($value) || strlen($value) > 5000 || !preg_match('//u', $value)) { $valid = false; continue; }
+                        $clean[$key] = trim(strip_tags($value));
+                    }
+                    if (is_array($values) && array_diff(array_keys($values), array_keys(self::FRONT_TEXTS))) $valid = false;
+                }
+                $frontPending = ['id'=>is_scalar($language)?(int)$language:0,'values'=>$clean];
+                if (!$valid) $output .= $this->displayError($this->text('Invalid storefront texts.'));
+                else {
+                    $texts = (array) json_decode($this->shopValue('JOO_CB_TEXTS', '{}'), true);
+                    if (Tools::isSubmit('joo_reset_texts')) unset($texts[(int) $language]);
+                    else $texts[(int) $language] = $clean;
+                    $ok = Configuration::updateValue('JOO_CB_TEXTS', json_encode($texts), false, $group, $shop);
+                    if ($ok) $frontPending = null;
+                    $output .= $ok ? $this->displayConfirmation($this->text('Texts saved for this language and shop.')) : $this->displayError($this->text('Could not save all settings.'));
+                }
+            } elseif (Tools::isSubmit('joo_save')) {
                 $url = Tools::getValue('joo_policy');
                 $revision = Tools::getValue('joo_revision');
                 $inventory = Tools::getValue('joo_inventory', []);
@@ -143,15 +245,16 @@ class Jooim_Cookie_Banner extends Module
                 $mode = Tools::getValue('joo_google_mode', 'basic');
                 $gtm = Tools::getValue('joo_gtm', '');
                 $wait = Tools::getValue('joo_wait', '500');
-                $valid = $valid && in_array($mode, ['basic', 'advanced'], true) && is_string($gtm)
+                $source = Tools::getValue('joo_source', $this->googleSettings()['source']);
+                $valid = $valid && JooboxModuleAdminUi::validSource($source) && in_array($mode, ['basic', 'advanced'], true) && is_string($gtm)
                     && ($gtm === '' || preg_match('/^GTM-[A-Z0-9]+$/D', $gtm))
                     && is_scalar($wait) && ctype_digit((string) $wait) && (int) $wait <= 2000
                     && ($mode !== 'advanced' || Tools::getValue('joo_advanced_confirm') === '1');
-                $google = ['mode' => $mode, 'gtm' => $gtm, 'wait' => (int) $wait,
+                $google = ['source' => is_string($source) ? $source : 'joobox', 'enabled' => Tools::getValue('joo_google_enabled', '1') === '1', 'mode' => is_string($mode) ? $mode : 'basic', 'gtm' => is_string($gtm) ? $gtm : '', 'wait' => is_scalar($wait) ? (int) $wait : 500,
                     'redaction' => Tools::getValue('joo_redaction', '1') === '1',
                     'passthrough' => Tools::getValue('joo_passthrough', '0') === '1'];
                 $clean = [];
-                foreach (Language::getLanguages(false) as $language) {
+                foreach ($this->languages() as $language) {
                     $id = (int) $language['id_lang'];
                     $value = $inventory[$id] ?? '';
                     if (!is_string($value) || strlen($value) > 20000) {
@@ -160,57 +263,79 @@ class Jooim_Cookie_Banner extends Module
                         $clean[$id] = trim(strip_tags($value));
                     }
                 }
+                $pending = ['google'=>$google,'url'=>is_string($url)?$url:'','revision'=>is_scalar($revision)?$revision:1,'inventory'=>$clean,'confirmed'=>Tools::getValue('joo_advanced_confirm') === '1'];
                 if (!$valid) {
-                    $output .= $this->displayError('Invalid settings. Check the HTTPS policy URL, revision, inventory, GTM ID, consent wait and Advanced confirmation.');
+                    $output .= $this->displayError($this->text('Invalid settings. Check the HTTPS policy URL, revision, inventory, GTM ID, consent wait and Advanced confirmation.'));
                 } else {
                     $ok = Configuration::updateValue('JOO_CB_GOOGLE', json_encode($google), false, $group, $shop);
                     $ok = Configuration::updateValue('JOO_CB_POLICY', $url, false, $group, $shop) && $ok;
                     $ok = Configuration::updateValue('JOO_CB_REVISION', (int) $revision, false, $group, $shop) && $ok;
                     $ok = Configuration::updateValue('JOO_CB_INVENTORY', json_encode($clean), false, $group, $shop) && $ok;
-                    $output .= $ok ? $this->displayConfirmation('Saved for this shop.') : $this->displayError('Could not save all settings.');
+                    $output .= $ok ? $this->displayConfirmation($this->text('Saved for this shop.')) : $this->displayError($this->text('Could not save all settings.'));
                 }
             } else {
                 $this->checkUpdate($group, $shop);
             }
         }
-        $e = function ($value) { return $this->escape($value); };
-        $output .= '<section class="panel"><h2>Joobox Cookie Banner</h2><p>' . $e($this->text('support')) . '</p><p><a class="btn btn-default" href="https://joobox.eu/" target="_blank" rel="noopener noreferrer">' . $e($this->text('support_button')) . '</a> <a class="btn btn-default" href="' . self::REPOSITORY . '" target="_blank" rel="noopener noreferrer">GitHub</a></p></section>';
-        $output .= '<form method="post" class="panel"><input type="hidden" name="joo_token" value="' . $e($token) . '"><h3>Cookie policy — shop ' . $shop . '</h3><p>Audit all integrations before launch. Increase the revision when purposes or vendors change. Optional scripts must use JooboxConsent.register().</p><label>HTTPS cookie policy URL <input class="form-control" type="url" name="joo_policy" required value="' . $e($this->shopValue('JOO_CB_POLICY')) . '"></label><label>Policy revision <input class="form-control" type="number" min="1" max="2147483647" name="joo_revision" required value="' . max(1, (int) $this->shopValue('JOO_CB_REVISION', 1)) . '"></label>';
-        $inventory = (array) json_decode($this->shopValue('JOO_CB_INVENTORY', '{}'), true);
-        foreach (Language::getLanguages(false) as $language) {
-            $id = (int) $language['id_lang'];
-            $output .= '<p><label>Purposes, vendors, cookie names and lifetimes (' . $e($language['name']) . ')<textarea class="form-control" name="joo_inventory[' . $id . ']" rows="5">' . $e($inventory[$id] ?? '') . '</textarea></label></p>';
-        }
-        $google = $this->googleSettings();
-        $output .= '<h3>Google Consent Mode v2</h3><p>Basic blocks Google tags until consent. Advanced allows restricted cookieless Google requests before consent; enable only after reviewing your disclosures and legal basis. Meta and Heureka remain blocked until their category is granted.</p>'
-            . '<label>Google mode <select class="form-control" name="joo_google_mode"><option value="basic"' . ($google['mode'] === 'basic' ? ' selected' : '') . '>Basic (recommended)</option><option value="advanced"' . ($google['mode'] === 'advanced' ? ' selected' : '') . '>Advanced (cookieless measurement)</option></select></label>'
-            . '<p><label><input type="checkbox" name="joo_advanced_confirm" value="1"> I understand and authorize cookieless Google measurement before optional consent when Advanced is selected.</label></p>'
-            . '<label>Optional GTM container ID <input class="form-control" name="joo_gtm" value="' . $e($google['gtm']) . '" placeholder="GTM-XXXXXXX"></label><p>Leave empty for direct gtag/Joobox GA4. With GTM, import gtm/joobox-consent.tpl on Consent Initialization, configure category-specific triggers and remove duplicate Google tags. Do not also install the container in the theme.</p>'
-            . '<label>Consent wait (milliseconds, 0–2000) <input class="form-control" name="joo_wait" type="number" min="0" max="2000" value="' . $google['wait'] . '"></label>'
-            . '<p><label>Ads data redaction <select name="joo_redaction"><option value="1"' . ($google['redaction'] ? ' selected' : '') . '>Enabled</option><option value="0"' . (!$google['redaction'] ? ' selected' : '') . '>Disabled</option></select></label></p>'
-            . '<p><label>URL passthrough <select name="joo_passthrough"><option value="0"' . (!$google['passthrough'] ? ' selected' : '') . '>Disabled (recommended)</option><option value="1"' . ($google['passthrough'] ? ' selected' : '') . '>Enabled</option></select></label></p>'
-            . '<p>Diagnostics: window.JooboxConsent.diagnostics(). Consent schema 2 requires a new choice after upgrading. Do not place tracking scripts before this module in displayHeader.</p>';
-        $output .= '<button class="btn btn-primary" name="joo_save" value="1">Save</button></form>';
+        $ui = new JooboxModuleAdminUi([$this, 'text']);
+        $google = $pending['google'] ?? $this->googleSettings();
         $update = (array) json_decode($this->shopValue('JOO_CB_UPDATE', '{}'), true);
-        $latest = $update['version'] ?? '';
-        $status = $latest ? (version_compare($latest, $this->version, '>') ? 'A new module version is available.' : 'No newer stable version is available.') : 'Unavailable / not checked.';
-        return $output . '<form method="post" class="panel"><h3>Update check</h3><input type="hidden" name="joo_token" value="' . $e($token) . '"><p>Current module version: ' . $e($this->version) . '</p><p>Latest version on GitHub: ' . $e($latest ?: 'Unavailable') . '</p><p>Last checked (UTC): ' . $e($update['checked'] ?? 'Never') . '</p><p><strong>Update status: ' . $e($status) . '</strong></p><p>For PrestaShop installation, do not use GitHub automatic &quot;Source code ZIP&quot;. Use only the installation ZIP file from the release assets.</p><button class="btn btn-default" name="joo_check" value="1">Check GitHub releases</button></form>';
+        if (empty($update['checked']) || !is_numeric($update['checked']) || $update['checked'] < time() - 21600) {
+            $this->checkUpdate($group, $shop);
+            $update = (array) json_decode($this->shopValue('JOO_CB_UPDATE', '{}'), true);
+        }
+        $status = ['none' => 'No published release is available.', 'source_only' => 'The release has no installation ZIP and SHA-256 assets.', 'unavailable' => 'The update check is unavailable.'][$update['status'] ?? 'unavailable'] ?? (version_compare($update['version'] ?? '', $this->version, '>') ? 'A new module version is available.' : 'The module is up to date.');
+        $tokenHtml = $ui->token('joo_token', $token);
+        $html = '<link rel="stylesheet" href="' . $this->escape($this->_path . 'views/css/admin.css?v=' . substr(hash_file('sha256', __DIR__ . '/views/css/admin.css'), 0, 12)) . '"><div class="joobox-admin">';
+        $html .= $ui->support(self::REPOSITORY) . $ui->updates($this->version, $update['version'] ?? '', empty($update['checked']) ? '' : gmdate('Y-m-d H:i:s', (int) $update['checked']) . ' UTC', $status, $tokenHtml, 'joo_check');
+        $html .= '<section class="panel jb-settings" data-joo-tabs data-initial-tab="' . ($modulesSubmitted ? 'modules' : ($consentSubmitted ? 'consent' : ($appearanceSubmitted ? 'appearance' : ($textsSubmitted ? 'texts' : 'settings')))) . '">' . $ui->heading('module_name', $this->version, $this->_path . 'logo.png') . '<div class="jb-tabs" role="tablist" aria-label="' . $ui->t('Module sections') . '"><button type="button" id="joo-tab-settings" role="tab" aria-controls="joo-panel-settings">' . $ui->t('Settings') . '</button><button type="button" id="joo-tab-texts" role="tab" aria-controls="joo-panel-texts">' . $ui->t('Storefront texts') . '</button><button type="button" id="joo-tab-appearance" role="tab" aria-controls="joo-panel-appearance">' . $ui->t('Appearance & Colors') . '</button><button type="button" id="joo-tab-consent" role="tab" aria-controls="joo-panel-consent">' . $ui->t('Consent') . '</button><button type="button" id="joo-tab-modules" role="tab" aria-controls="joo-panel-modules">' . $ui->t('Module list') . '</button></div><div id="joo-panel-settings" role="tabpanel" aria-labelledby="joo-tab-settings"><form method="post" class="jb-form">' . $tokenHtml;
+        $html .= '<div class="jb-switches">' . $ui->toggle('joo_google_enabled', 'Publish Google Consent Mode v2 signals', $google['enabled']) . $ui->toggle('joo_redaction', 'Ads data redaction', $google['redaction']) . $ui->toggle('joo_passthrough', 'URL passthrough', $google['passthrough']) . '</div><div class="jb-grid">';
+        $html .= $ui->field('joo_source', 'Consent source', $google['source'], 'select', JooboxModuleAdminUi::sourceOptions());
+        $html .= $ui->field('joo_google_mode', 'Google mode', $google['mode'], 'select', ['basic' => 'Basic (recommended)', 'advanced' => 'Advanced (cookieless measurement)']);
+        $html .= $ui->field('joo_policy', 'HTTPS cookie policy URL', $pending['url'] ?? $this->shopValue('JOO_CB_POLICY'), 'url');
+        $html .= $ui->field('joo_revision', 'Policy revision', $pending['revision'] ?? max(1, (int) $this->shopValue('JOO_CB_REVISION', 1)), 'number', [], 'Increase when purposes or vendors change.');
+        $html .= $ui->field('joo_gtm', 'Optional GTM container ID', $google['gtm']);
+        $html .= $ui->field('joo_wait', 'Consent wait (milliseconds, 0–2000)', $google['wait'], 'number');
+        $html .= '</div>' . $ui->toggle('joo_advanced_confirm', 'I authorize cookieless Google measurement before optional consent in Advanced mode.', $pending['confirmed'] ?? ($google['mode'] === 'advanced'));
+        $inventory = $pending['inventory'] ?? (array) json_decode($this->shopValue('JOO_CB_INVENTORY', '{}'), true);
+        foreach ($this->languages() as $language) {
+            $id = (int) $language['id_lang'];
+            $html .= $ui->field('joo_inventory[' . $id . ']', $this->text('Purposes, vendors, cookie names and lifetimes') . ' (' . $language['name'] . ')', $inventory[$id] ?? '', 'textarea');
+        }
+        $html .= $ui->diagnostics(['Consent source' => JooboxModuleAdminUi::sourceOptions()[$google['source']], 'Public consent protocol' => '2.1 / 2.0', 'Google signal owner' => $google['enabled'] ? 'Joobox banner or selected external CMP' : 'Disabled', 'Runtime readiness' => 'Verify on storefront', 'Remote acceptance' => 'Not verified']);
+        $html .= $ui->save('joo_save') . '</form></div><div id="joo-panel-texts" role="tabpanel" aria-labelledby="joo-tab-texts">';
+        $html .= '<p>' . $ui->t('Use plain text. Empty fields use bundled translations.') . '</p>';
+        $languages = $this->languages();
+        $options = [];
+        foreach ($languages as $language) $options[(int)$language['id_lang']] = $language['name'];
+        $selected = $textsSubmitted ? (int) Tools::getValue('joo_text_language', 0) : (int) $this->context->language->id;
+        if (!array_key_exists($selected, $options)) $selected = (int) key($options);
+        $html .= '<div data-joo-language-picker hidden>' . $ui->field('joo_language_picker', 'Language', $selected, 'select', $options) . '</div>';
+        $texts = (array) json_decode($this->shopValue('JOO_CB_TEXTS', '{}'), true);
+        foreach ($languages as $language) {
+            $id = (int) $language['id_lang'];
+            $catalog = $this->catalog($language['iso_code'] ?? 'en');
+            $html .= '<form method="post" class="jb-form jb-text-form" data-joo-language="' . $id . '">' . $tokenHtml . $ui->token('joo_text_language', $id) . '<h3>' . $ui->e($language['name']) . '</h3><div class="jb-text-grid">';
+            foreach (self::FRONT_TEXTS as $key => $label) {
+                $value = $frontPending && $frontPending['id'] === $id ? ($frontPending['values'][$key] ?? '') : ($texts[$id][$key] ?? '');
+                if (trim($value) === '') $value = $catalog[$key] ?? '';
+                $long = in_array($key, ['message', 'advanced_notice', 'recording_error'], true);
+                $field = $ui->field('joo_texts[' . $key . ']', $label, $value, $long ? 'textarea' : 'text');
+                if ($long) $field = str_replace(['class="jb-field"', 'rows="5"'], ['class="jb-field jb-text-long"', 'rows="3"'], $field);
+                $html .= str_replace('jb_joo_texts[', 'jb_joo_texts_' . $id . '[', $field);
+            }
+            $html .= '</div>' . $ui->save('joo_save_texts') . '<div class="jb-actions"><button type="submit" class="btn btn-default" name="joo_reset_texts" value="1">' . $ui->t('Restore default texts') . '</button></div></form>';
+        }
+        $html .= '</div>' . JooimConsentAppearance::render($ui, $appearancePending ?? $this->appearanceSettings(), $tokenHtml, $this->appearancePreview()) . $this->renderConsentTab($ui, $tokenHtml) . $this->renderModuleListTab($ui, $tokenHtml) . '</section></div><script src="' . $this->escape($this->_path . 'views/js/admin.js?v=' . substr(hash_file('sha256', __DIR__ . '/views/js/admin.js'), 0, 12)) . '"></script>';
+        $colorLabels=[];foreach(JooimConsentAppearance::colors() as $key=>$spec)$colorLabels[$key]=$this->text($spec['group']).' — '.$this->text($spec['label']);
+        $data = json_encode(['labels'=>$colorLabels,'light'=>JooimConsentAppearance::defaults(),'dark'=>JooimConsentAppearance::defaults('dark'),'contrastWarning'=>$this->text('Low contrast. Review the listed text, border and focus combinations before publishing.'),'contrastPass'=>$this->text('Checked color combinations meet the contrast targets.')], JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+        $html .= '<script type="application/json" id="joo-appearance-data">'.$data.'</script><script src="'.$this->escape($this->_path.'views/js/appearance-admin.js?v='.substr(hash_file('sha256', __DIR__.'/views/js/appearance-admin.js'),0,12)).'"></script>';
+        $html .= '<script src="'.$this->escape($this->_path.'views/js/module-list.js?v='.substr(hash_file('sha256',__DIR__.'/views/js/module-list.js'),0,12)).'"></script>';
+        return $output . $html;
     }
 
     private function checkUpdate($group, $shop)
     {
-        $result = ['checked' => gmdate('Y-m-d H:i:s'), 'version' => ''];
-        if (function_exists('curl_init')) {
-            $curl = curl_init('https://api.github.com/repos/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner/releases/latest');
-            curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 8, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_USERAGENT => 'JooboxCookieBanner/' . $this->version, CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json']]);
-            $body = curl_exec($curl);
-            $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
-            $data = is_string($body) && strlen($body) <= 1048576 ? json_decode($body, true) : null;
-            if ($code === 200 && is_array($data) && empty($data['draft']) && empty($data['prerelease']) && is_string($data['tag_name'] ?? null) && preg_match('/^v?(\d+\.\d+\.\d+)$/D', $data['tag_name'] ?? '', $match)) {
-                $result['version'] = $match[1];
-            }
-        }
-        Configuration::updateValue('JOO_CB_UPDATE', json_encode($result), false, $group, $shop);
+        Configuration::updateValue('JOO_CB_UPDATE', json_encode(JooboxModuleReleaseCheck::fetch($this->name)), false, $group, $shop);
     }
 }

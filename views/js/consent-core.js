@@ -1,7 +1,10 @@
 /* Joobox consent engine. Load synchronously before any measurement configuration. */
 (function (w, d) {
   'use strict';
-  if (w.JooboxConsent) return;
+  if (w.JooboxConsent) {
+    if (w.JooboxConsent.source && w.JooboxConsent.source.id !== 'joobox' && typeof w.JooboxConsent.reportConflict === 'function') w.JooboxConsent.reportConflict();
+    return;
+  }
   var script = d.currentScript;
   if (!script || !script.dataset.jooShop) return;
   var settings = Object.freeze({
@@ -10,13 +13,14 @@
     mode: script.dataset.jooMode === 'advanced' ? 'advanced' : 'basic',
     gtm: /^GTM-[A-Z0-9]+$/.test(script.dataset.jooGtm || '') ? script.dataset.jooGtm : '',
     wait: Math.min(2000, Math.max(0, Number(script.dataset.jooWait) || 0)),
+    googleOwner: script.dataset.jooGoogle === '0' ? 'disabled' : 'joobox',
     adsDataRedaction: script.dataset.jooRedaction !== '0', urlPassthrough: script.dataset.jooPassthrough === '1'
   });
   var categories = ['preferences', 'analytics', 'marketing', 'ad_user_data', 'ad_personalization'];
   var name = 'joo_consent_' + settings.shop, lifetime = 180 * 86400000;
   var volatileChoice = false, persistence = 'cookie';
   var sessionKey = name + ':' + settings.path;
-  var receipt = null, integrations = [], googleListeners = [], containerLoaded = false;
+  var receipt = null, integrations = [], googleListeners = [], subscribers = [], conflict = false, containerLoaded = false;
   var privacy = w.navigator || {};
   var dnt = privacy.doNotTrack === '1' || w.doNotTrack === '1';
   var gpc = privacy.globalPrivacyControl === true;
@@ -25,7 +29,8 @@
   function valid(value) {
     return !!value && value.schema === settings.schema && value.shop === settings.shop && value.revision === settings.revision &&
       Number.isFinite(value.time) && value.time <= Date.now() && value.time > Date.now() - lifetime &&
-      categories.every(function (key) { return typeof value[key] === 'boolean'; });
+      categories.every(function (key) { return typeof value[key] === 'boolean'; }) &&
+      (value.withdrawn !== true || categories.every(function (key) { return value[key] === false; }));
   }
   function readCookie() {
     try {
@@ -45,18 +50,26 @@
     return readCookie();
   }
   function allowed(category) {
+    if (conflict) return false;
     if (categories.indexOf(category) === -1 || !valid(receipt) || receipt[category] !== true) return false;
     if (category === 'analytics' && dnt) return false;
     if (['marketing', 'ad_user_data', 'ad_personalization'].indexOf(category) !== -1 && (dnt || gpc)) return false;
     return true;
   }
+  function getState(category) {
+    if (category === 'necessary') return 'granted';
+    if (categories.indexOf(category) === -1) return 'unknown';
+    if (conflict || (category === 'analytics' && dnt) || (['marketing','ad_user_data','ad_personalization'].indexOf(category) !== -1 && (dnt || gpc))) return 'denied';
+    return valid(receipt) ? (allowed(category) ? 'granted' : 'denied') : 'unknown';
+  }
+  function stateSnapshot() { var result = {necessary:'granted'}; categories.forEach(function (key) { result[key] = getState(key); }); return result; }
   function googleState() {
     function state(key) { return allowed(key) ? 'granted' : 'denied'; }
     return {analytics_storage: state('analytics'), ad_storage: state('marketing'),
       ad_user_data: state('ad_user_data'), ad_personalization: state('ad_personalization'),
       functionality_storage: state('preferences'), personalization_storage: state('preferences'), security_storage: 'granted'};
   }
-  function snapshot() { return valid(receipt) ? Object.assign({}, receipt) : null; }
+  function snapshot() { return valid(receipt) && receipt.withdrawn !== true ? Object.assign({}, receipt) : null; }
   function apply() {
     integrations.forEach(function (item) {
       var enable = allowed(item.category);
@@ -66,7 +79,7 @@
     });
   }
   function loadContainer() {
-    if (!settings.gtm || containerLoaded || ((settings.mode !== 'advanced' || dnt || gpc) && !allowed('analytics') && !allowed('marketing'))) return;
+    if (settings.googleOwner === 'disabled' || conflict || !settings.gtm || containerLoaded || ((settings.mode !== 'advanced' || dnt || gpc) && !allowed('analytics') && !allowed('marketing'))) return;
     containerLoaded = true;
     w.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
     var tag = d.createElement('script');
@@ -78,9 +91,10 @@
     var state = googleState();
     // Native GTM callbacks run synchronously, before any measurement/event dispatch.
     googleListeners.slice().forEach(function (callback) { try { callback(Object.assign({}, state)); } catch (ignored) {} });
-    if (!settings.gtm) w.gtag('consent', 'update', state);
+    if (!settings.gtm && settings.googleOwner !== 'disabled') w.gtag('consent', 'update', state);
     w.dataLayer.push({event: 'joobox_consent_update', joobox_consent: Object.assign({}, state), joobox_consent_mode: settings.mode});
     apply();
+    subscribers.slice().forEach(function (item) { try { item.callback(stateSnapshot(), {source:'joobox', shop:settings.shop, conflict:conflict}); } catch (ignored) {} });
     w.dispatchEvent(new CustomEvent('joobox:consent', {detail: snapshot()}));
     loadContainer();
   }
@@ -111,10 +125,11 @@
     // Never reload into a stale granted cookie when preference writes are blocked.
     if (reducing && canReload !== false) w.location.reload();
   }
-  function choose(values) {
+  function choose(values, withdrawn, action) {
     var previous = googleState();
     receipt = {schema: settings.schema, revision: settings.revision, shop: settings.shop, time: Date.now()};
-    categories.forEach(function (key) { receipt[key] = !!values && values[key] === true; });
+    categories.forEach(function (key) { receipt[key] = !withdrawn && !!values && values[key] === true; });
+    if (withdrawn === true) receipt.withdrawn = true;
     try {
       d.cookie = name + '=' + encodeURIComponent(JSON.stringify(receipt)) + '; Path=' + settings.path + '; Max-Age=' + (lifetime / 1000) + '; SameSite=Lax' + (w.location.protocol === 'https:' ? '; Secure' : '');
     } catch (ignored) { /* In-memory choice only if persistence fails. */ }
@@ -128,6 +143,7 @@
         if (w.sessionStorage.getItem(sessionKey) === JSON.stringify(receipt)) persistence = 'tab';
       }
     } catch (ignored) {}
+    w.dispatchEvent(new CustomEvent('joobox:decision', {detail:{receipt:Object.assign({},receipt),action:withdrawn===true?'withdraw':(['accept','reject','save'].indexOf(action)!==-1?action:'change')}}));
     changed(previous, persistence !== 'memory');
   }
   function refresh() {
@@ -146,7 +162,7 @@
     changed(previous);
   }
   // Queue denied defaults before restoring consent, loading containers or emitting readiness.
-  if (!settings.gtm) {
+  if (!settings.gtm && settings.googleOwner !== 'disabled') {
     var defaults = googleState();
     defaults.wait_for_update = settings.wait;
     w.gtag('consent', 'default', defaults);
@@ -154,20 +170,38 @@
     w.gtag('set', 'url_passthrough', settings.urlPassthrough);
   }
   receipt = read();
-  w.JooboxConsent = Object.freeze({
-    version: '2.0', settings: settings, allowed: allowed, receipt: snapshot, googleState: googleState,
-    choose: choose, withdraw: function () { choose({}); },
+  var publicApi = Object.freeze({
+    version: '2.0', protocolVersion:'2.1', source:Object.freeze({id:'joobox',shop:settings.shop}), getState:getState, settings: settings, allowed: allowed, receipt: snapshot, googleState: googleState,
+    subscribe: function (callback, options) {
+      if (typeof callback !== 'function') throw new TypeError('A consent callback is required.');
+      options = options || {};
+      var existing = subscribers.find(function (item) { return (options.id && item.id === options.id) || item.callback === callback; });
+      if (existing) return existing.remove;
+      var item = {id:options.id,callback:callback};
+      item.remove = function () { subscribers = subscribers.filter(function (other) { return other !== item; }); };
+      subscribers.push(item);
+      if (options.immediate !== false) callback(stateSnapshot(), {source:'joobox',shop:settings.shop,conflict:conflict});
+      return item.remove;
+    },
+    reportConflict: function () { if (!conflict) { var previous = googleState(); conflict = true; changed(previous); } },
+    choose: choose, withdraw: function () { choose({}, true); },
     open: function () { w.dispatchEvent(new CustomEvent('joobox:open')); },
     onGoogleConsent: function (callback) {
       if (typeof callback !== 'function') throw new TypeError('A consent callback is required.');
-      googleListeners.push(callback); callback(googleState());
+      if (googleListeners.indexOf(callback) === -1) { googleListeners.push(callback); callback(googleState()); }
+      return function () { googleListeners = googleListeners.filter(function (fn) { return fn !== callback; }); };
     },
     register: function (category, start, stop) {
       if (categories.indexOf(category) === -1 || typeof start !== 'function' || typeof stop !== 'function') throw new TypeError('A known category and start/cleanup callbacks are required.');
-      integrations.push({category: category, start: start, stop: stop, active: false}); apply();
+      var existing = integrations.find(function (item) { return item.category === category && item.start === start && item.stop === stop; });
+      if (existing) return existing.remove;
+      var item = {category:category,start:start,stop:stop,active:false};
+      item.remove = function () { integrations = integrations.filter(function (other) { return other !== item; }); if (item.active) { item.active = false; item.stop(); } };
+      integrations.push(item); apply(); return item.remove;
     },
-    diagnostics: function () { return {version: '2.0', mode: settings.mode, transport: settings.gtm ? 'gtm' : 'gtag', signals: googleState(), privacy: {dnt: dnt, gpc: gpc}, validReceipt: valid(receipt), persistence: persistence, containerLoaded: containerLoaded}; }
+    diagnostics: function () { return {version: '2.0', mode: settings.mode, conflict:conflict, source:'joobox', protocolVersion:'2.1', states:stateSnapshot(), transport: settings.gtm ? 'gtm' : 'gtag', signals: googleState(), privacy: {dnt: dnt, gpc: gpc}, validReceipt: valid(receipt) && receipt.withdrawn !== true, withdrawn: valid(receipt) && receipt.withdrawn === true, persistence: persistence, containerLoaded: containerLoaded}; }
   });
+  Object.defineProperty(w,'JooboxConsent',{value:publicApi,writable:false,configurable:false});
   publish();
   w.addEventListener('focus', refresh);
   w.setInterval(refresh, 1000);
