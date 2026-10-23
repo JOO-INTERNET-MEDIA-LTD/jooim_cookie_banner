@@ -73,7 +73,7 @@ Tabs support keyboard navigation; without JavaScript, both sections and their in
 
 ### One shared Joobox footer attribution
 
-All 11 JOObox modules use the same standalone attribution manager. One visible existing Joobox homepage link in the footer takes priority; otherwise the first visible dedicated module credit remains. Duplicate credits are hidden without removing cookie controls, withdrawal links or other footer content. The manager handles repeated scripts, dynamic footer insertion, hidden containers and replacement of the selected credit. It performs no tracking or storage and has no dependency on an installed banner.
+All 12 JOObox modules use the same standalone attribution manager. One visible existing manual module credit with the same localized attribution text takes priority; generic theme, hosting or PrestaShop links do not replace it; otherwise the first visible dedicated module credit remains. Duplicate credits are hidden without removing cookie controls, withdrawal links or other footer content. The manager handles repeated scripts, dynamic footer insertion, hidden containers and replacement of the selected credit. It performs no tracking or storage and has no dependency on an installed banner.
 
 Update the cooperating modules together and clear compiled Smarty/theme caches, especially where a theme overrides module footer templates. Legacy overrides containing their own removal scripts must be updated too. With JavaScript disabled the module credits remain visible as fallback; cross-module deduplication requires JavaScript. `python3 tools/sync-attribution.py --check` verifies the vendored manager copies in the sibling repositories.
 
@@ -275,7 +275,7 @@ The local `docs/` and `dist/` directories are ignored by Git. Installation archi
 
 Local regression checks use PrestaShop API doubles and browser fixtures. They cover consent, validation, shop isolation and tracking lifecycles; they do not certify real PrestaShop compatibility. Module runtime syntax targets PHP 7.4+, while each PrestaShop release imposes its own PHP requirements. Automated execution in this audit uses PHP 8.4 and macOS JavaScriptCore; PHP 7.4/8.1 execution remains unverified.
 
-**Real PrestaShop 8/9 installation, upgrades, multishop checkout, themes, CSP/optimizers and vendor dashboard/network acceptance remain staging release gates.** New technical labels may fall back to English; native-speaker review of translations remains necessary. Packages under `dist/audit-candidate/` are review builds using unchanged source versions, not newly approved releases.
+**Functionally verified on the tested PrestaShop installation**, based on merchant acceptance with Cookie Banner 1.02.00 and Heureka Conversion 1.01.01 on 23 October 2026. This is not universal compatibility certification. The full PrestaShop/PHP matrix, other installations, upgrades, multishop checkout, themes/CSP/optimizers, all languages and third-party CMPs remain installation-specific verification requirements. Native-speaker translation review remains necessary. Official installation assets are the ZIP and checksum attached to the corresponding GitHub Release; local audit candidates are not published releases.
 
 PHPStan was not run: this repository has no installed analysis environment or platform stubs.
 
@@ -347,4 +347,8 @@ php tests/module-list.php
 python3 tests/export.py
 ```
 
-Before production use, test installation/initialization, native consent and withdrawal, customer login/logout, CSV download, database permissions and two-shop isolation on actual PrestaShop 8 and 9 installations. API doubles and local browser fixtures do not replace that platform acceptance.
+The reported merchant acceptance covers the native consent and Heureka integration, not every journal feature. Before production use, test installation/initialization, customer login/logout, CSV download, database permissions and two-shop isolation on the actual PrestaShop installation. API doubles and local browser fixtures do not replace that platform acceptance.
+
+### Reported merchant acceptance
+
+On 23 October 2026, the merchant verified Consent API 2.0 / protocol 2.1 with native source, analytics grant/denial, restoration after reload and withdrawal blocking Heureka on later page loads. Heureka product/order SDK loading and a conversion accepted with HTTP 201 and dashboard confirmation were also reported. This evidence applies to the tested installation; exact platform/PHP/theme versions were not supplied. Absence of duplicate harvest requests, exact XML-feed ITEM_ID matching, Heureka.cz and all external CMPs were not conclusively verified.

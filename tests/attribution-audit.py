@@ -8,6 +8,7 @@ import html
 import json
 import re
 import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/footer-fixes'
@@ -100,6 +101,11 @@ for(let i=0;i<names.length;i++){
  check(credits().length===1,'Standalone credit '+order[0]);
 }
 fixture.innerHTML=names.map(n=>blocks[n]).join('');JooboxAttribution.reconcile();
+fixture.insertAdjacentHTML('beforeend','<p id="theme-credit">Tento <a href="https://joobox.eu/sk-sk/article">e-shop</a> používa <a href="https://joobox.eu">prestashop</a></p>');
+JooboxAttribution.reconcile();check(credits().length===1,'Theme prestashop link must not hide module attribution');
+fixture.insertAdjacentHTML('beforeend','<p id="other-brand"><a href="https://joobox.eu/">joobox.eu</a></p>');
+JooboxAttribution.reconcile();check(credits().length===1,'Generic brand link must not hide module attribution');
+
 credits()[0].remove();JooboxAttribution.reconcile();check(credits().length===1,'Fallback after owner removal');
 fixture.insertAdjacentHTML('afterbegin','<a id="manual" href="https://joobox.eu/">PrestaShop modul od joobox.eu</a>');
 JooboxAttribution.reconcile();check(credits().length===0&&visible(document.getElementById('manual')),'Existing manual footer credit retained');
@@ -109,7 +115,7 @@ document.getElementById('results').textContent=JSON.stringify({pass:true,modules
 p = OUT / 'actual-attribution-browser.html'
 p.write_text('<!doctype html><meta charset="utf-8"><footer id="fixture"></footer><pre id="results"></pre><script>try{' + js + '}catch(e){document.getElementById("results").textContent=JSON.stringify({pass:false,error:e.message});}</script>')
 chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-result = subprocess.run([chrome, '--headless', '--no-sandbox', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--virtual-time-budget=2000', '--user-data-dir=' + str(OUT / 'chrome-actual-attribution'), '--dump-dom', p.as_uri()], capture_output=True, text=True, timeout=60)
+result = subprocess.run([chrome, '--headless', '--no-sandbox', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--virtual-time-budget=2000', '--user-data-dir=' + tempfile.mkdtemp(prefix='joobox-attribution-'), '--dump-dom', p.as_uri()], capture_output=True, text=True, timeout=60)
 if result.returncode:
     raise RuntimeError(result.stderr[:2500])
 match = re.search(r'<pre id="results">(.*?)</pre>', result.stdout)
