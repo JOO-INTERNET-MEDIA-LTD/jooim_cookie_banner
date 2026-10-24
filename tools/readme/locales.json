@@ -1,0 +1,1654 @@
+{
+  "en": {
+    "name": "English",
+    "headings": [
+      "Overview",
+      "Main features",
+      "Requirements",
+      "Supported versions",
+      "Installation",
+      "Configuration",
+      "Consent integration",
+      "Usage",
+      "Testing and verification",
+      "Troubleshooting",
+      "Compatibility and limitations",
+      "Frequently asked questions",
+      "Updates",
+      "License",
+      "Author and support"
+    ],
+    "common": {
+      "scope": "User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.",
+      "requirements": "Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately.",
+      "platforms": "Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation.",
+      "installation": "Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP.",
+      "verification": "Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance.",
+      "troubleshooting": "Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output.",
+      "limitations": "No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling.",
+      "faq": "No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts.",
+      "updates": "Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically.",
+      "license": "Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit.",
+      "support": "This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Shop-specific cookie decisions and Google Consent Mode v2.",
+        "features": "Accept all, reject optional cookies, save individual preferences and withdraw through the footer. Necessary, preferences, analytics, marketing, ad_user_data and ad_personalization remain distinct.",
+        "configuration": "Configure HTTPS policy URL, revision, translated inventory and storefront texts, appearance/colors and optional GTM. Consent records support retention and CSV export; module classification is integration metadata, not arbitrary hook blocking.",
+        "consent": "Basic is default; explicitly enabled Advanced allows restricted Google requests before consent. Joobox, Cookiebot and custom adapters require one authority. JOObox Consent API 2.0 / protocol 2.1 connects compatible GA4, Meta and Heureka modules.",
+        "usage": "Use footer settings to reopen preferences; withdrawal denies optional categories and reopens the introduction. Cookie choices last up to 180 days. Journal records browser-reported decisions, not verified identity; external CMPs keep their own evidence."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Consent-aware GA4 visits and ecommerce measurement.",
+        "features": "Automatic page_view, initial view_item, view_cart, begin_checkout, cart quantity deltas and authorized purchase. Product-list, selection, shipping and payment events require adapters; refunds are not implemented.",
+        "configuration": "Enter GA4 Measurement ID G-…, choose the matching consent source and optional Debug mode. Orders: transaction identity and minimum order ID. Advanced: categories, opt-in User-ID and enhanced purchases; configure the Google/GTM side separately.",
+        "consent": "Automatic selection uses native JOObox or unambiguous Cookiebot. Basic blocks unknown/denied analytics; explicit Advanced is a restricted Google exception. Advertising grants stay independent; withdrawal blocks future unauthorized events.",
+        "usage": "Use GA4 DebugView and local diagnostics. Cart 1→2 sends quantity 1; dual notifications must not duplicate events. Values exclude tax; purchase excludes shipping/wrapping after discounts. scroll and user_engagement remain Google automatic. The cart fix still needs merchant DebugView acceptance."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk and Heureka.cz OCM v2 product and order conversion measurement; no XML feed generation.",
+        "features": "Shop-isolated settings, product/combination/reference IDs, stored order currency/prices, selectable tax reporting and optional validated-order filter.",
+        "configuration": "Select the market and its Conversion Tracking (New) public key: supported format 36 alphanumeric characters. API Gateway Basic/Base64 credentials and Verified by Customers keys are different. Match ITEM_ID, names and tax mode to your independent XML feed.",
+        "consent": "Select the same consent source as cooperating modules. Native JOObox or explicit Cookiebot/custom mapping grants analytics only from actual choices. Unknown/denied blocks the SDK; Google Advanced alone never permits Heureka.",
+        "usage": "Grant analytics, visit a product with ?hgtid=test and inspect the regional SDK and conversion request. HTTP 201 indicates acceptance of that request; HTTP 401 requires checking the conversion key/market, not Gateway credentials. Check dashboard, totals and duplicates; later refunds/payment changes are not synchronized."
+      }
+    },
+    "manual": "Manual",
+    "settings": "Settings",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "sk": {
+    "name": "Slovenčina",
+    "headings": [
+      "Prehľad",
+      "Hlavné funkcie",
+      "Požiadavky",
+      "Podporované verzie",
+      "Inštalácia",
+      "Konfigurácia",
+      "Integrácia súhlasu",
+      "Používanie",
+      "Testovanie a overenie",
+      "Riešenie problémov",
+      "Kompatibilita a obmedzenia",
+      "Časté otázky",
+      "Aktualizácie",
+      "Licencia",
+      "Autor a podpora"
+    ],
+    "common": {
+      "scope": "Používateľská príručka. Regionálne varianty používajú spoločný jazykový návod; kontrola rodeným hovoriacim nebola vykonaná. Anglická technická referencia obsahuje ďalšie vývojárske podrobnosti.",
+      "requirements": "Vyžaduje sa administrátorský prístup, funkčný obchod, JavaScript a hooky témy. Každý obchod v multishop nastavte osobitne.",
+      "platforms": "Cieľ: PrestaShop 8.x a9.x. Syntax modulu je kompatibilná s PHP 7.4; použite PHP podporované konkrétnou verziou PrestaShop. Otestujte reálnu inštaláciu.",
+      "installation": "Vytvorte zálohu a použite testovací obchod. Z príloh GitHub vydania stiahnite inštalačný ZIP a SHA256, overte kontrolný súčet a nahrajte cez správcu modulov. Nepoužívajte automatický Source code ZIP.",
+      "verification": "Otestujte neznámy, odmietnutý, udelený, obnovený a odvolaný súhlas; skontrolujte sieťové požiadavky a úložisko. Overte sumy produktov/objednávok a oddelenie dvoch obchodov. Diagnostika nepotvrdzuje prijatie poskytovateľom.",
+      "troubleshooting": "Skontrolujte obchod, zdroj súhlasu, uložené nastavenia, hooky, CSP, blokovanie reklám a cache. Nevynucujte súhlas a nezdieľajte kľúče ani zákaznícke údaje v diagnostike.",
+      "limitations": "Nejde o všeobecnú právnu ani platformovú certifikáciu. Otestujte tému, pokladňu, optimalizácie, prehliadače a multishop. Odoslané údaje nemožno vziať späť; čistenie SDK závisí od poskytovateľa.",
+      "faq": "Meranie nefunguje? Najprv overte skutočný analytický súhlas. Modul nenastavuje účty Google/Heureka ani automaticky neblokuje nesúvisiace skripty.",
+      "updates": "Zálohujte, overený ZIP otestujte a zopakujte akceptačné skúšky. Panel aktualizácií kontroluje údaje o vydaní; aktualizácie neinštaluje automaticky.",
+      "license": "Vlastná licencia odvodená od MIT, nie štandardná MIT. V každom obchode ponechajte viditeľný klikateľný odkaz joobox.eu vo footeri; moduly Joobox zdieľajú jeden odkaz.",
+      "support": "Bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, produkčné testovanie, aktualizácie a riešenie problémov sú platené služby Joobox PrestaShop Cloud alebo služby výslovne dohodnuté s JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Rozhodnutia o cookies pre každý obchod a Google Consent Mode v2.",
+        "features": "Prijatie všetkého, odmietnutie voliteľných cookies, uloženie vlastných volieb a odvolanie vo footeri. Nevyhnutné, preferencie, analytika, marketing, ad_user_data a ad_personalization zostávajú oddelené.",
+        "configuration": "Nastavte HTTPS zásady, revíziu, preložený inventár a texty, vzhľad/farby a voliteľne GTM. Záznamy súhlasu podporujú uchovávanie a CSV; kategorizácia modulov automaticky neblokuje ľubovoľné hooky.",
+        "consent": "Predvolený Basic; výslovný Advanced povoľuje obmedzené požiadavky Google pred súhlasom. Joobox, Cookiebot a vlastné adaptéry vyžadujú jeden autoritatívny zdroj. JOObox Consent API 2.0/protokol 2.1 prepája kompatibilné GA4, Meta a Heureka moduly.",
+        "usage": "Vo footeri znovu otvorte nastavenia; odvolanie odmietne voliteľné kategórie a otvorí úvodné okno. Voľby platia najviac 180 dní. Denník zaznamenáva rozhodnutia prehliadača, nie overenú totožnosť; externé CMP vedú vlastné dôkazy."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Návštevy a elektronický obchod v GA4 podľa súhlasu.",
+        "features": "Automatické page_view, úvodné view_item, view_cart, begin_checkout, rozdiely množstva a autorizovaný purchase. Zoznamy, výber produktov, doprava a platba vyžadujú adaptéry; refund nie je implementovaný.",
+        "configuration": "Zadajte GA4 Measurement ID G-…, zodpovedajúci zdroj súhlasu a voliteľný režim Debug. Objednávky: identifikátor transakcie a minimálne ID. Pokročilé: kategórie, voliteľné User-ID a rozšírené nákupy; Google/GTM nastavte samostatne.",
+        "consent": "Automatický výber používa natívny JOObox alebo jednoznačný Cookiebot. Basic blokuje neznámy/odmietnutý analytický súhlas; výslovný Advanced je obmedzená výnimka Google. Reklamné súhlasy sú nezávislé; odvolanie blokuje budúce nepovolené udalosti.",
+        "usage": "Použite GA4 DebugView a lokálnu diagnostiku. Košík1→2 odošle quantity 1; dvojité oznámenia nesmú duplikovať udalosti. Hodnoty sú bez DPH; purchase bez dopravy/balenia po zľavách. scroll a user_engagement zbiera Google automaticky. Oprava košíka ešte vyžaduje akceptáciu v DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Meranie produktov a objednávkových konverzií Heureka.sk/Heureka.cz OCM v2; negeneruje XML feed.",
+        "features": "Oddelené obchody, ID produktu/kombinácie/referencie, uložená mena/ceny objednávky, voliteľný daňový režim a filter platných objednávok.",
+        "configuration": "Vyberte trh a verejný kľúč Meranie konverzií(nové): podporovaných 36 alfanumerických znakov. API Gateway Basic/Base64 a Overené zákazníkmi používajú iné údaje. Zlaďte ITEM_ID, názvy a daňový režim s nezávislým XML feedom.",
+        "consent": "Vyberte rovnaký zdroj súhlasu ako v spolupracujúcich moduloch. Natívny JOObox alebo výslovný Cookiebot/vlastný adaptér vychádza zo skutočných analytických volieb. Neznámy/odmietnutý súhlas blokuje SDK; samotný Google Advanced Heureku nepovolí.",
+        "usage": "Udeľte analytický súhlas, otvorte produkt s ?hgtid=test a skontrolujte regionálne SDK a konverznú požiadavku. HTTP 201 znamená prijatie tejto požiadavky; pri HTTP 401 overte konverzný kľúč/trh, nie Gateway údaje. Overte administráciu, sumy a duplicity; neskoršie refundácie/platby sa nesynchronizujú."
+      }
+    },
+    "manual": "Manuál",
+    "settings": "Nastavenia",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "cs": {
+    "name": "Čeština",
+    "headings": [
+      "Přehled",
+      "Hlavní funkce",
+      "Požadavky",
+      "Podporované verze",
+      "Instalace",
+      "Konfigurace",
+      "Integrace souhlasu",
+      "Použití",
+      "Testování a ověření",
+      "Řešení problémů",
+      "Kompatibilita a omezení",
+      "Časté dotazy",
+      "Aktualizace",
+      "Licence",
+      "Autor a podpora"
+    ],
+    "common": {
+      "scope": "Uživatelská příručka. Regionální varianty sdílejí jazykový návod; kontrola rodilým mluvčím neproběhla. Další vývojářské podrobnosti obsahuje anglická technická reference.",
+      "requirements": "Vyžaduje se správce, funkční obchod, JavaScript a hooky tématu. Každý obchod nastavte samostatně.",
+      "platforms": "Cíl: PrestaShop 8.x/9.x. Syntax odpovídá PHP 7.4; použijte PHP podporované konkrétní verzí PrestaShop a ověřte instalaci.",
+      "installation": "Zálohujte a testujte mimo produkci. Stáhněte instalační ZIP a SHA256 z příloh vydání GitHub, ověřte součet a nahrajte přes správce modulů. Nepoužívejte automatický Source code ZIP.",
+      "verification": "Ověřte neznámý, odmítnutý, udělený, obnovený a odvolaný souhlas, síťové požadavky, úložiště, částky a oddělení obchodů. Diagnostika nepotvrzuje přijetí poskytovatelem.",
+      "troubleshooting": "Zkontrolujte obchod, zdroj souhlasu, nastavení, hooky, CSP, blokování reklam a cache. Nevynucujte souhlas; nesdílejte klíče ani zákaznické údaje.",
+      "limitations": "Bez všeobecné právní či platformové certifikace. Otestujte téma, pokladnu, optimalizace, prohlížeče a multishop. Odeslaná data nelze odvolat; úklid SDK závisí na poskytovateli.",
+      "faq": "Nefunguje měření? Nejdříve ověřte skutečný analytický souhlas. Modul nenastavuje účty Google/Heureka ani automaticky neblokuje cizí skripty.",
+      "updates": "Zálohujte, ověřený ZIP nejdříve vyzkoušejte a zopakujte akceptační testy. Kontrola vydání neinstaluje aktualizace automaticky.",
+      "license": "Vlastní licence odvozená od MIT, nikoli standardní MIT. V každém obchodě ponechte viditelný klikací odkaz joobox.eu v zápatí; moduly sdílejí jeden odkaz.",
+      "support": "Bezplatný modul nemá individuální technickou podporu. Instalace, konfigurace, produkční testy, aktualizace a řešení problémů jsou placené služby Joobox PrestaShop Cloud nebo služby výslovně dohodnuté s JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Rozhodnutí o cookies pro jednotlivé obchody a Google Consent Mode v2.",
+        "features": "Přijetí všeho, odmítnutí volitelných cookies, uložení předvoleb a odvolání v zápatí. Oddělené nezbytné, předvolby, analytika, marketing, ad_user_data a ad_personalization.",
+        "configuration": "Nastavte HTTPS zásady, revizi, přeložený inventář/texty, vzhled/barvy a volitelně GTM. Záznamy mají uchovávání a CSV; kategorizace modulů neblokuje libovolné hooky.",
+        "consent": "Výchozí Basic; výslovný Advanced dovoluje omezené požadavky Google před souhlasem. Joobox/Cookiebot/vlastní adaptér musí mít jednoho správce souhlasu. JOObox Consent API 2.0/protokol 2.1 propojuje GA4, Meta a Heureku.",
+        "usage": "Zápatí otevírá předvolby; odvolání zakáže volitelné kategorie a otevře úvod. Volby platí nejvýše 180 dní. Záznam dokládá hlášení prohlížeče, nikoli ověřenou totožnost; externí CMP vede vlastní evidenci."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Měření návštěv a elektronického obchodu GA4 podle souhlasu.",
+        "features": "Automatické page_view, úvodní view_item, view_cart, begin_checkout, rozdíly množství a autorizovaný purchase. Seznamy, výběr, doprava a platba potřebují adaptéry; refund není implementován.",
+        "configuration": "Zadejte GA4 Measurement ID G-…, odpovídající zdroj souhlasu a volitelný Debug. Objednávky: identita transakce a minimální ID. Pokročilé: kategorie, volitelné User-ID a rozšířené nákupy; Google/GTM nastavte zvlášť.",
+        "consent": "Automatika používá nativní JOObox nebo jednoznačný Cookiebot. Basic blokuje neznámý/odmítnutý analytický souhlas; explicitní Advanced je omezená výjimka Google. Reklamní volby jsou nezávislé; odvolání zastaví budoucí nepovolené události.",
+        "usage": "Použijte GA4 DebugView a diagnostiku. Košík1→2 odešle quantity 1; dvojí oznámení nesmí duplikovat události. Hodnoty jsou bez DPH; purchase bez dopravy/balení po slevách. scroll/user_engagement sbírá Google. Oprava košíku čeká na přijetí v DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Produktové a objednávkové konverze Heureka.sk/Heureka.cz OCM v2; nevytváří XML feed.",
+        "features": "Oddělené obchody, ID produktu/kombinace/reference, historické ceny/měna, volba daní a filtr platných objednávek.",
+        "configuration": "Vyberte trh a veřejný klíč Měření konverzí(nové): podporováno 36 alfanumerických znaků. API Gateway Basic/Base64 a Ověřeno zákazníky používají jiné údaje. Slaďte ITEM_ID, názvy a daně s nezávislým XML feedem.",
+        "consent": "Zdroj souhlasu musí odpovídat ostatním modulům. Nativní JOObox nebo výslovný Cookiebot/vlastní adaptér vychází ze skutečné analytické volby. Neznámý/odmítnutý souhlas blokuje SDK; Google Advanced sám Heureku nepovoluje.",
+        "usage": "Povolte analytiku, otevřete produkt s ?hgtid=test a ověřte regionální SDK a požadavek. HTTP 201 znamená přijetí tohoto požadavku; HTTP 401 vyžaduje kontrolu konverzního klíče/trhu, nikoli Gateway údajů. Ověřte administraci, částky a duplicity; pozdější refundace/platby se nesynchronizují."
+      }
+    },
+    "manual": "Manuál",
+    "settings": "Nastavení",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "de": {
+    "name": "Deutsch",
+    "headings": [
+      "Überblick",
+      "Hauptfunktionen",
+      "Voraussetzungen",
+      "Unterstützte Versionen",
+      "Installation",
+      "Konfiguration",
+      "Einwilligungsintegration",
+      "Verwendung",
+      "Tests und Prüfung",
+      "Fehlerbehebung",
+      "Kompatibilität und Grenzen",
+      "Häufige Fragen",
+      "Aktualisierungen",
+      "Lizenz",
+      "Autor und Support"
+    ],
+    "common": {
+      "scope": "Benutzerhandbuch. Regionale Varianten verwenden dieselbe Sprachfassung; keine muttersprachliche Prüfung. Weitere Entwicklerdetails stehen in der englischen technischen Referenz.",
+      "requirements": "Administratorzugriff, funktionsfähiger Shop, JavaScript und Theme-Hooks erforderlich. Jeden Multishop getrennt konfigurieren.",
+      "platforms": "Ziel: PrestaShop 8.x/9.x. PHP 7.4-kompatible Syntax; die PHP-Vorgaben der jeweiligen PrestaShop-Version gelten. Installation testen.",
+      "installation": "Sichern und im Testshop prüfen. Installations-ZIP und SHA256 aus den GitHub-Release-Anlagen laden, Prüfsumme kontrollieren und im Modulmanager hochladen. Nicht das automatische Source code ZIP installieren.",
+      "verification": "Unbekannte, verweigerte, erteilte, wiederhergestellte und widerrufene Einwilligung testen; Netzwerk, Speicher, Beträge und Shop-Trennung prüfen. Diagnose bestätigt keinen Anbieterempfang.",
+      "troubleshooting": "Shop, Einwilligungsquelle, Einstellungen, Hooks, CSP, Werbeblocker und Cache prüfen. Einwilligung nicht erzwingen; keine Schlüssel oder Kundendaten veröffentlichen.",
+      "limitations": "Keine allgemeine Rechts- oder Plattformzertifizierung. Theme, Checkout, Optimierung, Browser und Multishop testen. Gesendete Daten sind nicht rückholbar; SDK-Bereinigung ist anbieterspezifisch.",
+      "faq": "Keine Messung? Zuerst tatsächliche Analyse-Einwilligung prüfen. Das Modul konfiguriert keine Google/Heureka-Konten und blockiert keine fremden Skripte automatisch.",
+      "updates": "Sichern, geprüftes ZIP zunächst testen und Abnahme wiederholen. Die Versionsprüfung installiert keine Updates automatisch.",
+      "license": "Eigene MIT-abgeleitete Lizenz, keine Standard-MIT. Sichtbaren anklickbaren joobox.eu-Link im Footer jedes Shops behalten; Joobox-Module teilen einen Link.",
+      "support": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Shopbezogene Cookie-Entscheidungen und Google Consent Mode v2.",
+        "features": "Alle akzeptieren, optionale Cookies ablehnen, Einstellungen speichern und im Footer widerrufen. Notwendig, Präferenzen, Analyse, Marketing, ad_user_data und ad_personalization bleiben getrennt.",
+        "configuration": "HTTPS-Richtlinie, Revision, übersetztes Verzeichnis/Texte, Darstellung/Farben und optional GTM einstellen. Einwilligungsprotokoll mit Aufbewahrung/CSV; Modulklassifizierung blockiert nicht beliebige Hooks.",
+        "consent": "Basic ist Standard; ausdrücklich aktiviertes Advanced erlaubt eingeschränkte Google-Anfragen vor Einwilligung. Joobox/Cookiebot/eigene Adapter benötigen eine zuständige Quelle. JOObox Consent API 2.0/Protokoll 2.1 verbindet GA4, Meta und Heureka.",
+        "usage": "Footer öffnet Einstellungen; Widerruf verweigert optionale Kategorien und öffnet den Einstieg erneut. Entscheidungen gelten höchstens 180 Tage. Protokolle belegen Browsermeldungen, keine geprüfte Identität; externe CMPs führen eigene Nachweise."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Einwilligungsabhängige GA4-Besuchs- und E-Commerce-Messung.",
+        "features": "Automatische page_view, anfängliche view_item, view_cart, begin_checkout, Warenkorb-Mengendifferenzen und autorisierte purchase. Listen, Auswahl, Versand/Zahlung benötigen Adapter; refund fehlt.",
+        "configuration": "GA4 Measurement ID G-…, passende Einwilligungsquelle und optional Debug eintragen. Bestellungen: Transaktionskennung/Mindest-ID. Erweitert: Kategorien, optional User-ID/erweiterte Käufe; Google/GTM separat konfigurieren.",
+        "consent": "Automatisch: natives JOObox oder eindeutig erkanntes Cookiebot. Basic blockiert unbekannte/verweigerte Analyse; ausdrücklich aktiviertes Advanced ist eine eingeschränkte Google-Ausnahme. Werbeeinwilligungen bleiben unabhängig; Widerruf stoppt künftige unzulässige Ereignisse.",
+        "usage": "GA4 DebugView und Diagnose nutzen. Warenkorb1→2 sendet quantity 1; doppelte Meldungen dürfen nicht doppelt messen. Werte ohne Steuer; purchase nach Rabatten ohne Versand/Verpackung. scroll/user_engagement bleiben Google-automatisch. Warenkorbreparatur benötigt noch Händlerabnahme in DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 für Produktbesuche und Bestellkonversionen; kein XML-Feedgenerator.",
+        "features": "Getrennte Shops, Produkt-/Varianten-/Referenzkennungen, historische Preise/Währung, Steuerwahl und Filter gültiger Bestellungen.",
+        "configuration": "Markt und öffentlichen Schlüssel aus Conversion Tracking(New) wählen: unterstützt 36 alphanumerische Zeichen. API-Gateway-Basic/Base64 und Verified-by-Customers-Schlüssel sind andere Zugangsdaten. ITEM_ID, Namen und Steuerwahl mit dem unabhängigen XML-Feed abgleichen.",
+        "consent": "Gleiche Einwilligungsquelle wie andere Module wählen. Natives JOObox oder explizites Cookiebot/eigener Adapter übernimmt tatsächliche Analyseentscheidungen. Unbekannt/verweigert blockiert das SDK; Google Advanced allein erlaubt Heureka nicht.",
+        "usage": "Analyse erlauben, Produkt mit ?hgtid=test öffnen und regionales SDK/Anfrage prüfen. HTTP 201 bestätigt diese Anfrage; bei HTTP 401 Konversionsschlüssel/Markt statt Gateway-Zugangsdaten prüfen. Portal, Beträge und Duplikate kontrollieren; spätere Erstattungen/Zahlungen werden nicht synchronisiert."
+      }
+    },
+    "manual": "Handbuch",
+    "settings": "Einstellungen",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "fr": {
+    "name": "Français",
+    "headings": [
+      "Présentation",
+      "Fonctionnalités",
+      "Prérequis",
+      "Versions prises en charge",
+      "Installation",
+      "Configuration",
+      "Intégration du consentement",
+      "Utilisation",
+      "Tests et vérification",
+      "Dépannage",
+      "Compatibilité et limites",
+      "Questions fréquentes",
+      "Mises à jour",
+      "Licence",
+      "Auteur et assistance"
+    ],
+    "common": {
+      "scope": "Guide utilisateur. Les variantes régionales partagent cette traduction; aucune révision par un locuteur natif. La référence technique anglaise fournit les détails supplémentaires destinés aux développeurs.",
+      "requirements": "Accès administrateur, boutique opérationnelle, JavaScript et hooks du thème requis. Configurez chaque boutique séparément.",
+      "platforms": "Cible: PrestaShop 8.x/9.x. Syntaxe compatible PHP 7.4; respectez la version PHP exigée par votre PrestaShop et testez l’installation.",
+      "installation": "Sauvegardez et testez en préproduction. Téléchargez le ZIP d’installation et SHA256 des pièces jointes GitHub, vérifiez la somme et importez via le gestionnaire de modules. N’utilisez pas le Source code ZIP automatique.",
+      "verification": "Testez les consentements inconnu, refusé, accordé, restauré et retiré; vérifiez réseau, stockage, montants et séparation des boutiques. Le diagnostic ne prouve pas la réception du fournisseur.",
+      "troubleshooting": "Vérifiez boutique, source du consentement, réglages, hooks, CSP, bloqueurs et cache. Ne forcez pas le consentement et ne partagez ni clés ni données clients.",
+      "limitations": "Aucune certification juridique ou plateforme générale. Testez thème, paiement, optimisation, navigateurs et multiboutique. Les données envoyées ne peuvent être rappelées; le nettoyage du SDK dépend du fournisseur.",
+      "faq": "Aucune mesure? Vérifiez d’abord le consentement analytique réel. Le module ne configure pas les comptes Google/Heureka et ne bloque pas automatiquement les scripts tiers.",
+      "updates": "Sauvegardez, testez le ZIP validé et répétez la recette. La vérification des versions n’installe pas automatiquement les mises à jour.",
+      "license": "Licence personnalisée dérivée de MIT, pas la licence MIT standard. Conservez le lien joobox.eu visible et cliquable en pied de chaque boutique; les modules partagent un seul lien.",
+      "support": "Ce module GitHub gratuit ne comprend pas d’assistance technique individuelle. Installation, configuration, tests en production, mises à jour et dépannage relèvent des services payants Joobox PrestaShop Cloud ou convenus expressément avec JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Choix des cookies par boutique et Google Consent Mode v2.",
+        "features": "Accepter tout, refuser le facultatif, enregistrer les préférences et retirer via le pied de page. Nécessaire, préférences, analyse, marketing, ad_user_data et ad_personalization restent distincts.",
+        "configuration": "Configurez politique HTTPS, révision, inventaire/textes traduits, apparence/couleurs et éventuellement GTM. Journal avec conservation/CSV; la classification des modules ne bloque pas tous les hooks.",
+        "consent": "Basic par défaut; Advanced explicite permet des requêtes Google limitées avant consentement. Joobox/Cookiebot/adaptateur personnalisé exigent une seule autorité. JOObox Consent API 2.0/protocole 2.1 relie GA4, Meta et Heureka.",
+        "usage": "Le pied de page rouvre les préférences; le retrait refuse le facultatif et réaffiche l’introduction. Choix conservés au plus 180 jours. Le journal rapporte l’action du navigateur, pas une identité vérifiée; les CMP externes conservent leurs preuves."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Mesure GA4 des visites et du commerce électronique selon le consentement.",
+        "features": "page_view, view_item initial, view_cart, begin_checkout, écarts de quantité et purchase autorisé automatiques. Listes, sélection, livraison/paiement nécessitent des adaptateurs; refund absent.",
+        "configuration": "Saisissez GA4 Measurement ID G-…, la source correspondante et éventuellement Debug. Commandes: identifiant de transaction/ID minimal. Avancé: catégories, User-ID et achats enrichis facultatifs; configurez Google/GTM séparément.",
+        "consent": "Sélection automatique: JOObox natif ou Cookiebot non ambigu. Basic bloque l’analyse inconnue/refusée; Advanced explicite est une exception Google limitée. Les consentements publicitaires sont indépendants; le retrait bloque les futurs événements non autorisés.",
+        "usage": "Utilisez GA4 DebugView et le diagnostic. Panier1→2 envoie quantity 1; pas de doublons entre notifications. Valeurs hors taxes; purchase après remises sans livraison/emballage. scroll/user_engagement restent automatiques Google. Le correctif panier attend la validation du marchand dans DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Mesure OCM v2 des produits et conversions de commandes sur Heureka.sk/Heureka.cz; aucun flux XML généré.",
+        "features": "Boutiques isolées, identifiants produit/déclinaison/référence, prix/devise historiques, choix fiscal et filtre des commandes valides.",
+        "configuration": "Choisissez marché et clé publique Conversion Tracking(New): format pris en charge 36 caractères alphanumériques. API Gateway Basic/Base64 et Verified by Customers utilisent d’autres clés. Alignez ITEM_ID, noms et taxes sur votre flux XML indépendant.",
+        "consent": "Choisissez la même source que les autres modules. JOObox natif ou Cookiebot/adaptateur personnalisé explicite traduit les choix analytiques réels. Inconnu/refusé bloque le SDK; Google Advanced seul n’autorise jamais Heureka.",
+        "usage": "Accordez l’analyse, ouvrez un produit avec ?hgtid=test et inspectez SDK régional/requête. HTTP 201 confirme cette requête; HTTP 401 impose de vérifier clé de conversion/marché, pas les identifiants Gateway. Vérifiez portail, montants et doublons; remboursements/paiements ultérieurs non synchronisés."
+      }
+    },
+    "manual": "Manuel",
+    "settings": "Paramètres",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "pl": {
+    "name": "Polski",
+    "headings": [
+      "Przegląd",
+      "Główne funkcje",
+      "Wymagania",
+      "Obsługiwane wersje",
+      "Instalacja",
+      "Konfiguracja",
+      "Integracja zgody",
+      "Użytkowanie",
+      "Testy i weryfikacja",
+      "Rozwiązywanie problemów",
+      "Zgodność i ograniczenia",
+      "Częste pytania",
+      "Aktualizacje",
+      "Licencja",
+      "Autor i wsparcie"
+    ],
+    "common": {
+      "scope": "Instrukcja użytkownika. Warianty regionalne współdzielą tłumaczenie; nie przeprowadzono weryfikacji przez rodzimego użytkownika języka. Dodatkowe szczegóły techniczne są po angielsku.",
+      "requirements": "Wymagane: administrator, działający sklep, JavaScript i hooki motywu. Każdy sklep konfiguruj osobno.",
+      "platforms": "Cel: PrestaShop 8.x/9.x. Składnia zgodna z PHP 7.4; użyj PHP wymaganego przez konkretną wersję PrestaShop i przetestuj instalację.",
+      "installation": "Wykonaj kopię i testuj poza produkcją. Pobierz instalacyjny ZIP i SHA256 z załączników wydania GitHub, sprawdź sumę i wgraj przez menedżera modułów. Nie instaluj automatycznego Source code ZIP.",
+      "verification": "Sprawdź zgodę nieznaną, odmowę, akceptację, przywrócenie i wycofanie; sieć, pamięć, kwoty i rozdzielenie sklepów. Diagnostyka nie dowodzi przyjęcia przez dostawcę.",
+      "troubleshooting": "Sprawdź sklep, źródło zgody, ustawienia, hooki, CSP, blokery i cache. Nie wymuszaj zgody ani nie ujawniaj kluczy lub danych klientów.",
+      "limitations": "Brak ogólnej certyfikacji prawnej lub platformowej. Sprawdź motyw, kasę, optymalizacje, przeglądarki i multisklep. Wysłanych danych nie można cofnąć; usuwanie danych SDK zależy od dostawcy.",
+      "faq": "Brak pomiaru? Najpierw sprawdź rzeczywistą zgodę analityczną. Moduł nie konfiguruje kont Google/Heureka ani automatycznie nie blokuje obcych skryptów.",
+      "updates": "Wykonaj kopię, przetestuj zatwierdzony ZIP i powtórz odbiór. Kontrola wersji nie instaluje aktualizacji automatycznie.",
+      "license": "Licencja własna oparta na MIT, nie standardowa MIT. Zachowaj widoczny klikalny odnośnik joobox.eu w stopce każdego sklepu; moduły współdzielą jeden odnośnik.",
+      "support": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Decyzje dotyczące cookies według sklepu i Google Consent Mode v2.",
+        "features": "Akceptacja wszystkich, odrzucenie opcjonalnych, zapis preferencji i wycofanie w stopce. Niezbędne, preferencje, analityka, marketing, ad_user_data i ad_personalization pozostają oddzielne.",
+        "configuration": "Ustaw politykę HTTPS, rewizję, tłumaczony wykaz/teksty, wygląd/kolory i opcjonalnie GTM. Rejestr z retencją/CSV; klasyfikacja modułów nie blokuje dowolnych hooków.",
+        "consent": "Domyślnie Basic; jawny Advanced dopuszcza ograniczone żądania Google przed zgodą. Joobox/Cookiebot/własny adapter wymagają jednego źródła nadrzędnego. JOObox Consent API 2.0/protokół 2.1 łączy GA4, Meta i Heurekę.",
+        "usage": "Stopka ponownie otwiera preferencje; wycofanie odrzuca opcjonalne kategorie i pokazuje okno początkowe. Wybory trwają do 180 dni. Rejestr opisuje zgłoszenia przeglądarki, nie zweryfikowaną tożsamość; zewnętrzne CMP mają własne dowody."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Pomiar wizyt i e-commerce GA4 zależny od zgody.",
+        "features": "Automatyczne page_view, początkowe view_item, view_cart, begin_checkout, różnice ilości i autoryzowany purchase. Listy, wybór, dostawa/płatność wymagają adapterów; refund niezaimplementowany.",
+        "configuration": "Wpisz GA4 Measurement ID G-…, zgodne źródło i opcjonalny Debug. Zamówienia: identyfikator transakcji/minimalne ID. Zaawansowane: kategorie, opcjonalne User-ID i rozszerzone zakupy; Google/GTM ustaw osobno.",
+        "consent": "Automatyka używa natywnego JOObox lub jednoznacznego Cookiebot. Basic blokuje nieznaną/odrzuconą analitykę; jawny Advanced jest ograniczonym wyjątkiem Google. Zgody reklamowe są niezależne; wycofanie blokuje przyszłe niedozwolone zdarzenia.",
+        "usage": "Użyj GA4 DebugView i diagnostyki. Koszyk1→2 wysyła quantity 1; podwójne powiadomienia bez duplikatów. Wartości netto; purchase po rabatach bez dostawy/pakowania. scroll/user_engagement zbiera Google. Poprawka koszyka wymaga odbioru sprzedawcy w DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Śledzenie produktów i konwersji zamówień Heureka.sk/Heureka.cz OCM v2; bez generowania XML.",
+        "features": "Oddzielne sklepy, ID produktu/wariantu/referencji, historyczne ceny/waluta, wybór podatków i filtr poprawnych zamówień.",
+        "configuration": "Wybierz rynek i publiczny klucz Conversion Tracking(New): obsługiwane 36 znaków alfanumerycznych. API Gateway Basic/Base64 i Verified by Customers to inne dane. Dopasuj ITEM_ID, nazwy i podatki do niezależnego pliku XML.",
+        "consent": "Źródło zgody zgodne z innymi modułami. Natywny JOObox albo jawny Cookiebot/własny adapter odczytuje rzeczywisty wybór analityczny. Nieznana/odrzucona zgoda blokuje SDK; sam Google Advanced nie zezwala Heurece.",
+        "usage": "Zezwól na analitykę, otwórz produkt z ?hgtid=test, sprawdź regionalny SDK i żądanie. HTTP 201 potwierdza to żądanie; HTTP 401 wymaga kontroli klucza konwersji/rynku, nie danych Gateway. Sprawdź panel, kwoty i duplikaty; późniejsze zwroty/płatności nie są synchronizowane."
+      }
+    },
+    "manual": "Instrukcja",
+    "settings": "Ustawienia",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "es": {
+    "name": "Español",
+    "headings": [
+      "Descripción",
+      "Funciones principales",
+      "Requisitos",
+      "Versiones compatibles",
+      "Instalación",
+      "Configuración",
+      "Integración del consentimiento",
+      "Uso",
+      "Pruebas y verificación",
+      "Solución de problemas",
+      "Compatibilidad y límites",
+      "Preguntas frecuentes",
+      "Actualizaciones",
+      "Licencia",
+      "Autor y asistencia"
+    ],
+    "common": {
+      "scope": "Guía de usuario compartida por variantes regionales; sin revisión de hablante nativo. La referencia técnica inglesa contiene detalles adicionales para desarrolladores.",
+      "requirements": "Requiere administrador, tienda funcional, JavaScript y hooks del tema. Configure cada tienda por separado.",
+      "platforms": "Objetivo: PrestaShop 8.x/9.x. Sintaxis compatible con PHP 7.4; utilice el PHP exigido por su versión de PrestaShop y pruebe la instalación.",
+      "installation": "Haga copia y pruebe en preproducción. Descargue ZIP de instalación y SHA256 de los adjuntos de GitHub, compruebe la suma e importe con el gestor de módulos. No instale el Source code ZIP automático.",
+      "verification": "Pruebe consentimiento desconocido, rechazado, concedido, restaurado y retirado; red, almacenamiento, importes y separación de tiendas. El diagnóstico no demuestra recepción del proveedor.",
+      "troubleshooting": "Revise tienda, fuente de consentimiento, ajustes, hooks, CSP, bloqueadores y caché. No fuerce consentimiento ni divulgue claves/datos de clientes.",
+      "limitations": "Sin certificación jurídica o universal de plataforma. Pruebe tema, pago, optimizadores, navegadores y multitienda. Los datos enviados no se pueden recuperar; la limpieza del SDK depende del proveedor.",
+      "faq": "¿Sin medición? Compruebe primero el consentimiento analítico real. El módulo no configura cuentas Google/Heureka ni bloquea automáticamente scripts ajenos.",
+      "updates": "Haga copia, pruebe el ZIP aprobado y repita la aceptación. La comprobación de versiones no instala actualizaciones automáticamente.",
+      "license": "Licencia propia derivada de MIT, no MIT estándar. Mantenga el enlace joobox.eu visible y pulsable en el pie de cada tienda; los módulos comparten un enlace.",
+      "support": "Este módulo GitHub gratuito no incluye asistencia técnica individual. Instalación, configuración, pruebas productivas, actualizaciones y resolución de problemas son servicios de pago Joobox PrestaShop Cloud o acordados con JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Decisiones de cookies por tienda y Google Consent Mode v2.",
+        "features": "Aceptar todo, rechazar opcionales, guardar preferencias y retirar desde el pie. Necesarias, preferencias, analítica, marketing, ad_user_data y ad_personalization permanecen separadas.",
+        "configuration": "Configure política HTTPS, revisión, inventario/textos traducidos, apariencia/colores y GTM opcional. Registro con retención/CSV; clasificar módulos no bloquea cualquier hook.",
+        "consent": "Basic predeterminado; Advanced explícito permite solicitudes Google restringidas antes del consentimiento. Joobox/Cookiebot/adaptador propio requieren una autoridad. JOObox Consent API 2.0/protocolo 2.1 conecta GA4, Meta y Heureka.",
+        "usage": "El pie reabre preferencias; retirar deniega categorías opcionales y muestra la introducción. Decisiones hasta 180 días. El registro recoge acciones del navegador, no identidad verificada; las CMP externas mantienen pruebas propias."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Medición GA4 de visitas y comercio electrónico según consentimiento.",
+        "features": "page_view, view_item inicial, view_cart, begin_checkout, diferencias de cantidad y purchase autorizado automáticos. Listas, selección, envío/pago requieren adaptadores; refund no implementado.",
+        "configuration": "Introduzca GA4 Measurement ID G-…, fuente correspondiente y Debug opcional. Pedidos: identificador de transacción/ID mínimo. Avanzado: categorías, User-ID y compras mejoradas opcionales; configure Google/GTM por separado.",
+        "consent": "Selección automática: JOObox nativo o Cookiebot inequívoco. Basic bloquea analítica desconocida/rechazada; Advanced explícito es excepción Google limitada. Permisos publicitarios independientes; retirar bloquea futuros eventos no autorizados.",
+        "usage": "Use GA4 DebugView y diagnóstico. Carrito1→2 envía quantity 1; notificaciones dobles sin duplicados. Valores sin impuestos; purchase tras descuentos sin envío/embalaje. scroll/user_engagement siguen automáticos de Google. La corrección espera aceptación del comerciante en DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Medición Heureka.sk/Heureka.cz OCM v2 de productos y conversiones de pedidos; no genera XML.",
+        "features": "Tiendas aisladas, ID producto/combinación/referencia, precios/divisa históricos, modo fiscal y filtro de pedidos válidos.",
+        "configuration": "Seleccione mercado y clave pública Conversion Tracking(New): formato admitido 36 caracteres alfanuméricos. API Gateway Basic/Base64 y Verified by Customers son credenciales distintas. Alinee ITEM_ID, nombres e impuestos con su XML independiente.",
+        "consent": "Seleccione la misma fuente que otros módulos. JOObox nativo o Cookiebot/adaptador propio explícito utiliza decisiones analíticas reales. Desconocido/rechazado bloquea SDK; Google Advanced solo no autoriza Heureka.",
+        "usage": "Conceda analítica, abra producto con ?hgtid=test e inspeccione SDK regional/solicitud. HTTP 201 confirma esa solicitud; HTTP 401 requiere revisar clave de conversión/mercado, no Gateway. Revise panel, importes y duplicados; devoluciones/pagos posteriores no sincronizados."
+      }
+    },
+    "manual": "Manual",
+    "settings": "Ajustes",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "it": {
+    "name": "Italiano",
+    "headings": [
+      "Panoramica",
+      "Funzioni principali",
+      "Requisiti",
+      "Versioni supportate",
+      "Installazione",
+      "Configurazione",
+      "Integrazione del consenso",
+      "Utilizzo",
+      "Test e verifica",
+      "Risoluzione dei problemi",
+      "Compatibilità e limiti",
+      "Domande frequenti",
+      "Aggiornamenti",
+      "Licenza",
+      "Autore e assistenza"
+    ],
+    "common": {
+      "scope": "Guida condivisa dalle varianti regionali; nessuna revisione madrelingua. Ulteriori dettagli per sviluppatori sono nella documentazione tecnica inglese.",
+      "requirements": "Servono amministratore, negozio funzionante, JavaScript e hook del tema. Configurare ogni negozio separatamente.",
+      "platforms": "Obiettivo: PrestaShop 8.x/9.x. Sintassi compatibile PHP 7.4; utilizzare il PHP richiesto dalla specifica versione di PrestaShop e verificare l’installazione.",
+      "installation": "Eseguire backup e test in staging. Scaricare ZIP installabile e SHA256 dagli allegati GitHub, verificare l’hash e importare dal gestore moduli. Non installare Source code ZIP automatico.",
+      "verification": "Provare consenso sconosciuto, negato, concesso, ripristinato e revocato; controllare rete, memoria, importi e isolamento dei negozi. La diagnostica non prova la ricezione del fornitore.",
+      "troubleshooting": "Controllare negozio, fonte del consenso, impostazioni, hook, CSP, blocchi pubblicitari e cache. Non forzare il consenso né condividere chiavi/dati clienti.",
+      "limitations": "Nessuna certificazione legale o universale della piattaforma. Verificare tema, checkout, ottimizzazioni, browser e multinegozio. Dati trasmessi non richiamabili; pulizia SDK specifica del fornitore.",
+      "faq": "Nessuna misurazione? Verificare prima il consenso analitico reale. Il modulo non configura account Google/Heureka e non blocca automaticamente script estranei.",
+      "updates": "Eseguire backup, provare lo ZIP approvato e ripetere l’accettazione. Il controllo versioni non installa aggiornamenti automaticamente.",
+      "license": "Licenza personalizzata derivata da MIT, non MIT standard. Conservare il collegamento joobox.eu visibile e cliccabile nel piè di ogni negozio; i moduli condividono un collegamento.",
+      "support": "Questo modulo GitHub gratuito non offre supporto tecnico individuale. Installazione, configurazione, test produttivi, aggiornamenti e risoluzione problemi sono servizi a pagamento Joobox PrestaShop Cloud o concordati con JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Scelte cookie per negozio e Google Consent Mode v2.",
+        "features": "Accettare tutto, rifiutare facoltativi, salvare preferenze e revocare dal piè di pagina. Necessari, preferenze, analisi, marketing, ad_user_data e ad_personalization sono separati.",
+        "configuration": "Impostare informativa HTTPS, revisione, inventario/testi tradotti, aspetto/colori e GTM facoltativo. Registro con conservazione/CSV; classificare i moduli non blocca hook arbitrari.",
+        "consent": "Basic predefinito; Advanced esplicito consente richieste Google limitate prima del consenso. Joobox/Cookiebot/adattatore personalizzato richiedono una sola autorità. JOObox Consent API 2.0/protocollo 2.1 collega GA4, Meta e Heureka.",
+        "usage": "Il piè riapre le preferenze; revocare nega categorie facoltative e riapre l’introduzione. Scelte fino a 180 giorni. Il registro descrive azioni del browser, non identità verificata; CMP esterne mantengono le proprie prove."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Misurazione GA4 delle visite e dell’e-commerce secondo consenso.",
+        "features": "page_view, view_item iniziale, view_cart, begin_checkout, differenze quantità e purchase autorizzato automatici. Liste, selezione, spedizione/pagamento richiedono adattatori; refund assente.",
+        "configuration": "Inserire GA4 Measurement ID G-…, fonte corretta e Debug facoltativo. Ordini: identità transazione/ID minimo. Avanzate: categorie, User-ID e acquisti avanzati opzionali; configurare Google/GTM separatamente.",
+        "consent": "Automatico: JOObox nativo o Cookiebot inequivocabile. Basic blocca analisi sconosciuta/negata; Advanced esplicito è eccezione Google limitata. Consensi pubblicitari indipendenti; revoca blocca eventi futuri non autorizzati.",
+        "usage": "Usare GA4 DebugView e diagnostica. Carrello1→2 invia quantity 1; nessun duplicato da doppie notifiche. Valori senza imposte; purchase dopo sconti senza spedizione/imballaggio. scroll/user_engagement restano automatici Google. Correzione carrello in attesa di accettazione in DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Misurazione prodotti e conversioni ordini Heureka.sk/Heureka.cz OCM v2; nessuna generazione XML.",
+        "features": "Negozi isolati, ID prodotto/combinazione/riferimento, prezzi/valuta storici, scelta fiscale e filtro ordini validi.",
+        "configuration": "Selezionare mercato e chiave pubblica Conversion Tracking(New): supportati 36 caratteri alfanumerici. API Gateway Basic/Base64 e Verified by Customers usano credenziali diverse. Allineare ITEM_ID, nomi e imposte al feed XML indipendente.",
+        "consent": "Scegliere la stessa fonte degli altri moduli. JOObox nativo o Cookiebot/adattatore esplicito usa le scelte analitiche reali. Sconosciuto/negato blocca SDK; Google Advanced da solo non autorizza Heureka.",
+        "usage": "Consentire analisi, aprire prodotto con ?hgtid=test e controllare SDK regionale/richiesta. HTTP 201 conferma tale richiesta; per HTTP 401 verificare chiave conversioni/mercato, non Gateway. Controllare pannello, importi e duplicati; rimborsi/pagamenti successivi non sincronizzati."
+      }
+    },
+    "manual": "Manuale",
+    "settings": "Impostazioni",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "pt": {
+    "name": "Português",
+    "headings": [
+      "Visão geral",
+      "Funcionalidades",
+      "Requisitos",
+      "Versões suportadas",
+      "Instalação",
+      "Configuração",
+      "Integração do consentimento",
+      "Utilização",
+      "Testes e verificação",
+      "Resolução de problemas",
+      "Compatibilidade e limites",
+      "Perguntas frequentes",
+      "Atualizações",
+      "Licença",
+      "Autor e apoio"
+    ],
+    "common": {
+      "scope": "Guia partilhado pelas variantes regionais; sem revisão por falante nativo. A referência técnica inglesa contém mais detalhes para programadores.",
+      "requirements": "Requer administrador, loja funcional, JavaScript e hooks do tema. Configure cada loja separadamente.",
+      "platforms": "Objetivo: PrestaShop 8.x/9.x. Sintaxe compatível com PHP 7.4; utilize o PHP exigido pela sua versão PrestaShop e teste a instalação.",
+      "installation": "Faça cópia e teste em pré-produção. Descarregue ZIP de instalação e SHA256 dos anexos GitHub, verifique a soma e carregue pelo gestor de módulos. Não instale Source code ZIP automático.",
+      "verification": "Teste consentimento desconhecido, recusado, concedido, restaurado e retirado; rede, armazenamento, valores e isolamento das lojas. O diagnóstico não prova receção pelo fornecedor.",
+      "troubleshooting": "Verifique loja, origem do consentimento, definições, hooks, CSP, bloqueadores e cache. Não force consentimento nem divulgue chaves/dados de clientes.",
+      "limitations": "Sem certificação jurídica ou universal da plataforma. Teste tema, checkout, otimização, navegadores e multiloja. Dados enviados não podem ser recuperados; limpeza do SDK depende do fornecedor.",
+      "faq": "Sem medição? Verifique primeiro o consentimento analítico real. O módulo não configura contas Google/Heureka nem bloqueia automaticamente scripts alheios.",
+      "updates": "Faça cópia, teste o ZIP aprovado e repita a aceitação. A verificação de versões não instala atualizações automaticamente.",
+      "license": "Licença própria derivada de MIT, não MIT padrão. Mantenha a ligação joobox.eu visível e clicável no rodapé de cada loja; os módulos partilham uma ligação.",
+      "support": "Este módulo GitHub gratuito não inclui apoio técnico individual. Instalação, configuração, testes produtivos, atualizações e resolução de problemas são serviços pagos Joobox PrestaShop Cloud ou acordados com JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Decisões de cookies por loja e Google Consent Mode v2.",
+        "features": "Aceitar tudo, recusar opcionais, guardar preferências e retirar no rodapé. Necessários, preferências, análise, marketing, ad_user_data e ad_personalization separados.",
+        "configuration": "Configure política HTTPS, revisão, inventário/textos traduzidos, aspeto/cores e GTM opcional. Registo com retenção/CSV; classificar módulos não bloqueia hooks arbitrários.",
+        "consent": "Basic predefinido; Advanced explícito permite pedidos Google restritos antes do consentimento. Joobox/Cookiebot/adaptador próprio exigem uma autoridade. JOObox Consent API 2.0/protocolo 2.1 liga GA4, Meta e Heureka.",
+        "usage": "Rodapé reabre preferências; retirada recusa categorias opcionais e mostra introdução. Escolhas até 180 dias. Registos descrevem ações do navegador, não identidade verificada; CMP externas guardam provas próprias."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Medição GA4 de visitas e comércio eletrónico conforme consentimento.",
+        "features": "page_view, view_item inicial, view_cart, begin_checkout, diferenças de quantidade e purchase autorizado automáticos. Listas, seleção, envio/pagamento precisam de adaptadores; refund ausente.",
+        "configuration": "Introduza GA4 Measurement ID G-…, origem correspondente e Debug opcional. Encomendas: identidade transação/ID mínimo. Avançado: categorias, User-ID e compras melhoradas opcionais; configure Google/GTM separadamente.",
+        "consent": "Automático: JOObox nativo ou Cookiebot inequívoco. Basic bloqueia análise desconhecida/recusada; Advanced explícito é exceção Google restrita. Autorizações publicitárias independentes; retirada bloqueia futuros eventos não autorizados.",
+        "usage": "Use GA4 DebugView e diagnóstico. Carrinho1→2 envia quantity 1; notificações duplas sem duplicados. Valores sem impostos; purchase após descontos sem envio/embalagem. scroll/user_engagement continuam automáticos Google. Correção do carrinho aguarda aceitação no DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Produtos e conversões de encomendas Heureka.sk/Heureka.cz OCM v2; não gera XML.",
+        "features": "Lojas isoladas, ID produto/combinação/referência, preços/moeda históricos, escolha fiscal e filtro de encomendas válidas.",
+        "configuration": "Selecione mercado e chave pública Conversion Tracking(New): suporta 36 caracteres alfanuméricos. API Gateway Basic/Base64 e Verified by Customers usam credenciais diferentes. Alinhe ITEM_ID, nomes e impostos com o XML independente.",
+        "consent": "Escolha a mesma origem dos outros módulos. JOObox nativo ou Cookiebot/adaptador explícito lê escolhas analíticas reais. Desconhecido/recusado bloqueia SDK; Google Advanced sozinho não autoriza Heureka.",
+        "usage": "Conceda análise, abra produto com ?hgtid=test e inspecione SDK regional/pedido. HTTP 201 confirma esse pedido; HTTP 401 exige verificar chave de conversão/mercado, não Gateway. Verifique painel, valores e duplicados; reembolsos/pagamentos posteriores não sincronizados."
+      }
+    },
+    "manual": "Manual",
+    "settings": "Definições",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "nl": {
+    "name": "Nederlands",
+    "headings": [
+      "Overzicht",
+      "Belangrijkste functies",
+      "Vereisten",
+      "Ondersteunde versies",
+      "Installatie",
+      "Configuratie",
+      "Toestemmingsintegratie",
+      "Gebruik",
+      "Testen en controleren",
+      "Problemen oplossen",
+      "Compatibiliteit en beperkingen",
+      "Veelgestelde vragen",
+      "Updates",
+      "Licentie",
+      "Auteur en ondersteuning"
+    ],
+    "common": {
+      "scope": "Gebruikershandleiding gedeeld door regionale varianten; geen beoordeling door moedertaalsprekers. Extra ontwikkelaarsdetails staan in de Engelse technische referentie.",
+      "requirements": "Beheerderstoegang, werkende winkel, JavaScript en thema-hooks vereist. Configureer elke winkel afzonderlijk.",
+      "platforms": "Doel: PrestaShop 8.x/9.x. PHP 7.4-compatibele syntaxis; gebruik de PHP-versie die uw PrestaShop vereist en test de installatie.",
+      "installation": "Maak een back-up en test op staging. Download installatie-ZIP en SHA256 uit GitHub-releasebijlagen, controleer de hash en upload via Modulebeheer. Installeer niet de automatische Source code ZIP.",
+      "verification": "Test onbekende, geweigerde, verleende, herstelde en ingetrokken toestemming; netwerk, opslag, bedragen en winkelscheiding. Diagnostiek bewijst geen ontvangst door de aanbieder.",
+      "troubleshooting": "Controleer winkel, toestemmingsbron, instellingen, hooks, CSP, advertentieblokkers en cache. Forceer geen toestemming; deel geen sleutels/klantgegevens.",
+      "limitations": "Geen algemene juridische of platformcertificering. Test thema, checkout, optimalisatie, browsers en multistore. Verzonden gegevens zijn niet terug te halen; SDK-opruiming is aanbiederspecifiek.",
+      "faq": "Geen meting? Controleer eerst daadwerkelijke analysetoestemming. De module configureert geen Google/Heureka-accounts en blokkeert geen andere scripts automatisch.",
+      "updates": "Maak een back-up, test de goedgekeurde ZIP en herhaal acceptatie. Versiecontrole installeert updates niet automatisch.",
+      "license": "Eigen MIT-afgeleide licentie, geen standaard-MIT. Behoud een zichtbare klikbare joobox.eu-link in elke winkelfooter; modules delen één link.",
+      "support": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Cookiekeuzes per winkel en Google Consent Mode v2.",
+        "features": "Alles accepteren, optionele cookies weigeren, voorkeuren opslaan en intrekken via de footer. Noodzakelijk, voorkeuren, analyse, marketing, ad_user_data en ad_personalization blijven gescheiden.",
+        "configuration": "Stel HTTPS-beleid, revisie, vertaalde inventaris/teksten, uiterlijk/kleuren en optioneel GTM in. Registratie met bewaartermijn/CSV; moduleclassificatie blokkeert niet willekeurige hooks.",
+        "consent": "Standaard Basic; expliciet Advanced laat beperkte Google-verzoeken vóór toestemming toe. Joobox/Cookiebot/eigen adapter vereist één autoriteit. JOObox Consent API 2.0/protocol 2.1 koppelt GA4, Meta en Heureka.",
+        "usage": "Footer heropent voorkeuren; intrekken weigert optionele categorieën en opent introductie. Keuzes maximaal 180 dagen. Registratie beschrijft browseracties, geen geverifieerde identiteit; externe CMP’s beheren eigen bewijs."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Toestemmingsafhankelijke GA4-bezoek- en e-commercemeting.",
+        "features": "Automatische page_view, eerste view_item, view_cart, begin_checkout, hoeveelheidsverschillen en geautoriseerde purchase. Lijsten, selectie, verzending/betaling vereisen adapters; refund ontbreekt.",
+        "configuration": "Voer GA4 Measurement ID G-…, juiste bron en optioneel Debug in. Bestellingen: transactie-identiteit/minimaal ID. Geavanceerd: categorieën, optionele User-ID/verbeterde aankopen; Google/GTM apart instellen.",
+        "consent": "Automatisch: native JOObox of eenduidige Cookiebot. Basic blokkeert onbekende/geweigerde analyse; expliciet Advanced is beperkte Google-uitzondering. Advertentietoestemmingen blijven onafhankelijk; intrekken blokkeert toekomstige onbevoegde gebeurtenissen.",
+        "usage": "Gebruik GA4 DebugView en diagnostiek. Winkelmand1→2 verstuurt quantity 1; dubbele meldingen zonder dubbele events. Waarden exclusief belasting; purchase na korting zonder verzending/verpakking. scroll/user_engagement blijven automatisch Google. Winkelmandfix vereist nog winkeliersacceptatie in DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 voor producten en bestelconversies; genereert geen XML-feed.",
+        "features": "Gescheiden winkels, product-/variant-/referentie-ID’s, historische prijzen/valuta, belastingkeuze en filter geldige bestellingen.",
+        "configuration": "Kies markt en publieke sleutel Conversion Tracking(New): ondersteund 36 alfanumerieke tekens. API Gateway Basic/Base64 en Verified by Customers zijn andere gegevens. Stem ITEM_ID, namen en belasting af op uw onafhankelijke XML-feed.",
+        "consent": "Kies dezelfde toestemmingsbron als andere modules. Native JOObox of expliciete Cookiebot/eigen adapter leest echte analysekeuzes. Onbekend/geweigerd blokkeert SDK; Google Advanced alleen staat Heureka niet toe.",
+        "usage": "Geef analysetoestemming, open product met ?hgtid=test en controleer regionaal SDK/verzoek. HTTP 201 bevestigt dat verzoek; controleer bij HTTP 401 conversiesleutel/markt, niet Gateway-gegevens. Controleer portaal, bedragen en duplicaten; latere restituties/betalingen worden niet gesynchroniseerd."
+      }
+    },
+    "manual": "Handleiding",
+    "settings": "Instellingen",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "da": {
+    "name": "Dansk",
+    "headings": [
+      "Oversigt",
+      "Vigtigste funktioner",
+      "Krav",
+      "Understøttede versioner",
+      "Installation",
+      "Konfiguration",
+      "Samtykkeintegration",
+      "Brug",
+      "Test og kontrol",
+      "Fejlfinding",
+      "Kompatibilitet og begrænsninger",
+      "Ofte stillede spørgsmål",
+      "Opdateringer",
+      "Licens",
+      "Forfatter og support"
+    ],
+    "common": {
+      "scope": "Brugervejledning fælles for regionale varianter; ingen modersmålsrevision. Flere udviklerdetaljer findes i den engelske tekniske reference.",
+      "requirements": "Kræver administrator, fungerende butik, JavaScript og tema-hooks. Konfigurer hver butik separat.",
+      "platforms": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; brug PHP-versionen til din PrestaShop og test installationen.",
+      "installation": "Sikkerhedskopiér og test i staging. Hent installations-ZIP og SHA256 fra GitHub-releasebilag, kontrollér hash og upload via moduladministrationen. Brug ikke automatisk Source code ZIP.",
+      "verification": "Test ukendt, afvist, givet, gendannet og tilbagekaldt samtykke; netværk, lager, beløb og butiksadskillelse. Diagnostik beviser ikke leverandørmodtagelse.",
+      "troubleshooting": "Kontrollér butik, samtykkekilde, indstillinger, hooks, CSP, reklameblokering og cache. Tving ikke samtykke; del ikke nøgler/kundedata.",
+      "limitations": "Ingen generel juridisk eller platformcertificering. Test tema, checkout, optimering, browsere og multibutik. Sendte data kan ikke tilbagekaldes; SDK-oprydning afhænger af leverandøren.",
+      "faq": "Ingen måling? Kontrollér først det faktiske analysesamtykke. Modulet konfigurerer ikke Google/Heureka-konti og blokerer ikke andre scripts automatisk.",
+      "updates": "Sikkerhedskopiér, test den godkendte ZIP og gentag accept. Versionskontrol installerer ikke opdateringer automatisk.",
+      "license": "Egen MIT-afledt licens, ikke standard-MIT. Bevar et synligt klikbart joobox.eu-link i hver butiks sidefod; moduler deler ét link.",
+      "support": "Dette gratis GitHub-modul har ingen individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er betalte Joobox PrestaShop Cloud-tjenester eller aftalt med JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Butiksspecifikke cookievalg og Google Consent Mode v2.",
+        "features": "Acceptér alle, afvis valgfrie cookies, gem præferencer og tilbagekald i sidefoden. Nødvendige, præferencer, analyse, marketing, ad_user_data og ad_personalization er adskilte.",
+        "configuration": "Indstil HTTPS-politik, revision, oversat inventar/tekster, udseende/farver og valgfrit GTM. Journal med opbevaring/CSV; modulklassifikation blokerer ikke vilkårlige hooks.",
+        "consent": "Basic er standard; udtrykkeligt Advanced tillader begrænsede Google-anmodninger før samtykke. Joobox/Cookiebot/egen adapter kræver én autoritet. JOObox Consent API 2.0/protokol 2.1 forbinder GA4, Meta og Heureka.",
+        "usage": "Sidefoden åbner præferencer; tilbagekaldelse afviser valgfrie kategorier og åbner introduktionen. Valg højst 180 dage. Journalen beskriver browserhandlinger, ikke verificeret identitet; eksterne CMP’er fører eget bevis."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Samtykkestyret GA4-besøgs- og e-handelsmåling.",
+        "features": "Automatisk page_view, første view_item, view_cart, begin_checkout, antalændringer og autoriseret purchase. Lister, valg, fragt/betaling kræver adaptere; refund mangler.",
+        "configuration": "Indtast GA4 Measurement ID G-…, korrekt kilde og valgfri Debug. Ordrer: transaktionsidentitet/minimum-ID. Avanceret: kategorier, valgfri User-ID/udvidede køb; indstil Google/GTM separat.",
+        "consent": "Automatisk: indbygget JOObox eller entydig Cookiebot. Basic blokerer ukendt/afvist analyse; udtrykkeligt Advanced er begrænset Google-undtagelse. Reklamesamtykker er uafhængige; tilbagekaldelse blokerer fremtidige uautoriserede hændelser.",
+        "usage": "Brug GA4 DebugView og diagnostik. Kurv1→2 sender quantity 1; dobbelte beskeder må ikke duplikere hændelser. Beløb uden moms; purchase efter rabat uden fragt/indpakning. scroll/user_engagement er fortsat automatiske Google-hændelser. Kurverettelsen afventer forhandlerens DebugView-accept."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 for produkter og ordrekonverteringer; genererer ikke XML.",
+        "features": "Adskilte butikker, produkt-/variant-/reference-ID, historiske priser/valuta, afgiftsvalg og filter for gyldige ordrer.",
+        "configuration": "Vælg marked og offentlig Conversion Tracking(New)-nøgle: understøtter 36 alfanumeriske tegn. API Gateway Basic/Base64 og Verified by Customers er andre legitimationsoplysninger. Match ITEM_ID, navne og afgifter med separat XML-feed.",
+        "consent": "Vælg samme kilde som andre moduler. Indbygget JOObox eller udtrykkelig Cookiebot/egen adapter bruger faktiske analysevalg. Ukendt/afvist blokerer SDK; Google Advanced alene tillader ikke Heureka.",
+        "usage": "Tillad analyse, åbn produkt med ?hgtid=test og kontrollér regionalt SDK/anmodning. HTTP 201 bekræfter anmodningen; ved HTTP 401 kontrollér konverteringsnøgle/marked, ikke Gateway-data. Kontrollér portal, beløb og dubletter; senere refusioner/betalinger synkroniseres ikke."
+      }
+    },
+    "manual": "Vejledning",
+    "settings": "Indstillinger",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "sv": {
+    "name": "Svenska",
+    "headings": [
+      "Översikt",
+      "Huvudfunktioner",
+      "Krav",
+      "Versioner som stöds",
+      "Installation",
+      "Konfiguration",
+      "Samtyckesintegration",
+      "Användning",
+      "Test och verifiering",
+      "Felsökning",
+      "Kompatibilitet och begränsningar",
+      "Vanliga frågor",
+      "Uppdateringar",
+      "Licens",
+      "Författare och support"
+    ],
+    "common": {
+      "scope": "Användarhandbok gemensam för regionala varianter; ingen modersmålsgranskning. Fler utvecklardetaljer finns i den engelska tekniska referensen.",
+      "requirements": "Kräver administratör, fungerande butik, JavaScript och temahookar. Konfigurera varje butik separat.",
+      "platforms": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntax; använd PHP-versionen som din PrestaShop kräver och testa installationen.",
+      "installation": "Säkerhetskopiera och testa i staging. Hämta installations-ZIP och SHA256 från GitHub-releasebilagor, kontrollera hash och ladda upp via modulhanteraren. Installera inte automatiskt Source code ZIP.",
+      "verification": "Testa okänt, nekat, givet, återställt och återkallat samtycke; nätverk, lagring, belopp och butiksisolering. Diagnostik bevisar inte mottagande hos leverantören.",
+      "troubleshooting": "Kontrollera butik, samtyckeskälla, inställningar, hookar, CSP, annonsblockerare och cache. Tvinga inte samtycke; dela inte nycklar/kunddata.",
+      "limitations": "Ingen generell juridisk eller plattformscertifiering. Testa tema, kassa, optimering, webbläsare och multibutik. Skickade data kan inte återtas; SDK-rensning är leverantörsspecifik.",
+      "faq": "Ingen mätning? Kontrollera först verkligt analyssamtycke. Modulen konfigurerar inte Google/Heureka-konton och blockerar inte andra skript automatiskt.",
+      "updates": "Säkerhetskopiera, testa godkänd ZIP och upprepa acceptans. Versionskontrollen installerar inte uppdateringar automatiskt.",
+      "license": "Egen MIT-härledd licens, inte standard-MIT. Behåll synlig klickbar joobox.eu-länk i varje butiks sidfot; moduler delar en länk.",
+      "support": "Denna kostnadsfria GitHub-modul saknar individuell teknisk support. Installation, konfiguration, produktionstester, uppdateringar och felsökning är betalda Joobox PrestaShop Cloud-tjänster eller avtalas med JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Butiksspecifika cookieval och Google Consent Mode v2.",
+        "features": "Acceptera alla, neka valfria cookies, spara preferenser och återkalla i sidfoten. Nödvändiga, preferenser, analys, marknadsföring, ad_user_data och ad_personalization är åtskilda.",
+        "configuration": "Ställ in HTTPS-policy, revision, översatt inventering/texter, utseende/färger och valfri GTM. Journal med lagringstid/CSV; modulklassificering blockerar inte godtyckliga hookar.",
+        "consent": "Basic är standard; uttryckligt Advanced tillåter begränsade Google-anrop före samtycke. Joobox/Cookiebot/egen adapter kräver en auktoritet. JOObox Consent API 2.0/protokoll 2.1 kopplar GA4, Meta och Heureka.",
+        "usage": "Sidfoten öppnar preferenser; återkallelse nekar valfria kategorier och visar introduktionen. Val högst 180 dagar. Journalen beskriver webbläsarhandlingar, inte verifierad identitet; externa CMP:er har egna bevis."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Samtyckesstyrd GA4-mätning av besök och e-handel.",
+        "features": "Automatisk page_view, första view_item, view_cart, begin_checkout, kvantitetsändringar och behörig purchase. Listor, val, leverans/betalning kräver adaptrar; refund saknas.",
+        "configuration": "Ange GA4 Measurement ID G-…, rätt källa och valfri Debug. Ordrar: transaktionsidentitet/minsta ID. Avancerat: kategorier, valfri User-ID/utökade köp; konfigurera Google/GTM separat.",
+        "consent": "Automatiskt: inbyggd JOObox eller entydig Cookiebot. Basic blockerar okänd/nekad analys; uttryckligt Advanced är begränsat Google-undantag. Reklamsamtycken är oberoende; återkallelse blockerar framtida obehöriga händelser.",
+        "usage": "Använd GA4 DebugView och diagnostik. Varukorg1→2 skickar quantity 1; dubbla aviseringar utan dubbla händelser. Belopp exklusive skatt; purchase efter rabatt utan frakt/inslagning. scroll/user_engagement förblir automatiska Google-händelser. Korrigeringen väntar på handlarens DebugView-godkännande."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Produkt- och orderkonverteringar med Heureka.sk/Heureka.cz OCM v2; genererar inte XML.",
+        "features": "Isolerade butiker, produkt-/variant-/referens-ID, historiska priser/valuta, skatteval och filter för giltiga ordrar.",
+        "configuration": "Välj marknad och offentlig Conversion Tracking(New)-nyckel: stöder 36 alfanumeriska tecken. API Gateway Basic/Base64 och Verified by Customers är andra uppgifter. Matcha ITEM_ID, namn och skatt med oberoende XML-flöde.",
+        "consent": "Välj samma källa som andra moduler. Inbyggd JOObox eller uttrycklig Cookiebot/egen adapter använder verkliga analysval. Okänt/nekat blockerar SDK; Google Advanced räcker inte för Heureka.",
+        "usage": "Tillåt analys, öppna produkt med ?hgtid=test och kontrollera regionalt SDK/anrop. HTTP 201 bekräftar detta anrop; kontrollera vid HTTP 401 konverteringsnyckel/marknad, inte Gateway-uppgifter. Kontrollera portal, belopp och dubbletter; senare återbetalningar/betalningar synkroniseras inte."
+      }
+    },
+    "manual": "Handbok",
+    "settings": "Inställningar",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "nb": {
+    "name": "Norsk bokmål",
+    "headings": [
+      "Oversikt",
+      "Hovedfunksjoner",
+      "Krav",
+      "Støttede versjoner",
+      "Installasjon",
+      "Konfigurasjon",
+      "Samtykkeintegrasjon",
+      "Bruk",
+      "Testing og kontroll",
+      "Feilsøking",
+      "Kompatibilitet og begrensninger",
+      "Vanlige spørsmål",
+      "Oppdateringer",
+      "Lisens",
+      "Forfatter og støtte"
+    ],
+    "common": {
+      "scope": "Brukerveiledning felles for regionale varianter; ikke morsmålsvurdert. Norsk no/nn viser til bokmål, ikke egen nynorsk oversettelse. Flere utviklerdetaljer finnes i engelsk teknisk referanse.",
+      "requirements": "Krever administrator, fungerende butikk, JavaScript og temahooker. Konfigurer hver butikk separat.",
+      "platforms": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; bruk PHP som din PrestaShop-versjon krever og test installasjonen.",
+      "installation": "Sikkerhetskopier og test i staging. Last ned installasjons-ZIP og SHA256 fra GitHub-utgivelsesvedlegg, kontroller hash og last opp i modulbehandleren. Ikke installer automatisk Source code ZIP.",
+      "verification": "Test ukjent, avslått, gitt, gjenopprettet og trukket samtykke; nettverk, lagring, beløp og butikkisolasjon. Diagnostikk beviser ikke leverandørmottak.",
+      "troubleshooting": "Kontroller butikk, samtykkekilde, innstillinger, hooker, CSP, annonseblokkering og hurtigbuffer. Ikke tving samtykke eller del nøkler/kundedata.",
+      "limitations": "Ingen generell juridisk eller plattformsertifisering. Test tema, kasse, optimalisering, nettlesere og multibutikk. Sendte data kan ikke tilbakekalles; SDK-opprydding er leverandørspesifikk.",
+      "faq": "Ingen måling? Kontroller først faktisk analysesamtykke. Modulen konfigurerer ikke Google/Heureka-kontoer og blokkerer ikke andre skript automatisk.",
+      "updates": "Sikkerhetskopier, test godkjent ZIP og gjenta akseptanse. Versjonskontroll installerer ikke oppdateringer automatisk.",
+      "license": "Egen MIT-avledet lisens, ikke standard-MIT. Behold synlig klikkbar joobox.eu-lenke i hver butikks bunntekst; moduler deler én lenke.",
+      "support": "Denne gratis GitHub-modulen har ikke individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstester, oppdateringer og feilsøking er betalte Joobox PrestaShop Cloud-tjenester eller avtalt med JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Butikkspesifikke cookievalg og Google Consent Mode v2.",
+        "features": "Godta alle, avslå valgfrie cookies, lagre preferanser og trekk tilbake i bunnteksten. Nødvendige, preferanser, analyse, markedsføring, ad_user_data og ad_personalization holdes atskilt.",
+        "configuration": "Sett HTTPS-policy, revisjon, oversatt oversikt/tekster, utseende/farger og valgfri GTM. Journal med lagringstid/CSV; modulklassifisering blokkerer ikke vilkårlige hooker.",
+        "consent": "Basic er standard; uttrykkelig Advanced tillater begrensede Google-forespørsler før samtykke. Joobox/Cookiebot/egen adapter krever én autoritet. JOObox Consent API 2.0/protokoll 2.1 knytter GA4, Meta og Heureka.",
+        "usage": "Bunnteksten åpner preferanser; tilbaketrekking avslår valgfrie kategorier og viser introduksjonen. Valg opptil 180 dager. Journalen beskriver nettleserhandlinger, ikke bekreftet identitet; eksterne CMP-er har egne bevis."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Samtykkestyrt GA4-måling av besøk og netthandel.",
+        "features": "Automatisk page_view, første view_item, view_cart, begin_checkout, antallsforskjeller og autorisert purchase. Lister, valg, frakt/betaling trenger adaptere; refund mangler.",
+        "configuration": "Angi GA4 Measurement ID G-…, riktig kilde og valgfri Debug. Ordrer: transaksjonsidentitet/minimum-ID. Avansert: kategorier, valgfri User-ID/utvidede kjøp; sett opp Google/GTM separat.",
+        "consent": "Automatisk: innebygd JOObox eller entydig Cookiebot. Basic blokkerer ukjent/avslått analyse; uttrykkelig Advanced er begrenset Google-unntak. Reklamesamtykker er uavhengige; tilbaketrekking blokkerer fremtidige uautoriserte hendelser.",
+        "usage": "Bruk GA4 DebugView og diagnostikk. Handlekurv1→2 sender quantity 1; doble varsler uten doble hendelser. Verdier uten skatt; purchase etter rabatt uten frakt/innpakking. scroll/user_engagement forblir automatiske Google-hendelser. Kurvrettelsen venter på forhandlerens DebugView-akseptanse."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 for produktbesøk og ordrekonverteringer; lager ikke XML.",
+        "features": "Isolerte butikker, produkt-/variant-/referanse-ID, historiske priser/valuta, avgiftsvalg og filter for gyldige ordrer.",
+        "configuration": "Velg marked og offentlig Conversion Tracking(New)-nøkkel: støtter 36 alfanumeriske tegn. API Gateway Basic/Base64 og Verified by Customers er andre opplysninger. Samsvar ITEM_ID, navn og avgift med uavhengig XML-feed.",
+        "consent": "Velg samme kilde som andre moduler. Innebygd JOObox eller uttrykkelig Cookiebot/egen adapter bruker faktiske analysevalg. Ukjent/avslått blokkerer SDK; Google Advanced alene tillater ikke Heureka.",
+        "usage": "Gi analysesamtykke, åpne produkt med ?hgtid=test og kontroller regionalt SDK/forespørsel. HTTP 201 bekrefter forespørselen; ved HTTP 401 sjekk konverteringsnøkkel/marked, ikke Gateway-data. Kontroller portal, beløp og duplikater; senere refusjoner/betalinger synkroniseres ikke."
+      }
+    },
+    "manual": "Brukerveiledning",
+    "settings": "Innstillinger",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "fi": {
+    "name": "Suomi",
+    "headings": [
+      "Yleiskuva",
+      "Pääominaisuudet",
+      "Vaatimukset",
+      "Tuetut versiot",
+      "Asennus",
+      "Asetukset",
+      "Suostumuksen integrointi",
+      "Käyttö",
+      "Testaus ja tarkistus",
+      "Vianmääritys",
+      "Yhteensopivuus ja rajoitukset",
+      "Usein kysytyt kysymykset",
+      "Päivitykset",
+      "Lisenssi",
+      "Tekijä ja tuki"
+    ],
+    "common": {
+      "scope": "Aluevarianttien yhteinen käyttöopas; ei äidinkielisen tarkistusta. Englanninkielinen tekninen viite sisältää kehittäjien lisätiedot.",
+      "requirements": "Tarvitaan ylläpitäjä, toimiva kauppa, JavaScript ja teeman hookit. Määritä kukin kauppa erikseen.",
+      "platforms": "Kohde: PrestaShop 8.x/9.x. PHP 7.4-yhteensopiva syntaksi; käytä PrestaShop-versiosi edellyttämää PHP:tä ja testaa asennus.",
+      "installation": "Varmuuskopioi ja testaa testiympäristössä. Lataa asennus-ZIP ja SHA256 GitHub-julkaisun liitteistä, tarkista summa ja tuo moduulienhallinnasta. Älä asenna automaattista Source code ZIP:iä.",
+      "verification": "Testaa tuntematon, evätty, myönnetty, palautettu ja peruttu suostumus; verkko, tallennus, summat ja kauppojen eristys. Diagnostiikka ei todista toimittajan vastaanottoa.",
+      "troubleshooting": "Tarkista kauppa, suostumuslähde, asetukset, hookit, CSP, mainosestot ja välimuisti. Älä pakota suostumusta tai jaa avaimia/asiakastietoja.",
+      "limitations": "Ei yleistä oikeudellista tai alustasertifiointia. Testaa teema, kassa, optimointi, selaimet ja monikauppa. Lähetettyjä tietoja ei voi perua; SDK:n siivous riippuu toimittajasta.",
+      "faq": "Ei mittausta? Tarkista ensin todellinen analytiikkasuostumus. Moduuli ei määritä Google/Heureka-tilejä eikä estä muita skriptejä automaattisesti.",
+      "updates": "Varmuuskopioi, testaa hyväksytty ZIP ja toista hyväksyntätestit. Versiotarkistus ei asenna päivityksiä automaattisesti.",
+      "license": "Oma MIT-johdannaislisenssi, ei tavallinen MIT. Säilytä näkyvä napsautettava joobox.eu-linkki jokaisen kaupan alatunnisteessa; moduulit jakavat yhden linkin.",
+      "support": "Ilmainen GitHub-moduuli ei sisällä henkilökohtaista teknistä tukea. Asennus, asetukset, tuotantotestaus, päivitykset ja vianmääritys ovat maksullisia Joobox PrestaShop Cloud-palveluja tai sovitaan JOO INTERNET MEDIA LTD:n kanssa."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Kauppakohtaiset evästevalinnat ja Google Consent Mode v2.",
+        "features": "Hyväksy kaikki, hylkää valinnaiset, tallenna asetukset ja peru alatunnisteesta. Välttämättömät, asetukset, analytiikka, markkinointi, ad_user_data ja ad_personalization ovat erillisiä.",
+        "configuration": "Määritä HTTPS-käytäntö, versio, käännetty luettelo/tekstit, ulkoasu/värit ja valinnainen GTM. Lokissa säilytys/CSV; moduuliluokittelu ei estä mielivaltaisia hookeja.",
+        "consent": "Basic oletuksena; erikseen sallittu Advanced mahdollistaa rajoitetut Google-pyynnöt ennen suostumusta. Joobox/Cookiebot/oma sovitin edellyttää yhtä auktoriteettia. JOObox Consent API 2.0/protokolla 2.1 yhdistää GA4:n, Metan ja Heurekan.",
+        "usage": "Alatunniste avaa asetukset; peruminen kieltää valinnaiset kategoriat ja näyttää aloituksen. Valinnat enintään 180 päivää. Loki kuvaa selaimen ilmoituksia, ei varmennettua henkilöllisyyttä; ulkoiset CMP:t pitävät omat todisteensa."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Suostumukseen perustuva GA4-käyntien ja verkkokaupan mittaus.",
+        "features": "Automaattiset page_view, ensimmäinen view_item, view_cart, begin_checkout, määräerot ja valtuutettu purchase. Listat, valinta, toimitus/maksu tarvitsevat sovittimet; refund puuttuu.",
+        "configuration": "Syötä GA4 Measurement ID G-…, oikea lähde ja valinnainen Debug. Tilaukset: tapahtumatunniste/vähimmäis-ID. Lisäasetukset: kategoriat, valinnainen User-ID/tehostetut ostot; määritä Google/GTM erikseen.",
+        "consent": "Automaattinen: natiivi JOObox tai yksiselitteinen Cookiebot. Basic estää tuntemattoman/evätyn analytiikan; erikseen valittu Advanced on rajoitettu Google-poikkeus. Mainossuostumukset ovat erillisiä; peruminen estää tulevat luvattomat tapahtumat.",
+        "usage": "Käytä GA4 DebugView’ta ja diagnostiikkaa. Kori1→2 lähettää quantity 1; kaksoisilmoitukset eivät saa monistaa tapahtumia. Arvot verottomina; purchase alennusten jälkeen ilman toimitusta/pakkausta. scroll/user_engagement ovat Googlen automaattisia. Korikorjaus odottaa kauppiaan DebugView-hyväksyntää."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 tuote- ja tilauskonversioihin; ei luo XML-syötettä.",
+        "features": "Eristetyt kaupat, tuote-/variantti-/viitetunnisteet, historialliset hinnat/valuutta, verovalinta ja kelvollisten tilausten suodatus.",
+        "configuration": "Valitse markkina ja julkinen Conversion Tracking(New)-avain: tuettu 36 aakkosnumeerista merkkiä. API Gateway Basic/Base64 ja Verified by Customers ovat eri tunnuksia. Sovita ITEM_ID, nimet ja verot riippumattomaan XML-syötteeseen.",
+        "consent": "Valitse sama lähde kuin muissa moduuleissa. Natiivi JOObox tai erikseen määritetty Cookiebot/oma sovitin käyttää todellisia analytiikkavalintoja. Tuntematon/evätty estää SDK:n; Google Advanced yksin ei salli Heurekaa.",
+        "usage": "Salli analytiikka, avaa tuote parametrilla ?hgtid=test ja tarkista alueellinen SDK/pyyntö. HTTP 201 vahvistaa pyynnön; HTTP 401 edellyttää konversioavaimen/markkinan tarkistusta, ei Gateway-tunnuksia. Tarkista portaali, summat ja kaksoiskappaleet; myöhempiä palautuksia/maksuja ei synkronoida."
+      }
+    },
+    "manual": "Käyttöohje",
+    "settings": "Asetukset",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "uk": {
+    "name": "Українська",
+    "headings": [
+      "Огляд",
+      "Основні функції",
+      "Вимоги",
+      "Підтримувані версії",
+      "Встановлення",
+      "Налаштування",
+      "Інтеграція згоди",
+      "Використання",
+      "Тестування та перевірка",
+      "Усунення несправностей",
+      "Сумісність та обмеження",
+      "Поширені запитання",
+      "Оновлення",
+      "Ліцензія",
+      "Автор і підтримка"
+    ],
+    "common": {
+      "scope": "Посібник спільний для регіональних варіантів; перевірки носієм мови не було. Додаткові відомості для розробників містить англійська технічна довідка.",
+      "requirements": "Потрібні адміністратор, справний магазин, JavaScript і хуки теми. Налаштовуйте кожен магазин окремо.",
+      "platforms": "Ціль: PrestaShop 8.x/9.x. Синтаксис сумісний із PHP 7.4; використовуйте PHP для конкретної версії PrestaShop і перевіряйте встановлення.",
+      "installation": "Створіть резервну копію й тестуйте окремо. Завантажте інсталяційний ZIP та SHA256 із вкладень GitHub, перевірте суму й установіть через менеджер модулів. Не використовуйте автоматичний Source code ZIP.",
+      "verification": "Перевірте невідому, відхилену, надану, відновлену й відкликану згоду; мережу, сховище, суми та ізоляцію магазинів. Діагностика не доводить прийняття постачальником.",
+      "troubleshooting": "Перевірте магазин, джерело згоди, налаштування, хуки, CSP, блокувальники й кеш. Не примушуйте згоду й не публікуйте ключі/дані клієнтів.",
+      "limitations": "Немає загальної правової чи платформної сертифікації. Перевірте тему, оформлення, оптимізатори, браузери й мультимагазин. Надіслані дані неможливо відкликати; очищення SDK залежить від постачальника.",
+      "faq": "Немає вимірювання? Спочатку перевірте справжню аналітичну згоду. Модуль не налаштовує облікові записи Google/Heureka й не блокує сторонні скрипти автоматично.",
+      "updates": "Зробіть копію, протестуйте погоджений ZIP і повторіть приймання. Перевірка версій не встановлює оновлення автоматично.",
+      "license": "Власна ліцензія на основі MIT, не стандартна MIT. Збережіть видиме активне посилання joobox.eu внизу кожного магазину; модулі використовують одне посилання.",
+      "support": "Безкоштовний модуль GitHub не включає індивідуальну технічну підтримку. Встановлення, налаштування, виробничі тести, оновлення й усунення проблем є платними послугами Joobox PrestaShop Cloud або погоджуються з JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Рішення щодо cookies для кожного магазину та Google Consent Mode v2.",
+        "features": "Прийняти всі, відхилити необов’язкові, зберегти налаштування й відкликати внизу сторінки. Необхідні, налаштування, аналітика, маркетинг, ad_user_data й ad_personalization розділені.",
+        "configuration": "Налаштуйте HTTPS-політику, редакцію, перекладений перелік/тексти, вигляд/кольори й необов’язковий GTM. Журнал зі строком зберігання/CSV; класифікація не блокує довільні хуки.",
+        "consent": "Типово Basic; явно ввімкнений Advanced дозволяє обмежені запити Google до згоди. Joobox/Cookiebot/власний адаптер потребують одного джерела. JOObox Consent API 2.0/протокол 2.1 з’єднує GA4, Meta й Heureку.",
+        "usage": "Низ сторінки відкриває налаштування; відкликання відхиляє необов’язкові категорії та повертає вступне вікно. Вибір до 180 днів. Журнал фіксує дії браузера, не перевірену особу; зовнішні CMP зберігають власні докази."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Вимірювання відвідувань та електронної торгівлі GA4 за згодою.",
+        "features": "Автоматичні page_view, початковий view_item, view_cart, begin_checkout, зміни кількості й дозволений purchase. Списки, вибір, доставка/оплата потребують адаптерів; refund відсутній.",
+        "configuration": "Введіть GA4 Measurement ID G-…, відповідне джерело й необов’язковий Debug. Замовлення: ідентифікатор транзакції/мінімальний ID. Додатково: категорії, необов’язкові User-ID/розширені покупки; Google/GTM налаштуйте окремо.",
+        "consent": "Автоматично: вбудований JOObox або однозначний Cookiebot. Basic блокує невідому/відхилену аналітику; явний Advanced є обмеженим винятком Google. Рекламні згоди незалежні; відкликання блокує майбутні недозволені події.",
+        "usage": "Використовуйте GA4 DebugView і діагностику. Кошик1→2 надсилає quantity 1; подвійні сповіщення без дублів. Суми без податків; purchase після знижок без доставки/пакування. scroll/user_engagement збирає Google автоматично. Виправлення кошика очікує приймання в DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 для товарів і конверсій замовлень; без створення XML.",
+        "features": "Окремі магазини, ID товару/комбінації/артикула, історичні ціни/валюта, вибір податків і фільтр дійсних замовлень.",
+        "configuration": "Виберіть ринок і публічний ключ Conversion Tracking(New): підтримуються 36 буквено-цифрових знаків. API Gateway Basic/Base64 і Verified by Customers використовують інші дані. Узгодьте ITEM_ID, назви й податки з незалежним XML.",
+        "consent": "Виберіть те саме джерело, що й інші модулі. Вбудований JOObox або явно налаштований Cookiebot/власний адаптер читає справжній вибір аналітики. Невідома/відхилена згода блокує SDK; Google Advanced сам не дозволяє Heureку.",
+        "usage": "Надайте аналітичну згоду, відкрийте товар із ?hgtid=test, перевірте регіональний SDK/запит. HTTP 201 підтверджує цей запит; за HTTP 401 перевірте конверсійний ключ/ринок, не Gateway. Перевірте панель, суми й дублі; пізніші повернення/платежі не синхронізуються."
+      }
+    },
+    "manual": "Посібник",
+    "settings": "Налаштування",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "bg": {
+    "name": "Български",
+    "headings": [
+      "Общ преглед",
+      "Основни функции",
+      "Изисквания",
+      "Поддържани версии",
+      "Инсталиране",
+      "Настройки",
+      "Интеграция на съгласието",
+      "Употреба",
+      "Тестове и проверка",
+      "Отстраняване на проблеми",
+      "Съвместимост и ограничения",
+      "Често задавани въпроси",
+      "Актуализации",
+      "Лиценз",
+      "Автор и поддръжка"
+    ],
+    "common": {
+      "scope": "Ръководство, общо за регионалните варианти; без проверка от носител на езика. Допълнителни технически подробности има на английски.",
+      "requirements": "Нужни са администратор, работещ магазин, JavaScript и куки на темата. Настройвайте всеки магазин отделно.",
+      "platforms": "Цел: PrestaShop 8.x/9.x. Синтаксисът е съвместим с PHP 7.4; използвайте PHP за конкретния PrestaShop и тествайте инсталацията.",
+      "installation": "Архивирайте и тествайте в тестова среда. Изтеглете инсталационния ZIP и SHA256 от приложенията на GitHub, проверете сумата и качете през управлението на модули. Не използвайте автоматичния Source code ZIP.",
+      "verification": "Проверете неизвестно, отказано, дадено, възстановено и оттеглено съгласие; мрежа, хранилище, суми и изолация на магазини. Диагностиката не доказва приемане от доставчика.",
+      "troubleshooting": "Проверете магазин, източник на съгласие, настройки, куки, CSP, блокиране на реклами и кеш. Не налагайте съгласие и не споделяйте ключове/клиентски данни.",
+      "limitations": "Няма общ правен или платформен сертификат. Тествайте тема, поръчки, оптимизация, браузъри и мултимагазин. Изпратените данни не могат да се оттеглят; почистването на SDK зависи от доставчика.",
+      "faq": "Няма измерване? Първо проверете реалното аналитично съгласие. Модулът не настройва акаунти Google/Heureka и не блокира автоматично чужди скриптове.",
+      "updates": "Архивирайте, тествайте одобрен ZIP и повторете приемането. Проверката на версии не инсталира автоматично актуализации.",
+      "license": "Собствен лиценз на основата на MIT, не стандартен MIT. Запазете видимата активна връзка joobox.eu в долната част на всеки магазин; модулите споделят една връзка.",
+      "support": "Безплатният GitHub модул няма индивидуална техническа поддръжка. Инсталация, конфигурация, производствени тестове, актуализации и отстраняване на проблеми са платени услуги Joobox PrestaShop Cloud или договорени с JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Решения за cookies по магазин и Google Consent Mode v2.",
+        "features": "Приемане на всички, отказ на незадължителните, запазване на предпочитания и оттегляне от долната част. Необходими, предпочитания, анализ, маркетинг, ad_user_data и ad_personalization са отделни.",
+        "configuration": "Настройте HTTPS политика, ревизия, преведен списък/текстове, изглед/цветове и незадължителен GTM. Дневник със срок/CSV; класифицирането не блокира произволни куки.",
+        "consent": "Basic по подразбиране; изричен Advanced позволява ограничени заявки Google преди съгласие. Joobox/Cookiebot/собствен адаптер изискват един източник. JOObox Consent API 2.0/протокол 2.1 свързва GA4, Meta и Heureka.",
+        "usage": "Долната част отваря предпочитанията; оттеглянето отказва незадължителните категории и показва началото. Избори до 180 дни. Дневникът отчита действия на браузъра, не проверена самоличност; външните CMP пазят свои доказателства."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4 измерване на посещения и електронна търговия според съгласието.",
+        "features": "Автоматични page_view, начален view_item, view_cart, begin_checkout, разлики в количествата и разрешен purchase. Списъци, избор, доставка/плащане изискват адаптери; refund липсва.",
+        "configuration": "Въведете GA4 Measurement ID G-…, съответен източник и незадължителен Debug. Поръчки: идентичност на транзакция/минимален ID. Разширени: категории, User-ID/разширени покупки по избор; настройте Google/GTM отделно.",
+        "consent": "Автоматично: вграден JOObox или еднозначен Cookiebot. Basic блокира неизвестен/отказан анализ; изричният Advanced е ограничено изключение Google. Рекламните съгласия са независими; оттеглянето блокира бъдещи неразрешени събития.",
+        "usage": "Използвайте GA4 DebugView и диагностика. Количка1→2 изпраща quantity 1; двойните известия без дубли. Стойности без данък; purchase след отстъпки без доставка/опаковане. scroll/user_engagement се събират автоматично от Google. Поправката чака приемане в DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 за продукти и конверсии на поръчки; без XML генератор.",
+        "features": "Отделни магазини, ID продукт/вариант/референция, исторически цени/валута, данъчен избор и филтър за валидни поръчки.",
+        "configuration": "Изберете пазар и публичен Conversion Tracking(New) ключ: поддържа 36 буквено-цифрови знака. API Gateway Basic/Base64 и Verified by Customers са други данни. Съгласувайте ITEM_ID, имена и данъци с независим XML.",
+        "consent": "Изберете същия източник като другите модули. Вграден JOObox или изричен Cookiebot/собствен адаптер отчита реалния аналитичен избор. Неизвестно/отказано блокира SDK; само Google Advanced не разрешава Heureka.",
+        "usage": "Разрешете анализ, отворете продукт с ?hgtid=test и проверете регионален SDK/заявка. HTTP 201 потвърждава заявката; при HTTP 401 проверете конверсионен ключ/пазар, не Gateway. Проверете панел, суми и дубли; последващи възстановявания/плащания не се синхронизират."
+      }
+    },
+    "manual": "Ръководство",
+    "settings": "Настройки",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "hr": {
+    "name": "Hrvatski",
+    "headings": [
+      "Pregled",
+      "Glavne značajke",
+      "Zahtjevi",
+      "Podržane verzije",
+      "Instalacija",
+      "Postavke",
+      "Integracija privole",
+      "Upotreba",
+      "Testiranje i provjera",
+      "Rješavanje problema",
+      "Kompatibilnost i ograničenja",
+      "Česta pitanja",
+      "Ažuriranja",
+      "Licenca",
+      "Autor i podrška"
+    ],
+    "common": {
+      "scope": "Korisnički vodič zajednički regionalnim inačicama; bez provjere izvornog govornika. Dodatni razvojni detalji nalaze se u engleskoj tehničkoj dokumentaciji.",
+      "requirements": "Potrebni su administrator, ispravna trgovina, JavaScript i hookovi teme. Svaku trgovinu postavite zasebno.",
+      "platforms": "Cilj: PrestaShop 8.x/9.x. Sintaksa kompatibilna s PHP 7.4; koristite PHP koji zahtijeva vaš PrestaShop i provjerite instalaciju.",
+      "installation": "Izradite sigurnosnu kopiju i testirajte izvan produkcije. Preuzmite instalacijski ZIP i SHA256 iz priloga GitHub izdanja, provjerite sažetak i učitajte kroz upravitelj modula. Ne koristite automatski Source code ZIP.",
+      "verification": "Testirajte nepoznatu, odbijenu, danu, obnovljenu i povučenu privolu; mrežu, pohranu, iznose i odvajanje trgovina. Dijagnostika ne dokazuje prihvat pružatelja.",
+      "troubleshooting": "Provjerite trgovinu, izvor privole, postavke, hookove, CSP, blokatore i predmemoriju. Ne prisiljavajte privolu i ne dijelite ključeve/podatke kupaca.",
+      "limitations": "Nema opće pravne ni platformske certifikacije. Testirajte temu, naplatu, optimizacije, preglednike i više trgovina. Poslane podatke nije moguće povući; čišćenje SDK-a ovisi o pružatelju.",
+      "faq": "Nema mjerenja? Najprije provjerite stvarnu analitičku privolu. Modul ne postavlja račune Google/Heureka niti automatski blokira tuđe skripte.",
+      "updates": "Izradite kopiju, testirajte odobreni ZIP i ponovite prihvat. Provjera verzija ne instalira ažuriranja automatski.",
+      "license": "Vlastita licenca izvedena iz MIT-a, ne standardni MIT. Zadržite vidljivu poveznicu joobox.eu u podnožju svake trgovine; moduli dijele jednu poveznicu.",
+      "support": "Besplatni GitHub modul nema pojedinačnu tehničku podršku. Instalacija, postavke, produkcijski testovi, ažuriranja i rješavanje problema plaćene su usluge Joobox PrestaShop Cloud ili dogovorene s JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Odluke o kolačićima po trgovini i Google Consent Mode v2.",
+        "features": "Prihvatite sve, odbijte neobvezne, spremite postavke i povucite privolu u podnožju. Nužni, postavke, analitika, marketing, ad_user_data i ad_personalization odvojeni su.",
+        "configuration": "Postavite HTTPS pravila, reviziju, prevedeni popis/tekstove, izgled/boje i neobvezni GTM. Dnevnik s rokom čuvanja/CSV; razvrstavanje modula ne blokira proizvoljne hookove.",
+        "consent": "Zadani Basic; izričiti Advanced omogućuje ograničene Google zahtjeve prije privole. Joobox/Cookiebot/vlastiti adapter trebaju jedan autoritet. JOObox Consent API 2.0/protokol 2.1 povezuje GA4, Meta i Heureku.",
+        "usage": "Podnožje otvara postavke; povlačenje odbija neobvezne kategorije i vraća uvod. Odluke do 180 dana. Dnevnik bilježi radnje preglednika, ne potvrđeni identitet; vanjski CMP-ovi vode vlastite dokaze."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4 mjerenje posjeta i e-trgovine prema privoli.",
+        "features": "Automatski page_view, početni view_item, view_cart, begin_checkout, razlike količina i ovlašteni purchase. Popisi, odabir, dostava/plaćanje traže adaptere; refund nije implementiran.",
+        "configuration": "Unesite GA4 Measurement ID G-…, odgovarajući izvor i neobvezni Debug. Narudžbe: identitet transakcije/minimalni ID. Napredno: kategorije, neobvezni User-ID/poboljšane kupnje; Google/GTM postavite zasebno.",
+        "consent": "Automatski: izvorni JOObox ili nedvosmisleni Cookiebot. Basic blokira nepoznatu/odbijenu analitiku; izričiti Advanced ograničena je Google iznimka. Oglasne privole neovisne su; povlačenje blokira buduće neovlaštene događaje.",
+        "usage": "Koristite GA4 DebugView i dijagnostiku. Košarica1→2 šalje quantity 1; dvostruke obavijesti bez duplikata. Vrijednosti bez poreza; purchase nakon popusta bez dostave/pakiranja. scroll/user_engagement prikuplja Google automatski. Ispravak čeka trgovčev prihvat u DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 za proizvode i konverzije narudžbi; ne stvara XML.",
+        "features": "Odvojene trgovine, ID proizvoda/kombinacije/reference, povijesne cijene/valuta, porezni izbor i filtar valjanih narudžbi.",
+        "configuration": "Odaberite tržište i javni ključ Conversion Tracking(New): podržano 36 alfanumeričkih znakova. API Gateway Basic/Base64 i Verified by Customers koriste druge podatke. Uskladite ITEM_ID, nazive i poreze s neovisnim XML feedom.",
+        "consent": "Odaberite isti izvor kao ostali moduli. Izvorni JOObox ili izričit Cookiebot/vlastiti adapter koristi stvarne analitičke odluke. Nepoznato/odbijeno blokira SDK; Google Advanced sam ne dopušta Heureku.",
+        "usage": "Dopustite analitiku, otvorite proizvod s ?hgtid=test i provjerite regionalni SDK/zahtjev. HTTP 201 potvrđuje taj zahtjev; kod HTTP 401 provjerite konverzijski ključ/tržište, ne Gateway podatke. Provjerite portal, iznose i duplikate; kasniji povrati/plaćanja ne sinkroniziraju se."
+      }
+    },
+    "manual": "Priručnik",
+    "settings": "Postavke",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "sl": {
+    "name": "Slovenščina",
+    "headings": [
+      "Pregled",
+      "Glavne funkcije",
+      "Zahteve",
+      "Podprte različice",
+      "Namestitev",
+      "Nastavitve",
+      "Integracija soglasja",
+      "Uporaba",
+      "Testiranje in preverjanje",
+      "Odpravljanje težav",
+      "Združljivost in omejitve",
+      "Pogosta vprašanja",
+      "Posodobitve",
+      "Licenca",
+      "Avtor in podpora"
+    ],
+    "common": {
+      "scope": "Uporabniški priročnik za regionalne različice; brez pregleda maternega govorca. Dodatne razvojne podrobnosti so v angleški tehnični dokumentaciji.",
+      "requirements": "Potrebni so skrbnik, delujoča trgovina, JavaScript in kljuke teme. Vsako trgovino nastavite posebej.",
+      "platforms": "Cilj: PrestaShop 8.x/9.x. Sintaksa združljiva s PHP 7.4; uporabite PHP, ki ga zahteva vaš PrestaShop, in preverite namestitev.",
+      "installation": "Varnostno kopirajte in testirajte izven produkcije. Prenesite namestitveni ZIP in SHA256 iz prilog GitHub izdaje, preverite vsoto in naložite z upraviteljem modulov. Ne uporabljajte samodejnega Source code ZIP.",
+      "verification": "Preverite neznano, zavrnjeno, dano, obnovljeno in umaknjeno soglasje; omrežje, shrambo, zneske in ločevanje trgovin. Diagnostika ne dokazuje prejema pri ponudniku.",
+      "troubleshooting": "Preverite trgovino, vir soglasja, nastavitve, kljuke, CSP, blokatorje in predpomnilnik. Ne vsiljujte soglasja ali delite ključev/podatkov strank.",
+      "limitations": "Brez splošnega pravnega ali platformnega certifikata. Preizkusite temo, blagajno, optimizacijo, brskalnike in več trgovin. Poslanih podatkov ni mogoče priklicati; čiščenje SDK je odvisno od ponudnika.",
+      "faq": "Ni meritev? Najprej preverite dejansko analitično soglasje. Modul ne nastavlja računov Google/Heureka in ne blokira tujih skript samodejno.",
+      "updates": "Varnostno kopirajte, testirajte odobren ZIP in ponovite prevzem. Preverjanje različic ne namešča posodobitev samodejno.",
+      "license": "Lastna licenca na osnovi MIT, ne standardni MIT. V nogi vsake trgovine ohranite vidno povezavo joobox.eu; moduli delijo eno povezavo.",
+      "support": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Odločitve o piškotkih po trgovini in Google Consent Mode v2.",
+        "features": "Sprejmi vse, zavrni neobvezne, shrani nastavitve in umakni v nogi. Nujni, nastavitve, analitika, trženje, ad_user_data in ad_personalization so ločeni.",
+        "configuration": "Nastavite HTTPS pravilnik, revizijo, preveden seznam/besedila, videz/barve in neobvezni GTM. Dnevnik s hrambo/CSV; razvrščanje ne blokira poljubnih kljuk.",
+        "consent": "Privzeto Basic; izrecni Advanced omogoča omejene Google zahteve pred soglasjem. Joobox/Cookiebot/lastni adapter potrebujejo en vir odločanja. JOObox Consent API 2.0/protokol 2.1 povezuje GA4, Meta in Heureko.",
+        "usage": "Noga odpre nastavitve; umik zavrne neobvezne kategorije in vrne uvod. Izbire največ 180 dni. Dnevnik opisuje dejanja brskalnika, ne potrjene identitete; zunanji CMP hranijo lastne dokaze."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Merjenje obiskov in e-trgovine GA4 glede na soglasje.",
+        "features": "Samodejni page_view, začetni view_item, view_cart, begin_checkout, količinske razlike in dovoljen purchase. Seznami, izbira, dostava/plačilo zahtevajo adapterje; refund ni izveden.",
+        "configuration": "Vnesite GA4 Measurement ID G-…, ustrezen vir in neobvezni Debug. Naročila: identiteta transakcije/najmanjši ID. Napredno: kategorije, neobvezni User-ID/izboljšani nakupi; Google/GTM nastavite posebej.",
+        "consent": "Samodejno: izvorni JOObox ali nedvoumen Cookiebot. Basic blokira neznano/zavrnjeno analitiko; izrecni Advanced je omejena Google izjema. Oglasna soglasja so neodvisna; umik blokira prihodnje nedovoljene dogodke.",
+        "usage": "Uporabite GA4 DebugView in diagnostiko. Košarica1→2 pošlje quantity 1; dvojna obvestila brez dvojnikov. Vrednosti brez davka; purchase po popustih brez dostave/pakiranja. scroll/user_engagement zbira Google samodejno. Popravek čaka trgovčevo potrditev v DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 za izdelke in konverzije naročil; ne ustvarja XML.",
+        "features": "Ločene trgovine, ID izdelka/kombinacije/reference, zgodovinske cene/valuta, davčna izbira in filter veljavnih naročil.",
+        "configuration": "Izberite trg in javni ključ Conversion Tracking(New): podprtih 36 alfanumeričnih znakov. API Gateway Basic/Base64 in Verified by Customers uporabljajo druge podatke. Uskladite ITEM_ID, imena in davek z neodvisnim XML virom.",
+        "consent": "Izberite enak vir kot drugi moduli. Izvorni JOObox ali izrecni Cookiebot/lastni adapter upošteva dejanske analitične izbire. Neznano/zavrnjeno blokira SDK; Google Advanced sam ne dovoli Heureke.",
+        "usage": "Dovolite analitiko, odprite izdelek z ?hgtid=test in preverite regionalni SDK/zahtevo. HTTP 201 potrjuje to zahtevo; pri HTTP 401 preverite konverzijski ključ/trg, ne Gateway podatkov. Preverite portal, zneske in dvojnike; poznejša vračila/plačila se ne sinhronizirajo."
+      }
+    },
+    "manual": "Priročnik",
+    "settings": "Nastavitve",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "hu": {
+    "name": "Magyar",
+    "headings": [
+      "Áttekintés",
+      "Fő funkciók",
+      "Követelmények",
+      "Támogatott verziók",
+      "Telepítés",
+      "Beállítások",
+      "Hozzájárulás integrációja",
+      "Használat",
+      "Tesztelés és ellenőrzés",
+      "Hibaelhárítás",
+      "Kompatibilitás és korlátok",
+      "Gyakori kérdések",
+      "Frissítések",
+      "Licenc",
+      "Szerző és támogatás"
+    ],
+    "common": {
+      "scope": "A területi változatok közös felhasználói útmutatója; anyanyelvi ellenőrzés nem történt. További fejlesztői részletek az angol műszaki leírásban.",
+      "requirements": "Rendszergazda, működő áruház, JavaScript és témahookok szükségesek. Minden áruházat külön állítson be.",
+      "platforms": "Cél: PrestaShop 8.x/9.x. PHP 7.4-kompatibilis szintaxis; a PrestaShop-verzióhoz előírt PHP-t használja és tesztelje a telepítést.",
+      "installation": "Készítsen mentést és teszteljen tesztkörnyezetben. Töltse le a telepítő ZIP-et és SHA256-ot a GitHub kiadási mellékleteiből, ellenőrizze az összeget és töltse fel a modulkezelőben. Ne az automatikus Source code ZIP-et használja.",
+      "verification": "Tesztelje az ismeretlen, elutasított, megadott, visszaállított és visszavont hozzájárulást; hálózatot, tárolást, összegeket és áruházak elkülönítését. A diagnosztika nem bizonyít szolgáltatói átvételt.",
+      "troubleshooting": "Ellenőrizze az áruházat, hozzájárulásforrást, beállításokat, hookokat, CSP-t, blokkolókat és gyorsítótárat. Ne kényszerítsen hozzájárulást, ne osszon meg kulcsot/ügyféladatot.",
+      "limitations": "Nincs általános jogi vagy platformtanúsítás. Tesztelje a témát, pénztárat, optimalizálást, böngészőket és többáruházas működést. Elküldött adatok nem vonhatók vissza; SDK-tisztítás szolgáltatófüggő.",
+      "faq": "Nincs mérés? Először a tényleges analitikai hozzájárulást ellenőrizze. A modul nem állít be Google/Heureka-fiókokat és nem blokkol más szkripteket automatikusan.",
+      "updates": "Mentsen, tesztelje a jóváhagyott ZIP-et és ismételje meg az átvételt. A verzióellenőrzés nem telepít automatikusan frissítést.",
+      "license": "Egyedi MIT-alapú licenc, nem szabványos MIT. Minden áruház láblécében tartsa meg a látható kattintható joobox.eu-hivatkozást; a modulok egy közös linket használnak.",
+      "support": "Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Áruházankénti sütiválasztások és Google Consent Mode v2.",
+        "features": "Összes elfogadása, választhatók elutasítása, beállítások mentése és visszavonás a láblécben. Szükséges, beállítások, analitika, marketing, ad_user_data és ad_personalization elkülönül.",
+        "configuration": "Állítsa be a HTTPS-szabályzatot, revíziót, fordított leltárt/szövegeket, megjelenést/színeket és választható GTM-et. Napló megőrzéssel/CSV-vel; modulbesorolás nem blokkol tetszőleges hookokat.",
+        "consent": "Alapértelmezett Basic; kifejezett Advanced korlátozott Google-kéréseket enged hozzájárulás előtt. Joobox/Cookiebot/egyedi adapter egy hiteles forrást igényel. JOObox Consent API 2.0/protokoll 2.1 kapcsolja a GA4, Meta és Heureka modulokat.",
+        "usage": "A lábléc újranyitja a beállításokat; visszavonás elutasítja a választható kategóriákat és visszahozza a kezdőablakot. Választások legfeljebb 180 napig. A napló böngészőjelentést, nem igazolt személyazonosságot rögzít; külső CMP saját bizonyítékot kezel."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Hozzájárulásalapú GA4 látogatás- és e-kereskedelmi mérés.",
+        "features": "Automatikus page_view, kezdeti view_item, view_cart, begin_checkout, mennyiségi eltérések és engedélyezett purchase. Listák, kiválasztás, szállítás/fizetés adaptert igényel; refund nincs.",
+        "configuration": "Adja meg a GA4 Measurement ID G-… értéket, megfelelő forrást és választható Debug módot. Rendelések: tranzakcióazonosító/minimális ID. Haladó: kategóriák, választható User-ID/bővített vásárlások; Google/GTM külön beállítandó.",
+        "consent": "Automatikus: natív JOObox vagy egyértelmű Cookiebot. Basic blokkolja az ismeretlen/elutasított analitikát; kifejezett Advanced korlátozott Google-kivétel. Reklámhozzájárulások függetlenek; visszavonás blokkolja a jövőbeli jogosulatlan eseményeket.",
+        "usage": "Használjon GA4 DebugView-t és diagnosztikát. Kosár1→2 quantity 1 értéket küld; dupla értesítésből nincs dupla esemény. Értékek adó nélkül; purchase kedvezmények után szállítás/csomagolás nélkül. scroll/user_engagement Google-automatikus. A kosárjavítás kereskedői DebugView-elfogadásra vár."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 termék- és rendeléskonverziókhoz; nem generál XML-t.",
+        "features": "Elkülönített áruházak, termék/variáns/referencia-ID, történeti árak/pénznem, adóválasztás és érvényes rendelések szűrése.",
+        "configuration": "Válasszon piacot és nyilvános Conversion Tracking(New)-kulcsot: támogatott 36 alfanumerikus karakter. API Gateway Basic/Base64 és Verified by Customers eltérő hitelesítő adatok. Egyeztesse az ITEM_ID-t, neveket és adót a független XML-feeddel.",
+        "consent": "Ugyanazt a hozzájárulásforrást válassza, mint más modulok. Natív JOObox vagy kifejezett Cookiebot/egyedi adapter a tényleges analitikai választást olvassa. Ismeretlen/elutasított blokkolja az SDK-t; Google Advanced önmagában nem engedélyezi Heurekát.",
+        "usage": "Engedélyezze az analitikát, nyisson terméket ?hgtid=test paraméterrel és ellenőrizze a regionális SDK-t/kérést. HTTP 201 ezt a kérést igazolja; HTTP 401 esetén konverziókulcsot/piacot vizsgáljon, ne Gateway-adatokat. Ellenőrizze a portált, összegeket és duplikációkat; későbbi visszatérítések/fizetések nem szinkronizálódnak."
+      }
+    },
+    "manual": "Kézikönyv",
+    "settings": "Beállítások",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "ro": {
+    "name": "Română",
+    "headings": [
+      "Prezentare",
+      "Funcții principale",
+      "Cerințe",
+      "Versiuni acceptate",
+      "Instalare",
+      "Configurare",
+      "Integrarea consimțământului",
+      "Utilizare",
+      "Testare și verificare",
+      "Depanare",
+      "Compatibilitate și limite",
+      "Întrebări frecvente",
+      "Actualizări",
+      "Licență",
+      "Autor și asistență"
+    ],
+    "common": {
+      "scope": "Ghid comun variantelor regionale; fără revizuire de către vorbitor nativ. Referința tehnică engleză conține detalii suplimentare pentru dezvoltatori.",
+      "requirements": "Necesită administrator, magazin funcțional, JavaScript și hook-uri ale temei. Configurați fiecare magazin separat.",
+      "platforms": "Țintă: PrestaShop 8.x/9.x. Sintaxă compatibilă PHP 7.4; utilizați PHP cerut de versiunea PrestaShop și testați instalarea.",
+      "installation": "Faceți copie și testați în staging. Descărcați ZIP de instalare și SHA256 din anexele GitHub, verificați suma și încărcați prin managerul modulelor. Nu instalați Source code ZIP automat.",
+      "verification": "Testați consimțământ necunoscut, refuzat, acordat, restaurat și retras; rețea, stocare, sume și izolarea magazinelor. Diagnosticul nu dovedește acceptarea furnizorului.",
+      "troubleshooting": "Verificați magazinul, sursa consimțământului, setările, hook-urile, CSP, blocatoarele și cache-ul. Nu forțați consimțământul și nu divulgați chei/date clienți.",
+      "limitations": "Fără certificare juridică sau universală a platformei. Testați tema, finalizarea comenzii, optimizarea, browserele și multimagazinul. Datele trimise nu pot fi retrase; curățarea SDK depinde de furnizor.",
+      "faq": "Nu măsoară? Verificați întâi consimțământul analitic real. Modulul nu configurează conturi Google/Heureka și nu blochează automat scripturi străine.",
+      "updates": "Faceți copie, testați ZIP aprobat și repetați acceptarea. Verificarea versiunilor nu instalează automat actualizări.",
+      "license": "Licență proprie derivată din MIT, nu MIT standard. Păstrați linkul joobox.eu vizibil și accesibil în subsolul fiecărui magazin; modulele partajează un link.",
+      "support": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Decizii cookie pe magazin și Google Consent Mode v2.",
+        "features": "Acceptare totală, refuz opționale, salvare preferințe și retragere în subsol. Necesare, preferințe, analiză, marketing, ad_user_data și ad_personalization sunt separate.",
+        "configuration": "Configurați politica HTTPS, revizia, inventarul/textele traduse, aspectul/culorile și GTM opțional. Jurnal cu retenție/CSV; clasificarea modulelor nu blochează hook-uri arbitrare.",
+        "consent": "Implicit Basic; Advanced explicit permite solicitări Google limitate înainte de consimțământ. Joobox/Cookiebot/adaptor propriu cer o singură autoritate. JOObox Consent API 2.0/protocol 2.1 conectează GA4, Meta și Heureka.",
+        "usage": "Subsolul redeschide preferințele; retragerea refuză categoriile opționale și afișează introducerea. Alegeri până la 180 zile. Jurnalul descrie acțiuni ale browserului, nu identitate verificată; CMP externe păstrează propriile dovezi."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Măsurare GA4 a vizitelor și comerțului electronic în funcție de consimțământ.",
+        "features": "Automate: page_view, view_item inițial, view_cart, begin_checkout, diferențe de cantitate și purchase autorizat. Listele, selecția, livrarea/plata necesită adaptoare; refund lipsește.",
+        "configuration": "Introduceți GA4 Measurement ID G-…, sursa potrivită și Debug opțional. Comenzi: identitate tranzacție/ID minim. Avansat: categorii, User-ID/achiziții îmbunătățite opționale; Google/GTM separat.",
+        "consent": "Automat: JOObox nativ sau Cookiebot neechivoc. Basic blochează analiza necunoscută/refuzată; Advanced explicit este excepție Google limitată. Acordurile publicitare sunt independente; retragerea blochează evenimente viitoare neautorizate.",
+        "usage": "Folosiți GA4 DebugView și diagnosticul. Coș1→2 trimite quantity 1; notificări duble fără duplicări. Valori fără taxe; purchase după reduceri fără transport/ambalare. scroll/user_engagement rămân automate Google. Corecția coșului așteaptă acceptarea comerciantului în DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 pentru produse și conversii de comenzi; nu generează XML.",
+        "features": "Magazine izolate, ID produs/variantă/referință, prețuri/monedă istorice, mod fiscal și filtru comenzi valide.",
+        "configuration": "Selectați piața și cheia publică Conversion Tracking(New): acceptate 36 caractere alfanumerice. API Gateway Basic/Base64 și Verified by Customers sunt date diferite. Potriviți ITEM_ID, numele și taxele cu fluxul XML independent.",
+        "consent": "Selectați aceeași sursă ca celelalte module. JOObox nativ sau Cookiebot/adaptor explicit folosește alegerile analitice reale. Necunoscut/refuzat blochează SDK; Google Advanced singur nu permite Heureka.",
+        "usage": "Permiteți analiza, deschideți produsul cu ?hgtid=test și verificați SDK regional/solicitarea. HTTP 201 confirmă acea solicitare; la HTTP 401 verificați cheia conversiei/piața, nu Gateway. Verificați panoul, sumele și duplicatele; rambursările/plățile ulterioare nu sunt sincronizate."
+      }
+    },
+    "manual": "Manual",
+    "settings": "Setări",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "el": {
+    "name": "Ελληνικά",
+    "headings": [
+      "Επισκόπηση",
+      "Κύριες λειτουργίες",
+      "Απαιτήσεις",
+      "Υποστηριζόμενες εκδόσεις",
+      "Εγκατάσταση",
+      "Ρυθμίσεις",
+      "Ενσωμάτωση συγκατάθεσης",
+      "Χρήση",
+      "Δοκιμές και επαλήθευση",
+      "Αντιμετώπιση προβλημάτων",
+      "Συμβατότητα και περιορισμοί",
+      "Συχνές ερωτήσεις",
+      "Ενημερώσεις",
+      "Άδεια",
+      "Συντάκτης και υποστήριξη"
+    ],
+    "common": {
+      "scope": "Κοινός οδηγός για περιφερειακές παραλλαγές· χωρίς έλεγχο από φυσικό ομιλητή. Πρόσθετες λεπτομέρειες προγραμματισμού στην αγγλική τεχνική αναφορά.",
+      "requirements": "Απαιτούνται διαχειριστής, λειτουργικό κατάστημα, JavaScript και hooks θέματος. Ρυθμίστε κάθε κατάστημα χωριστά.",
+      "platforms": "Στόχος: PrestaShop 8.x/9.x. Σύνταξη συμβατή με PHP 7.4· χρησιμοποιήστε την PHP που απαιτεί το συγκεκριμένο PrestaShop και δοκιμάστε την εγκατάσταση.",
+      "installation": "Δημιουργήστε αντίγραφο και δοκιμάστε εκτός παραγωγής. Κατεβάστε ZIP εγκατάστασης και SHA256 από συνημμένα GitHub, ελέγξτε το άθροισμα και ανεβάστε μέσω διαχείρισης πρόσθετων. Όχι το αυτόματο Source code ZIP.",
+      "verification": "Δοκιμάστε άγνωστη, απορριφθείσα, δοθείσα, επαναφερθείσα και ανακληθείσα συγκατάθεση· δίκτυο, αποθήκευση, ποσά και απομόνωση καταστημάτων. Τα διαγνωστικά δεν αποδεικνύουν παραλαβή παρόχου.",
+      "troubleshooting": "Ελέγξτε κατάστημα, πηγή συγκατάθεσης, ρυθμίσεις, hooks, CSP, αποκλεισμούς και κρυφή μνήμη. Μην επιβάλλετε συγκατάθεση ή κοινοποιείτε κλειδιά/στοιχεία πελατών.",
+      "limitations": "Χωρίς γενική νομική ή πλατφορμική πιστοποίηση. Δοκιμάστε θέμα, ολοκλήρωση αγοράς, βελτιστοποίηση, προγράμματα περιήγησης και πολλαπλά καταστήματα. Απεσταλμένα δεδομένα δεν ανακαλούνται· καθαρισμός SDK ανά πάροχο.",
+      "faq": "Δεν μετρά; Ελέγξτε πρώτα την πραγματική αναλυτική συγκατάθεση. Το πρόσθετο δεν ρυθμίζει λογαριασμούς Google/Heureka ούτε αποκλείει αυτόματα ξένα σενάρια.",
+      "updates": "Δημιουργήστε αντίγραφο, δοκιμάστε εγκεκριμένο ZIP και επαναλάβετε αποδοχή. Ο έλεγχος εκδόσεων δεν εγκαθιστά αυτόματα ενημερώσεις.",
+      "license": "Ειδική άδεια βασισμένη σε MIT, όχι τυπική MIT. Κρατήστε ορατό ενεργό σύνδεσμο joobox.eu στο υποσέλιδο κάθε καταστήματος· τα πρόσθετα μοιράζονται έναν σύνδεσμο.",
+      "support": "Το δωρεάν πρόσθετο GitHub δεν παρέχει ατομική τεχνική υποστήριξη. Εγκατάσταση, ρυθμίσεις, δοκιμές παραγωγής, ενημερώσεις και αντιμετώπιση προβλημάτων είναι πληρωμένες υπηρεσίες Joobox PrestaShop Cloud ή συμφωνούνται με JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Επιλογές cookies ανά κατάστημα και Google Consent Mode v2.",
+        "features": "Αποδοχή όλων, απόρριψη προαιρετικών, αποθήκευση προτιμήσεων και ανάκληση στο υποσέλιδο. Απαραίτητα, προτιμήσεις, ανάλυση, μάρκετινγκ, ad_user_data και ad_personalization χωριστά.",
+        "configuration": "Ρυθμίστε πολιτική HTTPS, αναθεώρηση, μεταφρασμένη λίστα/κείμενα, εμφάνιση/χρώματα και προαιρετικό GTM. Αρχείο με διατήρηση/CSV· η ταξινόμηση πρόσθετων δεν αποκλείει αυθαίρετα hooks.",
+        "consent": "Προεπιλογή Basic· ρητό Advanced επιτρέπει περιορισμένα αιτήματα Google πριν τη συγκατάθεση. Joobox/Cookiebot/προσαρμοσμένος προσαρμογέας απαιτούν μία αρχή. JOObox Consent API 2.0/πρωτόκολλο 2.1 συνδέει GA4, Meta και Heureka.",
+        "usage": "Το υποσέλιδο ανοίγει προτιμήσεις· ανάκληση απορρίπτει προαιρετικές κατηγορίες και επαναφέρει την εισαγωγή. Επιλογές έως 180 ημέρες. Το αρχείο καταγράφει ενέργειες περιηγητή, όχι επιβεβαιωμένη ταυτότητα· εξωτερικές CMP κρατούν δικά τους αποδεικτικά."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Μέτρηση επισκέψεων και ηλεκτρονικού εμπορίου GA4 βάσει συγκατάθεσης.",
+        "features": "Αυτόματα page_view, αρχικό view_item, view_cart, begin_checkout, διαφορές ποσοτήτων και εξουσιοδοτημένο purchase. Λίστες, επιλογή, αποστολή/πληρωμή χρειάζονται προσαρμογείς· refund απουσιάζει.",
+        "configuration": "Εισαγάγετε GA4 Measurement ID G-…, σωστή πηγή και προαιρετικό Debug. Παραγγελίες: αναγνωριστικό συναλλαγής/ελάχιστο ID. Προχωρημένα: κατηγορίες, προαιρετικά User-ID/ενισχυμένες αγορές· Google/GTM χωριστά.",
+        "consent": "Αυτόματο: εγγενές JOObox ή σαφές Cookiebot. Basic αποκλείει άγνωστη/απορριφθείσα ανάλυση· ρητό Advanced είναι περιορισμένη εξαίρεση Google. Διαφημιστικές συγκαταθέσεις ανεξάρτητες· ανάκληση αποκλείει μελλοντικά μη επιτρεπόμενα συμβάντα.",
+        "usage": "Χρησιμοποιήστε GA4 DebugView και διαγνωστικά. Καλάθι1→2 στέλνει quantity 1· διπλές ειδοποιήσεις χωρίς διπλά συμβάντα. Ποσά χωρίς φόρο· purchase μετά εκπτώσεις χωρίς μεταφορικά/συσκευασία. scroll/user_engagement παραμένουν αυτόματα Google. Διόρθωση καλαθιού αναμένει αποδοχή στο DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 για προϊόντα και μετατροπές παραγγελιών· δεν δημιουργεί XML.",
+        "features": "Απομονωμένα καταστήματα, ID προϊόντος/παραλλαγής/αναφοράς, ιστορικές τιμές/νόμισμα, φορολογική επιλογή και φίλτρο έγκυρων παραγγελιών.",
+        "configuration": "Επιλέξτε αγορά και δημόσιο κλειδί Conversion Tracking(New): υποστηρίζει 36 αλφαριθμητικούς χαρακτήρες. API Gateway Basic/Base64 και Verified by Customers είναι διαφορετικά στοιχεία. Αντιστοιχίστε ITEM_ID, ονόματα και φόρους με ανεξάρτητο XML feed.",
+        "consent": "Επιλέξτε ίδια πηγή με άλλα πρόσθετα. Εγγενές JOObox ή ρητό Cookiebot/προσαρμοσμένος προσαρμογέας διαβάζει πραγματικές αναλυτικές επιλογές. Άγνωστο/απορριφθέν αποκλείει SDK· μόνο Google Advanced δεν επιτρέπει Heureka.",
+        "usage": "Δώστε αναλυτική συγκατάθεση, ανοίξτε προϊόν με ?hgtid=test και ελέγξτε περιφερειακό SDK/αίτημα. HTTP 201 επιβεβαιώνει αυτό το αίτημα· σε HTTP 401 ελέγξτε κλειδί μετατροπών/αγορά, όχι Gateway. Ελέγξτε πίνακα, ποσά και διπλά· μεταγενέστερες επιστροφές/πληρωμές δεν συγχρονίζονται."
+      }
+    },
+    "manual": "Εγχειρίδιο",
+    "settings": "Ρυθμίσεις",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "et": {
+    "name": "Eesti",
+    "headings": [
+      "Ülevaade",
+      "Põhifunktsioonid",
+      "Nõuded",
+      "Toetatud versioonid",
+      "Paigaldamine",
+      "Seadistamine",
+      "Nõusoleku integreerimine",
+      "Kasutamine",
+      "Testimine ja kontroll",
+      "Tõrkeotsing",
+      "Ühilduvus ja piirangud",
+      "Korduvad küsimused",
+      "Uuendused",
+      "Litsents",
+      "Autor ja tugi"
+    ],
+    "common": {
+      "scope": "Piirkondlike variantide ühine kasutusjuhend; emakeelse kõneleja kontrolli pole tehtud. Täiendavad arendajadetailid on ingliskeelses tehnilises viites.",
+      "requirements": "Vajalikud on administraator, töötav pood, JavaScript ja teema hook’id. Seadistage iga pood eraldi.",
+      "platforms": "Siht: PrestaShop 8.x/9.x. PHP 7.4-ga ühilduv süntaks; kasutage konkreetsele PrestaShopile sobivat PHP-d ja testige paigaldust.",
+      "installation": "Varundage ja testige katsekeskkonnas. Laadige GitHubi väljalaske manustest paigaldus-ZIP ja SHA256, kontrollige räsi ning laadige moodulihaldurisse. Ärge kasutage automaatset Source code ZIP-i.",
+      "verification": "Testige tundmatut, keelatud, antud, taastatud ja tagasi võetud nõusolekut; võrku, salvestust, summasid ja poodide eraldamist. Diagnostika ei tõenda teenusepakkuja vastuvõttu.",
+      "troubleshooting": "Kontrollige poodi, nõusolekuallikat, seadeid, hook’e, CSP-d, reklaamiblokeerijaid ja vahemälu. Ärge sundige nõusolekut ega jagage võtmeid/kliendiandmeid.",
+      "limitations": "Üldine õigus- või platvormisertifikaat puudub. Testige teemat, kassat, optimeerimist, brausereid ja mitut poodi. Saadetud andmeid ei saa tagasi kutsuda; SDK puhastus sõltub teenusepakkujast.",
+      "faq": "Mõõtmine puudub? Kontrollige esmalt tegelikku analüütikanõusolekut. Moodul ei seadista Google/Heureka kontosid ega blokeeri automaatselt võõraid skripte.",
+      "updates": "Varundage, testige heakskiidetud ZIP-i ja korrake vastuvõtuteste. Versioonikontroll ei paigalda uuendusi automaatselt.",
+      "license": "Kohandatud MIT-põhine litsents, mitte tavaline MIT. Säilitage iga poe jaluses nähtav klõpsatav joobox.eu link; moodulid jagavad ühte linki.",
+      "support": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Poepõhised küpsisevalikud ja Google Consent Mode v2.",
+        "features": "Nõustuge kõigega, keelduge valikulistest, salvestage eelistused ja võtke nõusolek jaluses tagasi. Vajalikud, eelistused, analüütika, turundus, ad_user_data ja ad_personalization on eraldi.",
+        "configuration": "Määrake HTTPS-poliitika, redaktsioon, tõlgitud loend/tekstid, välimus/värvid ja valikuline GTM. Logi säilitustähtaja/CSV-ga; moodulite liigitamine ei blokeeri suvalisi hook’e.",
+        "consent": "Vaikimisi Basic; selgesõnaline Advanced lubab piiratud Google’i päringuid enne nõusolekut. Joobox/Cookiebot/oma adapter nõuavad üht autoriteeti. JOObox Consent API 2.0/protokoll 2.1 ühendab GA4, Meta ja Heureka.",
+        "usage": "Jalus avab eelistused; tagasivõtmine keelab valikulised kategooriad ja avab sissejuhatuse. Valikud kuni 180 päeva. Logi kajastab brauseriteateid, mitte kinnitatud isikut; välised CMP-d peavad oma tõendeid."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Nõusolekupõhine GA4 külastuste ja e-kaubanduse mõõtmine.",
+        "features": "Automaatsed page_view, esmane view_item, view_cart, begin_checkout, kogusevahed ja lubatud purchase. Loendid, valik, tarne/makse vajavad adaptereid; refund puudub.",
+        "configuration": "Sisestage GA4 Measurement ID G-…, õige allikas ja valikuline Debug. Tellimused: tehingutunnus/minimaalne ID. Täpsemalt: kategooriad, valikuline User-ID/täiustatud ostud; Google/GTM seadistage eraldi.",
+        "consent": "Automaatne: kohalik JOObox või üheselt tuvastatud Cookiebot. Basic blokeerib tundmatu/keelatud analüütika; selgesõnaline Advanced on piiratud Google’i erand. Reklaaminõusolekud on sõltumatud; tagasivõtmine blokeerib tulevased lubamata sündmused.",
+        "usage": "Kasutage GA4 DebugView’d ja diagnostikat. Ostukorv1→2 saadab quantity 1; topeltteated ei tohi sündmusi dubleerida. Summad maksuta; purchase pärast allahindlusi ilma tarne/pakendita. scroll/user_engagement jäävad Google’i automaatseks. Parandus ootab kaupmehe DebugView vastuvõttu."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 toodete ja tellimuste konversioonidele; ei loo XML-i.",
+        "features": "Eraldatud poed, toote/variandi/viite-ID, ajaloolised hinnad/valuuta, maksurežiim ja kehtivate tellimuste filter.",
+        "configuration": "Valige turg ja avalik Conversion Tracking(New) võti: toetatud 36 tähtnumbrilist märki. API Gateway Basic/Base64 ja Verified by Customers on muud andmed. Sobitage ITEM_ID, nimed ja maksud sõltumatu XML-vooga.",
+        "consent": "Valige teiste moodulitega sama allikas. Kohalik JOObox või selgesõnaline Cookiebot/oma adapter kasutab tegelikke analüütikavalikuid. Tundmatu/keelatud blokeerib SDK; Google Advanced üksi Heurekat ei luba.",
+        "usage": "Lubage analüütika, avage toode parameetriga ?hgtid=test ja kontrollige piirkondlikku SDK-d/päringut. HTTP 201 kinnitab seda päringut; HTTP 401 korral kontrollige konversioonivõtit/turgu, mitte Gateway andmeid. Kontrollige portaali, summasid ja duplikaate; hilisemaid tagastusi/makseid ei sünkroonita."
+      }
+    },
+    "manual": "Juhend",
+    "settings": "Seaded",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "lv": {
+    "name": "Latviešu",
+    "headings": [
+      "Pārskats",
+      "Galvenās funkcijas",
+      "Prasības",
+      "Atbalstītās versijas",
+      "Instalēšana",
+      "Konfigurācija",
+      "Piekrišanas integrācija",
+      "Lietošana",
+      "Testēšana un pārbaude",
+      "Problēmu novēršana",
+      "Saderība un ierobežojumi",
+      "Bieži jautājumi",
+      "Atjauninājumi",
+      "Licence",
+      "Autors un atbalsts"
+    ],
+    "common": {
+      "scope": "Reģionālajiem variantiem kopīga lietotāja rokasgrāmata; dzimtās valodas pārbaude nav veikta. Papildu izstrādātāju informācija angļu tehniskajā atsaucē.",
+      "requirements": "Nepieciešams administrators, strādājošs veikals, JavaScript un tēmas āķi. Katru veikalu konfigurējiet atsevišķi.",
+      "platforms": "Mērķis: PrestaShop 8.x/9.x. Ar PHP 7.4 saderīga sintakse; izmantojiet konkrētā PrestaShop prasīto PHP un pārbaudiet instalāciju.",
+      "installation": "Veidojiet dublējumu un testējiet testa vidē. Lejupielādējiet instalācijas ZIP un SHA256 no GitHub laidiena pielikumiem, pārbaudiet summu un augšupielādējiet moduļu pārvaldniekā. Neizmantojiet automātisko Source code ZIP.",
+      "verification": "Pārbaudiet nezināmu, noraidītu, dotu, atjaunotu un atsauktu piekrišanu; tīklu, glabāšanu, summas un veikalu izolāciju. Diagnostika nepierāda pieņemšanu piegādātāja pusē.",
+      "troubleshooting": "Pārbaudiet veikalu, piekrišanas avotu, iestatījumus, āķus, CSP, reklāmu bloķētājus un kešatmiņu. Neuzspiediet piekrišanu un neizpaudiet atslēgas/klientu datus.",
+      "limitations": "Nav vispārējas juridiskas vai platformas sertifikācijas. Testējiet tēmu, kasi, optimizāciju, pārlūkus un vairākus veikalus. Nosūtītos datus nevar atsaukt; SDK tīrīšana atkarīga no piegādātāja.",
+      "faq": "Nav mērījumu? Vispirms pārbaudiet īsto analītikas piekrišanu. Modulis nekonfigurē Google/Heureka kontus un automātiski nebloķē svešus skriptus.",
+      "updates": "Dublējiet, testējiet apstiprināto ZIP un atkārtojiet pieņemšanu. Versiju pārbaude automātiski neinstalē atjauninājumus.",
+      "license": "Pielāgota MIT atvasināta licence, nevis standarta MIT. Katrā veikala kājenē saglabājiet redzamu klikšķināmu joobox.eu saiti; moduļi koplieto vienu saiti.",
+      "support": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Sīkdatņu izvēles katram veikalam un Google Consent Mode v2.",
+        "features": "Pieņemt visu, noraidīt izvēles sīkdatnes, saglabāt preferences un atsaukt kājenē. Nepieciešamās, preferences, analītika, mārketings, ad_user_data un ad_personalization ir atsevišķi.",
+        "configuration": "Iestatiet HTTPS politiku, redakciju, tulkotu sarakstu/tekstus, izskatu/krāsas un izvēles GTM. Žurnāls ar glabāšanas termiņu/CSV; moduļu klasifikācija nebloķē patvaļīgus āķus.",
+        "consent": "Pēc noklusējuma Basic; skaidri ieslēgts Advanced atļauj ierobežotus Google pieprasījumus pirms piekrišanas. Joobox/Cookiebot/pašu adapterim vajag vienu autoritāti. JOObox Consent API 2.0/protokols 2.1 savieno GA4, Meta un Heureka.",
+        "usage": "Kājene atver preferences; atsaukšana noraida izvēles kategorijas un atver sākumu. Izvēles līdz 180 dienām. Žurnāls fiksē pārlūka darbības, ne pārbaudītu identitāti; ārējie CMP glabā savus pierādījumus."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4 apmeklējumu un e-komercijas mērījumi pēc piekrišanas.",
+        "features": "Automātiski page_view, sākotnējais view_item, view_cart, begin_checkout, daudzuma izmaiņas un atļauts purchase. Sarakstiem, atlasei, piegādei/maksāšanai vajag adapterus; refund nav.",
+        "configuration": "Ievadiet GA4 Measurement ID G-…, atbilstošo avotu un izvēles Debug. Pasūtījumi: darījuma identitāte/minimālais ID. Papildu: kategorijas, izvēles User-ID/uzlabotie pirkumi; Google/GTM atsevišķi.",
+        "consent": "Automātiski: iebūvētais JOObox vai nepārprotams Cookiebot. Basic bloķē nezināmu/noraidītu analītiku; skaidri izvēlēts Advanced ir ierobežots Google izņēmums. Reklāmas piekrišanas neatkarīgas; atsaukšana bloķē turpmākos neatļautos notikumus.",
+        "usage": "Izmantojiet GA4 DebugView un diagnostiku. Grozs1→2 nosūta quantity 1; dubulti paziņojumi bez notikumu dublēšanas. Summas bez nodokļiem; purchase pēc atlaidēm bez piegādes/iepakošanas. scroll/user_engagement paliek Google automātiski. Labojums gaida tirgotāja DebugView pieņemšanu."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 precēm un pasūtījumu reklāmguvumiem; neveido XML.",
+        "features": "Izolēti veikali, preces/varianta/atsauces ID, vēsturiskas cenas/valūta, nodokļu izvēle un derīgu pasūtījumu filtrs.",
+        "configuration": "Izvēlieties tirgu un publisko Conversion Tracking(New) atslēgu: atbalstītas 36 burtciparu zīmes. API Gateway Basic/Base64 un Verified by Customers ir citi dati. Saskaņojiet ITEM_ID, nosaukumus un nodokļus ar neatkarīgo XML plūsmu.",
+        "consent": "Izvēlieties to pašu avotu kā citi moduļi. Iebūvētais JOObox vai skaidri norādīts Cookiebot/pašu adapteris izmanto īstās analītikas izvēles. Nezināms/noraidīts bloķē SDK; Google Advanced viens pats neatļauj Heureka.",
+        "usage": "Atļaujiet analītiku, atveriet preci ar ?hgtid=test un pārbaudiet reģionālo SDK/pieprasījumu. HTTP 201 apstiprina šo pieprasījumu; HTTP 401 gadījumā pārbaudiet konversijas atslēgu/tirgu, ne Gateway datus. Pārbaudiet paneli, summas un dublikātus; vēlākas atmaksas/maksājumi netiek sinhronizēti."
+      }
+    },
+    "manual": "Rokasgrāmata",
+    "settings": "Iestatījumi",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "lt": {
+    "name": "Lietuvių",
+    "headings": [
+      "Apžvalga",
+      "Pagrindinės funkcijos",
+      "Reikalavimai",
+      "Palaikomos versijos",
+      "Diegimas",
+      "Konfigūracija",
+      "Sutikimo integracija",
+      "Naudojimas",
+      "Testavimas ir patikra",
+      "Trikčių šalinimas",
+      "Suderinamumas ir apribojimai",
+      "Dažni klausimai",
+      "Atnaujinimai",
+      "Licencija",
+      "Autorius ir pagalba"
+    ],
+    "common": {
+      "scope": "Regioniniams variantams bendras naudotojo vadovas; gimtakalbio patikra neatlikta. Papildoma kūrėjų informacija pateikta angliškoje techninėje nuorodoje.",
+      "requirements": "Reikia administratoriaus, veikiančios parduotuvės, JavaScript ir temos kablių. Kiekvieną parduotuvę konfigūruokite atskirai.",
+      "platforms": "Tikslas: PrestaShop 8.x/9.x. Su PHP 7.4 suderinama sintaksė; naudokite konkrečiam PrestaShop reikalingą PHP ir patikrinkite diegimą.",
+      "installation": "Sukurkite kopiją ir testuokite bandomojoje aplinkoje. Atsisiųskite diegimo ZIP ir SHA256 iš GitHub laidos priedų, patikrinkite sumą ir įkelkite per modulių valdymą. Nenaudokite automatinio Source code ZIP.",
+      "verification": "Tikrinkite nežinomą, atmestą, suteiktą, atkurtą ir atšauktą sutikimą; tinklą, saugyklą, sumas ir parduotuvių izoliavimą. Diagnostika neįrodo tiekėjo priėmimo.",
+      "troubleshooting": "Patikrinkite parduotuvę, sutikimo šaltinį, nustatymus, kablius, CSP, reklamų blokavimą ir podėlį. Neverskite sutikti ir neskelbkite raktų/klientų duomenų.",
+      "limitations": "Nėra visuotinio teisinio ar platformos sertifikavimo. Testuokite temą, atsiskaitymą, optimizavimą, naršykles ir kelias parduotuves. Išsiųstų duomenų neatsiimsite; SDK valymas priklauso nuo tiekėjo.",
+      "faq": "Nėra matavimų? Pirmiausia patikrinkite tikrąjį analitikos sutikimą. Modulis nekonfigūruoja Google/Heureka paskyrų ir automatiškai neblokuoja svetimų scenarijų.",
+      "updates": "Kopijuokite, testuokite patvirtintą ZIP ir pakartokite priėmimą. Versijų tikrinimas automatiškai nediegia atnaujinimų.",
+      "license": "Individuali MIT pagrindu sukurta licencija, ne standartinė MIT. Kiekvienos parduotuvės apačioje išlaikykite matomą paspaudžiamą joobox.eu nuorodą; moduliai dalijasi viena nuoroda.",
+      "support": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Slapukų pasirinkimai pagal parduotuvę ir Google Consent Mode v2.",
+        "features": "Priimti visus, atmesti neprivalomus, išsaugoti nuostatas ir atšaukti apačioje. Būtini, nuostatos, analitika, rinkodara, ad_user_data ir ad_personalization atskirti.",
+        "configuration": "Nustatykite HTTPS politiką, redakciją, išverstą sąrašą/tekstus, išvaizdą/spalvas ir neprivalomą GTM. Žurnalas su saugojimu/CSV; modulių klasifikacija neblokuoja savavališkų kablių.",
+        "consent": "Numatytasis Basic; aiškiai įjungtas Advanced leidžia ribotas Google užklausas prieš sutikimą. Joobox/Cookiebot/nuosavam adapteriui reikia vieno autoriteto. JOObox Consent API 2.0/protokolas 2.1 sujungia GA4, Meta ir Heureka.",
+        "usage": "Apačia atveria nuostatas; atšaukimas atmeta neprivalomas kategorijas ir grąžina pradžią. Pasirinkimai iki 180 dienų. Žurnalas aprašo naršyklės veiksmus, ne patvirtintą tapatybę; išorinės CMP saugo savo įrodymus."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4 apsilankymų ir el. prekybos matavimas pagal sutikimą.",
+        "features": "Automatiniai page_view, pradinis view_item, view_cart, begin_checkout, kiekio skirtumai ir leistinas purchase. Sąrašams, pasirinkimui, pristatymui/mokėjimui reikia adapterių; refund nėra.",
+        "configuration": "Įveskite GA4 Measurement ID G-…, tinkamą šaltinį ir neprivalomą Debug. Užsakymai: operacijos tapatybė/minimalus ID. Išplėstiniai: kategorijos, neprivalomi User-ID/patobulinti pirkimai; Google/GTM atskirai.",
+        "consent": "Automatiškai: savasis JOObox arba aiškus Cookiebot. Basic blokuoja nežinomą/atmestą analitiką; aiškus Advanced yra ribota Google išimtis. Reklamos sutikimai nepriklausomi; atšaukimas blokuoja būsimus neleistinus įvykius.",
+        "usage": "Naudokite GA4 DebugView ir diagnostiką. Krepšelis1→2 siunčia quantity 1; dvigubi pranešimai be įvykių dubliavimo. Sumos be mokesčių; purchase po nuolaidų be pristatymo/pakavimo. scroll/user_engagement lieka automatiniai Google. Pataisa laukia pardavėjo DebugView priėmimo."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 produktams ir užsakymų konversijoms; nekuria XML.",
+        "features": "Izoliuotos parduotuvės, produkto/varianto/nuorodos ID, istorinės kainos/valiuta, mokesčių pasirinkimas ir galiojančių užsakymų filtras.",
+        "configuration": "Pasirinkite rinką ir viešą Conversion Tracking(New) raktą: palaikomi 36 raidiniai-skaitiniai ženklai. API Gateway Basic/Base64 ir Verified by Customers yra kiti duomenys. Suderinkite ITEM_ID, pavadinimus ir mokesčius su nepriklausomu XML srautu.",
+        "consent": "Pasirinkite tą patį šaltinį kaip kituose moduliuose. Savasis JOObox arba aiškus Cookiebot/nuosavas adapteris naudoja tikrus analitikos pasirinkimus. Nežinomas/atmestas blokuoja SDK; vien Google Advanced neleidžia Heureka.",
+        "usage": "Leiskite analitiką, atverkite produktą su ?hgtid=test ir tikrinkite regioninį SDK/užklausą. HTTP 201 patvirtina tą užklausą; HTTP 401 atveju tikrinkite konversijos raktą/rinką, ne Gateway duomenis. Tikrinkite skydelį, sumas ir dublikatus; vėlesni grąžinimai/mokėjimai nesinchronizuojami."
+      }
+    },
+    "manual": "Vadovas",
+    "settings": "Nustatymai",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "is": {
+    "name": "Íslenska",
+    "headings": [
+      "Yfirlit",
+      "Helstu eiginleikar",
+      "Kröfur",
+      "Studdar útgáfur",
+      "Uppsetning",
+      "Stillingar",
+      "Samþætting samþykkis",
+      "Notkun",
+      "Prófanir og staðfesting",
+      "Úrræðaleit",
+      "Samhæfni og takmarkanir",
+      "Algengar spurningar",
+      "Uppfærslur",
+      "Leyfi",
+      "Höfundur og aðstoð"
+    ],
+    "common": {
+      "scope": "Notendaleiðbeiningar sameiginlegar svæðisbundnum afbrigðum; ekki yfirfarnar af móðurmálshafa. Nánari upplýsingar fyrir forritara eru í enskri tæknilýsingu.",
+      "requirements": "Stjórnandaaðgangur, virk verslun, JavaScript og krókar þemans nauðsynleg. Stillið hverja verslun sérstaklega.",
+      "platforms": "Markmið: PrestaShop 8.x/9.x. Málskipan samhæfð PHP 7.4; notið PHP sem viðkomandi PrestaShop-útgáfa krefst og prófið uppsetningu.",
+      "installation": "Takið afrit og prófið í prófunarumhverfi. Sækið uppsetningar-ZIP og SHA256 úr GitHub-útgáfuviðhengjum, staðfestið gátsummu og hlaðið upp í einingastjóra. Ekki setja upp sjálfvirkt Source code ZIP.",
+      "verification": "Prófið óþekkt, hafnað, veitt, endurheimt og afturkallað samþykki; net, geymslu, fjárhæðir og aðskilnað verslana. Greining sannar ekki móttöku þjónustuveitanda.",
+      "troubleshooting": "Athugið verslun, samþykkisgjafa, stillingar, króka, CSP, auglýsingablokkara og skyndiminni. Ekki þvinga samþykki eða deila lyklum/viðskiptavinagögnum.",
+      "limitations": "Engin almenn laga- eða vettvangsvottun. Prófið þema, greiðsluferli, hagræðingu, vafra og margar verslanir. Send gögn verða ekki afturkölluð; hreinsun SDK fer eftir þjónustuveitanda.",
+      "faq": "Engin mæling? Athugið fyrst raunverulegt greiningarsamþykki. Einingin stillir ekki Google/Heureka-reikninga og lokar ekki sjálfkrafa fyrir önnur skriftuforrit.",
+      "updates": "Takið afrit, prófið samþykkt ZIP og endurtakið samþykkisprófanir. Útgáfuathugun setur ekki upp uppfærslur sjálfkrafa.",
+      "license": "Sérsniðið leyfi byggt á MIT, ekki staðlað MIT. Haldið sýnilegum smellanlegum joobox.eu-tengli í fæti hverrar verslunar; einingar deila einum tengli.",
+      "support": "Þessi ókeypis GitHub-eining býður ekki einstaklingsbundna tækniaðstoð. Uppsetning, stillingar, framleiðsluprófanir, uppfærslur og úrræðaleit eru gjaldskyld Joobox PrestaShop Cloud-þjónusta eða sérstaklega samið við JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Vafrakökuval fyrir hverja verslun og Google Consent Mode v2.",
+        "features": "Samþykkja allt, hafna valfrjálsu, vista kjörstillingar og afturkalla í síðufæti. Nauðsynlegar, kjörstillingar, greining, markaðssetning, ad_user_data og ad_personalization aðskilin.",
+        "configuration": "Stillið HTTPS-stefnu, útgáfumerki, þýddan lista/texta, útlit/liti og valfrjálst GTM. Skrá með varðveislu/CSV; flokkun eininga lokar ekki handahófskenndum krókum.",
+        "consent": "Basic er sjálfgefið; sérstaklega virkjað Advanced leyfir takmarkaðar Google-beiðnir fyrir samþykki. Joobox/Cookiebot/eigin aðlögun krefjast eins samþykkisgjafa. JOObox Consent API 2.0/samskiptaregla 2.1 tengir GA4, Meta og Heureka.",
+        "usage": "Síðufótur opnar stillingar; afturköllun hafnar valfrjálsum flokkum og opnar inngang. Val gildir allt að 180 daga. Skrá lýsir vafraaðgerðum, ekki staðfestri persónu; ytri CMP halda eigin sönnunargögnum."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4-mæling heimsókna og netverslunar samkvæmt samþykki.",
+        "features": "Sjálfvirk page_view, upphafleg view_item, view_cart, begin_checkout, magnmunur og heimiluð purchase. Listar, val, sending/greiðsla þurfa aðlögun; refund vantar.",
+        "configuration": "Sláið inn GA4 Measurement ID G-…, réttan gjafa og valfrjálst Debug. Pantanir: færsluauðkenni/lágmarks-ID. Ítarlegt: flokkar, valfrjálst User-ID/auðguð kaup; stillið Google/GTM sérstaklega.",
+        "consent": "Sjálfvirkt: innbyggt JOObox eða ótvírætt Cookiebot. Basic lokar óþekktri/hafnaðri greiningu; sérstaklega valið Advanced er takmörkuð Google-undantekning. Auglýsingasamþykki óháð; afturköllun lokar framtíðaratburðum án heimildar.",
+        "usage": "Notið GA4 DebugView og greiningu. Karfa1→2 sendir quantity 1; tvöfaldar tilkynningar án tvöfaldra atburða. Fjárhæðir án skatta; purchase eftir afslátt án sendingar/pökkunar. scroll/user_engagement áfram sjálfvirk hjá Google. Körfuleiðrétting bíður samþykkis söluaðila í DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 fyrir vörur og pöntunarviðskipti; býr ekki til XML.",
+        "features": "Aðskildar verslanir, vöru-/afbrigðis-/tilvísunarauðkenni, sögulegt verð/gjaldmiðill, skattaval og sía gildra pantana.",
+        "configuration": "Veljið markað og opinberan Conversion Tracking(New)-lykil: studdir 36 bókstafir/tölustafir. API Gateway Basic/Base64 og Verified by Customers eru önnur aðgangsgögn. Samræmið ITEM_ID, nöfn og skatta við óháð XML-streymi.",
+        "consent": "Veljið sama samþykkisgjafa og aðrar einingar. Innbyggt JOObox eða skýr Cookiebot/eigin aðlögun notar raunverulegt greiningarval. Óþekkt/hafnað lokar SDK; Google Advanced eitt leyfir ekki Heureka.",
+        "usage": "Leyfið greiningu, opnið vöru með ?hgtid=test og athugið svæðisbundið SDK/beiðni. HTTP 201 staðfestir þá beiðni; við HTTP 401 athugið viðskiptalykil/markað, ekki Gateway-gögn. Athugið stjórnborð, fjárhæðir og tvítekningar; síðari endurgreiðslur/greiðslur samstillast ekki."
+      }
+    },
+    "manual": "Handbók",
+    "settings": "Stillingar",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "lb": {
+    "name": "Lëtzebuergesch",
+    "headings": [
+      "Iwwersiicht",
+      "Haaptfunktiounen",
+      "Viraussetzungen",
+      "Ënnerstëtzt Versiounen",
+      "Installatioun",
+      "Astellungen",
+      "Integratioun vun der Zoustëmmung",
+      "Benotzung",
+      "Tester a Kontroll",
+      "Problemer léisen",
+      "Kompatibilitéit a Grenzen",
+      "Heefeg Froen",
+      "Aktualiséierungen",
+      "Lizenz",
+      "Auteur an Ënnerstëtzung"
+    ],
+    "common": {
+      "scope": "Benotzerhandbuch fir regional Varianten; net vun engem Mammesproochler nogekuckt. Weider Entwécklerdetailer stinn an der englescher technescher Referenz.",
+      "requirements": "Administrateur, funktionéierende Buttek, JavaScript an Theme-Hooks sinn néideg. All Buttek separat astellen.",
+      "platforms": "Zil: PrestaShop 8.x/9.x. PHP 7.4-kompatibel Syntax; benotzt de PHP vun Ärer PrestaShop-Versioun an test d’Installatioun.",
+      "installation": "Sécherheetskopie maachen an am Testbuttek testen. Installatiouns-ZIP a SHA256 aus de GitHub-Release-Annexen eroflueden, Hash kontrolléieren an am Modulmanager eroplueden. Net den automatesche Source code ZIP installéieren.",
+      "verification": "Onbekannt, refuséiert, erdeelt, restauréiert an zeréckgezunn Zoustëmmung testen; Netzwierk, Späicher, Montanten a Buttekstrennung kontrolléieren. Diagnostik beweist keng Empfangsbestätegung vum Ubidder.",
+      "troubleshooting": "Buttek, Zoustëmmungsquell, Astellungen, Hooks, CSP, Reklammblocker a Cache kontrolléieren. Keng Zoustëmmung erzwingen a keng Schlësselen/Clientendate verëffentlechen.",
+      "limitations": "Keng allgemeng juristesch oder Plattformzertifizéierung. Theme, Checkout, Optimiséierung, Browser a Multibuttek testen. Geschéckt Date kënnen net zeréckgeholl ginn; SDK-Botze hänkt vum Ubidder of.",
+      "faq": "Keng Miessung? Fir d’éischt déi tatsächlech Analysezoustëmmung kontrolléieren. De Modul konfiguréiert keng Google/Heureka-Konten a blockéiert keng friem Skripten automatesch.",
+      "updates": "Sécherheetskopie maachen, approuvéierten ZIP testen an Ofnam widderhuelen. Versiounskontroll installéiert keng Aktualiséierungen automatesch.",
+      "license": "Eegen MIT-ofgeleet Lizenz, net Standard-MIT. Siichtbaren uklickbare joobox.eu-Link am Footer vun all Buttek behalen; Moduler deelen ee Link.",
+      "support": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Cookie-Decisioune pro Buttek a Google Consent Mode v2.",
+        "features": "Alles akzeptéieren, optional Cookies refuséieren, Preferenze späicheren an am Footer zeréckzéien. Néideg, Preferenzen, Analyse, Marketing, ad_user_data an ad_personalization bleiwen getrennt.",
+        "configuration": "HTTPS-Politik, Revisioun, iwwersaten Inventar/Texter, Ausgesinn/Faarwen an optionale GTM astellen. Journal mat Opbewahrung/CSV; Modulklassifikatioun blockéiert keng belibeg Hooks.",
+        "consent": "Basic ass Standard; ausdrécklechen Advanced erlaabt limitéiert Google-Ufroe virun Zoustëmmung. Joobox/Cookiebot/eegen Adapter brauchen eng Autoritéit. JOObox Consent API 2.0/Protokoll 2.1 verbënnt GA4, Meta an Heureka.",
+        "usage": "Footer mécht Preferenzen op; Zeréckzéie refuséiert optional Kategorien a weist den Ufank. Entscheedunge bis 180 Deeg. Journal beschreift Browseraktiounen, net verifizéiert Identitéit; extern CMPe behalen eegene Beweis."
+      },
+      "jooim_ga4_v2": {
+        "overview": "GA4-Miessung vu Visiten an E-Commerce no Zoustëmmung.",
+        "features": "Automatesch page_view, éischten view_item, view_cart, begin_checkout, Quantitéitsënnerscheeder an autoriséierte purchase. Lëschten, Auswiel, Versand/Bezuele brauchen Adapter; refund feelt.",
+        "configuration": "GA4 Measurement ID G-…, passend Quell an optional Debug aginn. Bestellungen: Transaktiounsidentitéit/Minimum-ID. Erweidert: Kategorien, optional User-ID/verbessert Akeef; Google/GTM separat astellen.",
+        "consent": "Automatesch: nativen JOObox oder eendeitege Cookiebot. Basic blockéiert onbekannt/refuséiert Analyse; ausdrécklechen Advanced ass limitéiert Google-Ausnam. Reklammszoustëmmunge sinn onofhängeg; Zeréckzéie blockéiert zukünfteg onerlaabt Evenementer.",
+        "usage": "GA4 DebugView an Diagnostik benotzen. Wuerekuerf1→2 schéckt quantity 1; duebel Meldunge sollen net duebel moossen. Wäerter ouni Steier; purchase no Remisen ouni Versand/Verpakung. scroll/user_engagement bleiwe Google-automatesch. Kuerfreparatur waart op Händlerofnam am DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 fir Produkter a Bestellkonversiounen; kee XML-Generator.",
+        "features": "Getrennte Butteker, Produkt-/Variant-/Referenz-IDen, historesch Präisser/Währung, Steierwahl a Filter fir valabel Bestellungen.",
+        "configuration": "Maart an ëffentleche Conversion Tracking(New)-Schlëssel wielen: ënnerstëtzt 36 alphanumeresch Zeechen. API Gateway Basic/Base64 a Verified by Customers si verschidden Donnéeën. ITEM_ID, Nimm a Steier mam onofhängegen XML-Feed ofgläichen.",
+        "consent": "Déiselwecht Quell wéi aner Moduler wielen. Nativen JOObox oder ausdréckleche Cookiebot/eegen Adapter liest tatsächlech Analysewahlen. Onbekannt/refuséiert blockéiert SDK; Google Advanced eleng erlaabt Heureka net.",
+        "usage": "Analyse erlaben, Produkt mat ?hgtid=test opmaachen a regionalen SDK/Ufro kontrolléieren. HTTP 201 bestätegt dës Ufro; bei HTTP 401 Konversiounsschlëssel/Maart amplaz Gateway-Date kontrolléieren. Portal, Montanten an Duplikater iwwerpréiwen; spéider Remboursementer/Bezuelunge ginn net synchroniséiert."
+      }
+    },
+    "manual": "Handbuch",
+    "settings": "Astellungen",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "ga": {
+    "name": "Gaeilge",
+    "headings": [
+      "Forbhreathnú",
+      "Príomhghnéithe",
+      "Riachtanais",
+      "Leaganacha tacaithe",
+      "Suiteáil",
+      "Cumraíocht",
+      "Comhtháthú toilithe",
+      "Úsáid",
+      "Tástáil agus fíorú",
+      "Fabhtcheartú",
+      "Comhoiriúnacht agus teorainneacha",
+      "Ceisteanna coitianta",
+      "Nuashonruithe",
+      "Ceadúnas",
+      "Údar agus tacaíocht"
+    ],
+    "common": {
+      "scope": "Treoir úsáideora roinnte ag leaganacha réigiúnacha; gan athbhreithniú ó chainteoir dúchais. Tá sonraí breise d’fhorbróirí sa tagairt theicniúil Bhéarla.",
+      "requirements": "Teastaíonn riarthóir, siopa oibre, JavaScript agus crúcaí téama. Cumraigh gach siopa ar leithligh.",
+      "platforms": "Sprioc: PrestaShop 8.x/9.x. Comhréir atá comhoiriúnach le PHP 7.4; úsáid an PHP a éilíonn do PrestaShop agus tástáil an tsuiteáil.",
+      "installation": "Déan cúltaca agus tástáil i dtimpeallacht tástála. Íoslódáil ZIP suiteála agus SHA256 ó cheangaltáin eisiúna GitHub, fíoraigh an hais agus uaslódáil sa bhainisteoir modúl. Ná suiteáil an Source code ZIP uathoibríoch.",
+      "verification": "Tástáil toiliú anaithnid, diúltaithe, tugtha, athchóirithe agus tarraingthe siar; líonra, stóráil, suimeanna agus deighilt siopaí. Ní chruthaíonn diagnóisic glacadh an tsoláthraí.",
+      "troubleshooting": "Seiceáil siopa, foinse toilithe, socruithe, crúcaí, CSP, bacóirí fógraí agus taisce. Ná cuir toiliú i bhfeidhm ná roinn eochracha/sonraí custaiméirí.",
+      "limitations": "Gan deimhniú ginearálta dlíthiúil nó ardáin. Tástáil téama, seiceáil amach, barrfheabhsú, brabhsálaithe agus ilsiopa. Ní féidir sonraí seolta a aisghairm; braitheann glanadh SDK ar an soláthraí.",
+      "faq": "Gan tomhas? Seiceáil an fíorthoiliú anailíse ar dtús. Ní chumraíonn an modúl cuntais Google/Heureka ná ní bhacann sé scripteanna eile go huathoibríoch.",
+      "updates": "Déan cúltaca, tástáil ZIP ceadaithe agus déan tástálacha glactha arís. Ní shuiteálann seiceáil leaganacha nuashonruithe go huathoibríoch.",
+      "license": "Ceadúnas saincheaptha bunaithe ar MIT, ní MIT caighdeánach. Coinnigh nasc joobox.eu infheicthe inchliceáilte i mbuntásc gach siopa; roinneann modúil nasc amháin.",
+      "support": "Níl tacaíocht theicniúil aonair sa mhodúl GitHub saor in aisce seo. Is seirbhísí íoctha Joobox PrestaShop Cloud iad suiteáil, cumraíocht, tástáil táirgthe, nuashonruithe agus fabhtcheartú, nó aontaítear iad le JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Roghanna fianán in aghaidh an tsiopa agus Google Consent Mode v2.",
+        "features": "Glac le gach rud, diúltaigh do roghanna roghnacha, sábháil sainroghanna agus tarraing siar sa bhuntásc. Riachtanach, sainroghanna, anailís, margaíocht, ad_user_data agus ad_personalization ar leith.",
+        "configuration": "Socraigh polasaí HTTPS, leasú, fardal/téacsanna aistrithe, cuma/dathanna agus GTM roghnach. Loga le coinneáil/CSV; ní bhacann rangú modúl crúcaí treallacha.",
+        "consent": "Basic de réir réamhshocraithe; ceadaíonn Advanced follasach iarratais Google theoranta roimh thoiliú. Teastaíonn údarás amháin ó Joobox/Cookiebot/oiriúnóir saincheaptha. Ceanglaíonn JOObox Consent API 2.0/prótacal 2.1 GA4, Meta agus Heureka.",
+        "usage": "Osclaíonn an buntásc sainroghanna; diúltaíonn tarraingt siar do chatagóirí roghnacha agus osclaíonn an réamhrá. Roghanna suas le 180 lá. Tuairiscíonn an loga gníomhartha brabhsálaí, ní céannacht fhíoraithe; coinníonn CMP seachtracha a bhfianaise féin."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Tomhas cuairteanna agus ríomhthráchtála GA4 de réir toilithe.",
+        "features": "page_view, view_item tosaigh, view_cart, begin_checkout, difríochtaí cainníochta agus purchase údaraithe go huathoibríoch. Teastaíonn oiriúnóirí do liostaí, roghnú, seachadadh/íocaíocht; níl refund curtha i bhfeidhm.",
+        "configuration": "Cuir GA4 Measurement ID G-…, an fhoinse cheart agus Debug roghnach isteach. Orduithe: aitheantas idirbhirt/íos-ID. Ardleibhéal: catagóirí, User-ID/ceannacháin fheabhsaithe roghnacha; cumraigh Google/GTM ar leithligh.",
+        "consent": "Uathoibríoch: JOObox dúchasach nó Cookiebot soiléir. Bacann Basic anailís anaithnid/diúltaithe; is eisceacht theoranta Google é Advanced follasach. Tá toilithe fógraíochta neamhspleách; bacann tarraingt siar imeachtaí neamhúdaraithe amach anseo.",
+        "usage": "Úsáid GA4 DebugView agus diagnóisic. Seolann ciseán1→2 quantity 1; gan imeachtaí dúblacha ó fhógraí dúbailte. Luachanna gan cháin; purchase tar éis lascainí gan seachadadh/pacáistiú. Fanann scroll/user_engagement uathoibríoch ag Google. Tá deisiú an chiseáin ag fanacht le glacadh sa DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 do tháirgí agus tiontuithe orduithe; ní ghineann sé XML.",
+        "features": "Siopaí scoite, ID táirge/leagain/tagartha, praghsanna/airgeadra stairiúla, rogha cánach agus scagaire orduithe bailí.",
+        "configuration": "Roghnaigh margadh agus eochair phoiblí Conversion Tracking(New): tacaítear le 36 carachtar alfa-uimhriúil. Is dintiúir eile iad API Gateway Basic/Base64 agus Verified by Customers. Meaitseáil ITEM_ID, ainmneacha agus cáin leis an bhfotha XML neamhspleách.",
+        "consent": "Roghnaigh an fhoinse chéanna leis na modúil eile. Úsáideann JOObox dúchasach nó Cookiebot/oiriúnóir follasach roghanna anailíse fíora. Bacann anaithnid/diúltaithe SDK; ní cheadaíonn Google Advanced amháin Heureka.",
+        "usage": "Ceadaigh anailís, oscail táirge le ?hgtid=test agus seiceáil SDK réigiúnach/iarratas. Deimhníonn HTTP 201 an t-iarratas sin; le HTTP 401 seiceáil eochair tiontaithe/margadh, ní Gateway. Seiceáil painéal, suimeanna agus dúblaigh; ní shioncronaítear aisíocaíochtaí/íocaíochtaí níos déanaí."
+      }
+    },
+    "manual": "Lámhleabhar",
+    "settings": "Socruithe",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  },
+  "mt": {
+    "name": "Malti",
+    "headings": [
+      "Ħarsa ġenerali",
+      "Karatteristiċi ewlenin",
+      "Rekwiżiti",
+      "Verżjonijiet appoġġjati",
+      "Installazzjoni",
+      "Konfigurazzjoni",
+      "Integrazzjoni tal-kunsens",
+      "Użu",
+      "Testijiet u verifika",
+      "Soluzzjoni tal-problemi",
+      "Kompatibbiltà u limitazzjonijiet",
+      "Mistoqsijiet komuni",
+      "Aġġornamenti",
+      "Liċenzja",
+      "Awtur u appoġġ"
+    ],
+    "common": {
+      "scope": "Gwida komuni għall-varjanti reġjonali; mingħajr reviżjoni minn kelliem nattiv. Id-dettalji tekniċi addizzjonali għall-iżviluppaturi jinsabu fir-referenza Ingliża.",
+      "requirements": "Jeħtieġ amministratur, ħanut li jaħdem, JavaScript u hooks tat-tema. Ikkonfigura kull ħanut separatament.",
+      "platforms": "Mira: PrestaShop 8.x/9.x. Sintassi kompatibbli ma’ PHP 7.4; uża l-PHP meħtieġ mill-PrestaShop tiegħek u ttestja l-installazzjoni.",
+      "installation": "Agħmel kopja u ttestja f’ambjent ta’ prova. Niżżel ZIP tal-installazzjoni u SHA256 mill-annessi tar-rilaxx GitHub, ivverifika s-somma u tella’ mill-maniġer tal-moduli. Tinstallax Source code ZIP awtomatiku.",
+      "verification": "Ittestja kunsens mhux magħruf, miċħud, mogħti, restawrat u rtirat; netwerk, ħażna, ammonti u separazzjoni tal-ħwienet. Id-dijanjostika ma tipprovax aċċettazzjoni mill-fornitur.",
+      "troubleshooting": "Iċċekkja ħanut, sors tal-kunsens, settings, hooks, CSP, imblokkaturi u cache. Tisforzax kunsens u taqsamx ċwievet/data tal-klijenti.",
+      "limitations": "Ebda ċertifikazzjoni legali jew tal-pjattaforma ġenerali. Ittestja tema, checkout, ottimizzazzjoni, browsers u multiħanut. Data mibgħuta ma tistax tissejjaħ lura; tindif SDK jiddependi mill-fornitur.",
+      "faq": "Ebda kejl? L-ewwel iċċekkja l-kunsens analitiku reali. Il-modulu ma jikkonfigurax kontijiet Google/Heureka u ma jimblokkax skripts oħra awtomatikament.",
+      "updates": "Agħmel kopja, ittestja ZIP approvat u rrepeti l-aċċettazzjoni. Il-kontroll tal-verżjonijiet ma jinstallax aġġornamenti awtomatikament.",
+      "license": "Liċenzja personalizzata derivata minn MIT, mhux MIT standard. Żomm link joobox.eu viżibbli u li tista’ tikklikkja fil-footer ta’ kull ħanut; il-moduli jaqsmu link waħda.",
+      "support": "Dan il-modulu GitHub b’xejn ma jinkludix appoġġ tekniku individwali. Installazzjoni, konfigurazzjoni, testijiet fil-produzzjoni, aġġornamenti u soluzzjoni tal-problemi huma servizzi mħallsa Joobox PrestaShop Cloud jew miftiehma ma’ JOO INTERNET MEDIA LTD."
+    },
+    "modules": {
+      "jooim_cookie_banner": {
+        "overview": "Deċiżjonijiet tal-cookies għal kull ħanut u Google Consent Mode v2.",
+        "features": "Aċċetta kollox, irrifjuta dawk fakultattivi, issejvja l-preferenzi u rtira mill-footer. Meħtieġa, preferenzi, analiżi, marketing, ad_user_data u ad_personalization separati.",
+        "configuration": "Issettja politika HTTPS, reviżjoni, inventarju/testi tradotti, dehra/kuluri u GTM fakultattiv. Reġistru b’żamma/CSV; il-klassifikazzjoni tal-moduli ma timblokkax hooks arbitrarji.",
+        "consent": "Basic awtomatikament; Advanced espliċitu jippermetti talbiet Google ristretti qabel il-kunsens. Joobox/Cookiebot/adattatur proprju jeħtieġu awtorità waħda. JOObox Consent API 2.0/protokoll 2.1 jgħaqqad GA4, Meta u Heureka.",
+        "usage": "Il-footer jerġa’ jiftaħ il-preferenzi; l-irtirar jiċħad kategoriji fakultattivi u juri l-introduzzjoni. Għażliet sa 180 jum. Ir-reġistru jirrapporta azzjonijiet tal-browser, mhux identità verifikata; CMP esterni jżommu l-provi tagħhom."
+      },
+      "jooim_ga4_v2": {
+        "overview": "Kejl GA4 taż-żjarat u tal-kummerċ elettroniku skont il-kunsens.",
+        "features": "page_view, view_item inizjali, view_cart, begin_checkout, differenzi fil-kwantità u purchase awtorizzat awtomatiċi. Listi, għażla, tbaħħir/ħlas jeħtieġu adattaturi; refund mhux implimentat.",
+        "configuration": "Daħħal GA4 Measurement ID G-…, is-sors it-tajjeb u Debug fakultattiv. Ordnijiet: identità tat-tranżazzjoni/ID minimu. Avvanzat: kategoriji, User-ID/xiri mtejjeb fakultattiv; Google/GTM separatament.",
+        "consent": "Awtomatiku: JOObox nattiv jew Cookiebot ċar. Basic jimblokka analiżi mhux magħrufa/miċħuda; Advanced espliċitu huwa eċċezzjoni Google ristretta. Kunsensi tar-reklami indipendenti; l-irtirar jimblokka avvenimenti futuri mhux awtorizzati.",
+        "usage": "Uża GA4 DebugView u dijanjostika. Qoffa1→2 tibgħat quantity 1; notifiki doppji mingħajr avvenimenti doppji. Valuri mingħajr taxxa; purchase wara skontijiet mingħajr tbaħħir/ippakkjar. scroll/user_engagement jibqgħu awtomatiċi Google. It-tiswija tal-qoffa tistenna aċċettazzjoni f’DebugView."
+      },
+      "jooim_heureka_conversion": {
+        "overview": "Heureka.sk/Heureka.cz OCM v2 għal prodotti u konverżjonijiet ta’ ordnijiet; ma jiġġenerax XML.",
+        "features": "Ħwienet iżolati, ID prodott/varjant/referenza, prezzijiet/munita storiċi, għażla tat-taxxa u filtru ta’ ordnijiet validi.",
+        "configuration": "Agħżel suq u ċavetta pubblika Conversion Tracking(New): appoġġjati 36 karattru alfanumeriku. API Gateway Basic/Base64 u Verified by Customers huma kredenzjali differenti. Qabbel ITEM_ID, ismijiet u taxxa mal-feed XML indipendenti.",
+        "consent": "Agħżel l-istess sors bħall-moduli l-oħra. JOObox nattiv jew Cookiebot/adattatur espliċitu juża għażliet analitiċi reali. Mhux magħruf/miċħud jimblokka SDK; Google Advanced waħdu ma jippermettix Heureka.",
+        "usage": "Agħti kunsens analitiku, iftaħ prodott b’?hgtid=test u ċċekkja SDK reġjonali/talba. HTTP 201 jikkonferma dik it-talba; għal HTTP 401 iċċekkja ċavetta tal-konverżjoni/suq, mhux Gateway. Ivverifika pannell, ammonti u duplikati; rifużjonijiet/ħlasijiet sussegwenti ma jiġux sinkronizzati."
+      }
+    },
+    "manual": "Manwal",
+    "settings": "Konfigurazzjoni",
+    "source_revision": "3776f23befccec1bf3aa2ff97cb60e3ccb2721237eab6956e929677fe2b8a64e"
+  }
+}

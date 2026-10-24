@@ -84,3 +84,7 @@
 
 .joobox-admin .jb-module-remove{display:none;margin:0 12px 12px}
 .joobox-admin [data-modules-ready] .jb-module-remove:not([hidden]){display:inline-block}
+
+/* Scoped user manual. */
+.jooim-manual{max-width:900px;overflow-wrap:anywhere}.jooim-manual h4{font-size:16px;font-weight:650;color:#123047;margin:24px 0 10px}.jooim-manual p{line-height:1.65}.jooim-manual-index{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0}.jooim-manual-index a{color:#087f9e;text-decoration:underline}.jooim-manual a:focus-visible{outline:3px solid #00b6d5;outline-offset:3px}
+.jooim-manual pre{box-sizing:border-box;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid #dce5ec;border-radius:8px;background:#f8fbfd;color:#123047}

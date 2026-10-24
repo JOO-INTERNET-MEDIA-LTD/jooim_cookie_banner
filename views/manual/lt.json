@@ -1,0 +1,84 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "Regioniniams variantams bendras naudotojo vadovas; gimtakalbio patikra neatlikta. Papildoma kūrėjų informacija pateikta angliškoje techninėje nuorodoje.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Apžvalga",
+      "text": "Slapukų pasirinkimai pagal parduotuvę ir Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Pagrindinės funkcijos",
+      "text": "Priimti visus, atmesti neprivalomus, išsaugoti nuostatas ir atšaukti apačioje. Būtini, nuostatos, analitika, rinkodara, ad_user_data ir ad_personalization atskirti."
+    },
+    {
+      "id": "requirements",
+      "title": "Reikalavimai",
+      "text": "Reikia administratoriaus, veikiančios parduotuvės, JavaScript ir temos kablių. Kiekvieną parduotuvę konfigūruokite atskirai."
+    },
+    {
+      "id": "platforms",
+      "title": "Palaikomos versijos",
+      "text": "Tikslas: PrestaShop 8.x/9.x. Su PHP 7.4 suderinama sintaksė; naudokite konkrečiam PrestaShop reikalingą PHP ir patikrinkite diegimą."
+    },
+    {
+      "id": "installation",
+      "title": "Diegimas",
+      "text": "Sukurkite kopiją ir testuokite bandomojoje aplinkoje. Atsisiųskite diegimo ZIP ir SHA256 iš GitHub laidos priedų, patikrinkite sumą ir įkelkite per modulių valdymą. Nenaudokite automatinio Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigūracija",
+      "text": "Nustatykite HTTPS politiką, redakciją, išverstą sąrašą/tekstus, išvaizdą/spalvas ir neprivalomą GTM. Žurnalas su saugojimu/CSV; modulių klasifikacija neblokuoja savavališkų kablių."
+    },
+    {
+      "id": "consent",
+      "title": "Sutikimo integracija",
+      "text": "Numatytasis Basic; aiškiai įjungtas Advanced leidžia ribotas Google užklausas prieš sutikimą. Joobox/Cookiebot/nuosavam adapteriui reikia vieno autoriteto. JOObox Consent API 2.0/protokolas 2.1 sujungia GA4, Meta ir Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Naudojimas",
+      "text": "Apačia atveria nuostatas; atšaukimas atmeta neprivalomas kategorijas ir grąžina pradžią. Pasirinkimai iki 180 dienų. Žurnalas aprašo naršyklės veiksmus, ne patvirtintą tapatybę; išorinės CMP saugo savo įrodymus."
+    },
+    {
+      "id": "verification",
+      "title": "Testavimas ir patikra",
+      "text": "Tikrinkite nežinomą, atmestą, suteiktą, atkurtą ir atšauktą sutikimą; tinklą, saugyklą, sumas ir parduotuvių izoliavimą. Diagnostika neįrodo tiekėjo priėmimo."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Trikčių šalinimas",
+      "text": "Patikrinkite parduotuvę, sutikimo šaltinį, nustatymus, kablius, CSP, reklamų blokavimą ir podėlį. Neverskite sutikti ir neskelbkite raktų/klientų duomenų."
+    },
+    {
+      "id": "limitations",
+      "title": "Suderinamumas ir apribojimai",
+      "text": "Nėra visuotinio teisinio ar platformos sertifikavimo. Testuokite temą, atsiskaitymą, optimizavimą, naršykles ir kelias parduotuves. Išsiųstų duomenų neatsiimsite; SDK valymas priklauso nuo tiekėjo."
+    },
+    {
+      "id": "faq",
+      "title": "Dažni klausimai",
+      "text": "Nėra matavimų? Pirmiausia patikrinkite tikrąjį analitikos sutikimą. Modulis nekonfigūruoja Google/Heureka paskyrų ir automatiškai neblokuoja svetimų scenarijų."
+    },
+    {
+      "id": "updates",
+      "title": "Atnaujinimai",
+      "text": "Kopijuokite, testuokite patvirtintą ZIP ir pakartokite priėmimą. Versijų tikrinimas automatiškai nediegia atnaujinimų."
+    },
+    {
+      "id": "license",
+      "title": "Licencija",
+      "text": "Individuali MIT pagrindu sukurta licencija, ne standartinė MIT. Kiekvienos parduotuvės apačioje išlaikykite matomą paspaudžiamą joobox.eu nuorodą; moduliai dalijasi viena nuoroda."
+    },
+    {
+      "id": "support",
+      "title": "Autorius ir pagalba",
+      "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

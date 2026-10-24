@@ -1,0 +1,84 @@
+{
+  "language": "en",
+  "title": "Manual",
+  "settings": "Settings",
+  "scope": "User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": "Shop-specific cookie decisions and Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Main features",
+      "text": "Accept all, reject optional cookies, save individual preferences and withdraw through the footer. Necessary, preferences, analytics, marketing, ad_user_data and ad_personalization remain distinct."
+    },
+    {
+      "id": "requirements",
+      "title": "Requirements",
+      "text": "Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately."
+    },
+    {
+      "id": "platforms",
+      "title": "Supported versions",
+      "text": "Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "text": "Configure HTTPS policy URL, revision, translated inventory and storefront texts, appearance/colors and optional GTM. Consent records support retention and CSV export; module classification is integration metadata, not arbitrary hook blocking."
+    },
+    {
+      "id": "consent",
+      "title": "Consent integration",
+      "text": "Basic is default; explicitly enabled Advanced allows restricted Google requests before consent. Joobox, Cookiebot and custom adapters require one authority. JOObox Consent API 2.0 / protocol 2.1 connects compatible GA4, Meta and Heureka modules."
+    },
+    {
+      "id": "usage",
+      "title": "Usage",
+      "text": "Use footer settings to reopen preferences; withdrawal denies optional categories and reopens the introduction. Cookie choices last up to 180 days. Journal records browser-reported decisions, not verified identity; external CMPs keep their own evidence."
+    },
+    {
+      "id": "verification",
+      "title": "Testing and verification",
+      "text": "Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "text": "Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibility and limitations",
+      "text": "No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "text": "No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts."
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "text": "Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically."
+    },
+    {
+      "id": "license",
+      "title": "License",
+      "text": "Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit."
+    },
+    {
+      "id": "support",
+      "title": "Author and support",
+      "text": "This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

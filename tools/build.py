@@ -10,6 +10,7 @@ version = re.search(r"\$this->version = '([0-9.]+)'", (root/'jooim_cookie_banner
 files = [root/name for name in ['jooim_cookie_banner.php','index.php','README.md','LICENSE','config.xml','logo.png']]
 for directory in ['classes', 'controllers', 'views', 'translations', 'gtm', 'upgrade']:
     files.extend(p for p in (root/directory).rglob('*') if p.is_file() and p.suffix in ['.php','.tpl','.css','.svg','.js','.json', '.xlf','.md'])
+files.extend(root.glob('README.*.md'))
 dist = root/'dist'/('audit-candidate' if '--candidate' in sys.argv else '')
 dist.mkdir(parents=True, exist_ok=True)
 archive = dist/('jooim_cookie_banner-'+version+'.zip')

@@ -4,6 +4,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 require_once __DIR__ . '/classes/JooboxAdminUi.php';
+require_once __DIR__ . '/classes/JooboxManual.php';
 require_once __DIR__ . '/classes/JooboxTranslations.php';
 require_once __DIR__ . '/classes/JooboxReleaseCheck.php';
 require_once __DIR__ . '/classes/ConsentAppearance.php';
@@ -20,7 +21,7 @@ class Jooim_Cookie_Banner extends Module
     {
         $this->name = 'jooim_cookie_banner';
         $this->tab = 'front_office_features';
-        $this->version = '1.02.00';
+        $this->version = '1.02.01';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
@@ -288,7 +289,7 @@ class Jooim_Cookie_Banner extends Module
         $tokenHtml = $ui->token('joo_token', $token);
         $html = '<link rel="stylesheet" href="' . $this->escape($this->_path . 'views/css/admin.css?v=' . substr(hash_file('sha256', __DIR__ . '/views/css/admin.css'), 0, 12)) . '"><div class="joobox-admin">';
         $html .= $ui->support(self::REPOSITORY) . $ui->updates($this->version, $update['version'] ?? '', empty($update['checked']) ? '' : gmdate('Y-m-d H:i:s', (int) $update['checked']) . ' UTC', $status, $tokenHtml, 'joo_check');
-        $html .= '<section class="panel jb-settings" data-joo-tabs data-initial-tab="' . ($modulesSubmitted ? 'modules' : ($consentSubmitted ? 'consent' : ($appearanceSubmitted ? 'appearance' : ($textsSubmitted ? 'texts' : 'settings')))) . '">' . $ui->heading('module_name', $this->version, $this->_path . 'logo.png') . '<div class="jb-tabs" role="tablist" aria-label="' . $ui->t('Module sections') . '"><button type="button" id="joo-tab-settings" role="tab" aria-controls="joo-panel-settings">' . $ui->t('Settings') . '</button><button type="button" id="joo-tab-texts" role="tab" aria-controls="joo-panel-texts">' . $ui->t('Storefront texts') . '</button><button type="button" id="joo-tab-appearance" role="tab" aria-controls="joo-panel-appearance">' . $ui->t('Appearance & Colors') . '</button><button type="button" id="joo-tab-consent" role="tab" aria-controls="joo-panel-consent">' . $ui->t('Consent') . '</button><button type="button" id="joo-tab-modules" role="tab" aria-controls="joo-panel-modules">' . $ui->t('Module list') . '</button></div><div id="joo-panel-settings" role="tabpanel" aria-labelledby="joo-tab-settings"><form method="post" class="jb-form">' . $tokenHtml;
+        $html .= '<section class="panel jb-settings" data-joo-tabs data-initial-tab="' . ($modulesSubmitted ? 'modules' : ($consentSubmitted ? 'consent' : ($appearanceSubmitted ? 'appearance' : ($textsSubmitted ? 'texts' : 'settings')))) . '">' . $ui->heading('module_name', $this->version, $this->_path . 'logo.png') . '<div class="jb-tabs" role="tablist" aria-label="' . $ui->t('Module sections') . '"><button type="button" id="joo-tab-settings" role="tab" aria-controls="joo-panel-settings">' . $ui->t('Settings') . '</button><button type="button" id="joo-tab-texts" role="tab" aria-controls="joo-panel-texts">' . $ui->t('Storefront texts') . '</button><button type="button" id="joo-tab-appearance" role="tab" aria-controls="joo-panel-appearance">' . $ui->t('Appearance & Colors') . '</button><button type="button" id="joo-tab-consent" role="tab" aria-controls="joo-panel-consent">' . $ui->t('Consent') . '</button><button type="button" id="joo-tab-modules" role="tab" aria-controls="joo-panel-modules">' . $ui->t('Module list') . '</button><button type="button" id="joo-tab-manual" role="tab" aria-controls="joo-panel-manual">' . $this->escape(JooboxModuleManual::title(__DIR__, $this->context->language)) . '</button></div><div id="joo-panel-settings" role="tabpanel" aria-labelledby="joo-tab-settings"><form method="post" class="jb-form">' . $tokenHtml;
         $html .= '<div class="jb-switches">' . $ui->toggle('joo_google_enabled', 'Publish Google Consent Mode v2 signals', $google['enabled']) . $ui->toggle('joo_redaction', 'Ads data redaction', $google['redaction']) . $ui->toggle('joo_passthrough', 'URL passthrough', $google['passthrough']) . '</div><div class="jb-grid">';
         $html .= $ui->field('joo_source', 'Consent source', $google['source'], 'select', JooboxModuleAdminUi::sourceOptions());
         $html .= $ui->field('joo_google_mode', 'Google mode', $google['mode'], 'select', ['basic' => 'Basic (recommended)', 'advanced' => 'Advanced (cookieless measurement)']);
@@ -326,7 +327,7 @@ class Jooim_Cookie_Banner extends Module
             }
             $html .= '</div>' . $ui->save('joo_save_texts') . '<div class="jb-actions"><button type="submit" class="btn btn-default" name="joo_reset_texts" value="1">' . $ui->t('Restore default texts') . '</button></div></form>';
         }
-        $html .= '</div>' . JooimConsentAppearance::render($ui, $appearancePending ?? $this->appearanceSettings(), $tokenHtml, $this->appearancePreview()) . $this->renderConsentTab($ui, $tokenHtml) . $this->renderModuleListTab($ui, $tokenHtml) . '</section></div><script src="' . $this->escape($this->_path . 'views/js/admin.js?v=' . substr(hash_file('sha256', __DIR__ . '/views/js/admin.js'), 0, 12)) . '"></script>';
+        $html .= '</div>' . JooimConsentAppearance::render($ui, $appearancePending ?? $this->appearanceSettings(), $tokenHtml, $this->appearancePreview()) . $this->renderConsentTab($ui, $tokenHtml) . $this->renderModuleListTab($ui, $tokenHtml) . '<div id="joo-panel-manual" role="tabpanel" aria-labelledby="joo-tab-manual">' . JooboxModuleManual::render(__DIR__, $this->context->language, $this->name, $this->version) . '</div></section></div><script src="' . $this->escape($this->_path . 'views/js/admin.js?v=' . substr(hash_file('sha256', __DIR__ . '/views/js/admin.js'), 0, 12)) . '"></script>';
         $colorLabels=[];foreach(JooimConsentAppearance::colors() as $key=>$spec)$colorLabels[$key]=$this->text($spec['group']).' — '.$this->text($spec['label']);
         $data = json_encode(['labels'=>$colorLabels,'light'=>JooimConsentAppearance::defaults(),'dark'=>JooimConsentAppearance::defaults('dark'),'contrastWarning'=>$this->text('Low contrast. Review the listed text, border and focus combinations before publishing.'),'contrastPass'=>$this->text('Checked color combinations meet the contrast targets.')], JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
         $html .= '<script type="application/json" id="joo-appearance-data">'.$data.'</script><script src="'.$this->escape($this->_path.'views/js/appearance-admin.js?v='.substr(hash_file('sha256', __DIR__.'/views/js/appearance-admin.js'),0,12)).'"></script>';

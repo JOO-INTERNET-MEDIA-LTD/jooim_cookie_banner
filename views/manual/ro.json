@@ -1,0 +1,84 @@
+{
+  "language": "ro",
+  "title": "Manual",
+  "settings": "Setări",
+  "scope": "Ghid comun variantelor regionale; fără revizuire de către vorbitor nativ. Referința tehnică engleză conține detalii suplimentare pentru dezvoltatori.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Prezentare",
+      "text": "Decizii cookie pe magazin și Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Funcții principale",
+      "text": "Acceptare totală, refuz opționale, salvare preferințe și retragere în subsol. Necesare, preferințe, analiză, marketing, ad_user_data și ad_personalization sunt separate."
+    },
+    {
+      "id": "requirements",
+      "title": "Cerințe",
+      "text": "Necesită administrator, magazin funcțional, JavaScript și hook-uri ale temei. Configurați fiecare magazin separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Versiuni acceptate",
+      "text": "Țintă: PrestaShop 8.x/9.x. Sintaxă compatibilă PHP 7.4; utilizați PHP cerut de versiunea PrestaShop și testați instalarea."
+    },
+    {
+      "id": "installation",
+      "title": "Instalare",
+      "text": "Faceți copie și testați în staging. Descărcați ZIP de instalare și SHA256 din anexele GitHub, verificați suma și încărcați prin managerul modulelor. Nu instalați Source code ZIP automat."
+    },
+    {
+      "id": "configuration",
+      "title": "Configurare",
+      "text": "Configurați politica HTTPS, revizia, inventarul/textele traduse, aspectul/culorile și GTM opțional. Jurnal cu retenție/CSV; clasificarea modulelor nu blochează hook-uri arbitrare."
+    },
+    {
+      "id": "consent",
+      "title": "Integrarea consimțământului",
+      "text": "Implicit Basic; Advanced explicit permite solicitări Google limitate înainte de consimțământ. Joobox/Cookiebot/adaptor propriu cer o singură autoritate. JOObox Consent API 2.0/protocol 2.1 conectează GA4, Meta și Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Utilizare",
+      "text": "Subsolul redeschide preferințele; retragerea refuză categoriile opționale și afișează introducerea. Alegeri până la 180 zile. Jurnalul descrie acțiuni ale browserului, nu identitate verificată; CMP externe păstrează propriile dovezi."
+    },
+    {
+      "id": "verification",
+      "title": "Testare și verificare",
+      "text": "Testați consimțământ necunoscut, refuzat, acordat, restaurat și retras; rețea, stocare, sume și izolarea magazinelor. Diagnosticul nu dovedește acceptarea furnizorului."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Depanare",
+      "text": "Verificați magazinul, sursa consimțământului, setările, hook-urile, CSP, blocatoarele și cache-ul. Nu forțați consimțământul și nu divulgați chei/date clienți."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilitate și limite",
+      "text": "Fără certificare juridică sau universală a platformei. Testați tema, finalizarea comenzii, optimizarea, browserele și multimagazinul. Datele trimise nu pot fi retrase; curățarea SDK depinde de furnizor."
+    },
+    {
+      "id": "faq",
+      "title": "Întrebări frecvente",
+      "text": "Nu măsoară? Verificați întâi consimțământul analitic real. Modulul nu configurează conturi Google/Heureka și nu blochează automat scripturi străine."
+    },
+    {
+      "id": "updates",
+      "title": "Actualizări",
+      "text": "Faceți copie, testați ZIP aprobat și repetați acceptarea. Verificarea versiunilor nu instalează automat actualizări."
+    },
+    {
+      "id": "license",
+      "title": "Licență",
+      "text": "Licență proprie derivată din MIT, nu MIT standard. Păstrați linkul joobox.eu vizibil și accesibil în subsolul fiecărui magazin; modulele partajează un link."
+    },
+    {
+      "id": "support",
+      "title": "Autor și asistență",
+      "text": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
+    }
+  ]
+}
