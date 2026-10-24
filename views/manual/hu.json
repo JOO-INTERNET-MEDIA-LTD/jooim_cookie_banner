@@ -1,0 +1,84 @@
+{
+  "language": "hu",
+  "title": "Kézikönyv",
+  "settings": "Beállítások",
+  "scope": "A területi változatok közös felhasználói útmutatója; anyanyelvi ellenőrzés nem történt. További fejlesztői részletek az angol műszaki leírásban.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Áttekintés",
+      "text": "Áruházankénti sütiválasztások és Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Fő funkciók",
+      "text": "Összes elfogadása, választhatók elutasítása, beállítások mentése és visszavonás a láblécben. Szükséges, beállítások, analitika, marketing, ad_user_data és ad_personalization elkülönül."
+    },
+    {
+      "id": "requirements",
+      "title": "Követelmények",
+      "text": "Rendszergazda, működő áruház, JavaScript és témahookok szükségesek. Minden áruházat külön állítson be."
+    },
+    {
+      "id": "platforms",
+      "title": "Támogatott verziók",
+      "text": "Cél: PrestaShop 8.x/9.x. PHP 7.4-kompatibilis szintaxis; a PrestaShop-verzióhoz előírt PHP-t használja és tesztelje a telepítést."
+    },
+    {
+      "id": "installation",
+      "title": "Telepítés",
+      "text": "Készítsen mentést és teszteljen tesztkörnyezetben. Töltse le a telepítő ZIP-et és SHA256-ot a GitHub kiadási mellékleteiből, ellenőrizze az összeget és töltse fel a modulkezelőben. Ne az automatikus Source code ZIP-et használja."
+    },
+    {
+      "id": "configuration",
+      "title": "Beállítások",
+      "text": "Állítsa be a HTTPS-szabályzatot, revíziót, fordított leltárt/szövegeket, megjelenést/színeket és választható GTM-et. Napló megőrzéssel/CSV-vel; modulbesorolás nem blokkol tetszőleges hookokat."
+    },
+    {
+      "id": "consent",
+      "title": "Hozzájárulás integrációja",
+      "text": "Alapértelmezett Basic; kifejezett Advanced korlátozott Google-kéréseket enged hozzájárulás előtt. Joobox/Cookiebot/egyedi adapter egy hiteles forrást igényel. JOObox Consent API 2.0/protokoll 2.1 kapcsolja a GA4, Meta és Heureka modulokat."
+    },
+    {
+      "id": "usage",
+      "title": "Használat",
+      "text": "A lábléc újranyitja a beállításokat; visszavonás elutasítja a választható kategóriákat és visszahozza a kezdőablakot. Választások legfeljebb 180 napig. A napló böngészőjelentést, nem igazolt személyazonosságot rögzít; külső CMP saját bizonyítékot kezel."
+    },
+    {
+      "id": "verification",
+      "title": "Tesztelés és ellenőrzés",
+      "text": "Tesztelje az ismeretlen, elutasított, megadott, visszaállított és visszavont hozzájárulást; hálózatot, tárolást, összegeket és áruházak elkülönítését. A diagnosztika nem bizonyít szolgáltatói átvételt."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Hibaelhárítás",
+      "text": "Ellenőrizze az áruházat, hozzájárulásforrást, beállításokat, hookokat, CSP-t, blokkolókat és gyorsítótárat. Ne kényszerítsen hozzájárulást, ne osszon meg kulcsot/ügyféladatot."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitás és korlátok",
+      "text": "Nincs általános jogi vagy platformtanúsítás. Tesztelje a témát, pénztárat, optimalizálást, böngészőket és többáruházas működést. Elküldött adatok nem vonhatók vissza; SDK-tisztítás szolgáltatófüggő."
+    },
+    {
+      "id": "faq",
+      "title": "Gyakori kérdések",
+      "text": "Nincs mérés? Először a tényleges analitikai hozzájárulást ellenőrizze. A modul nem állít be Google/Heureka-fiókokat és nem blokkol más szkripteket automatikusan."
+    },
+    {
+      "id": "updates",
+      "title": "Frissítések",
+      "text": "Mentsen, tesztelje a jóváhagyott ZIP-et és ismételje meg az átvételt. A verzióellenőrzés nem telepít automatikusan frissítést."
+    },
+    {
+      "id": "license",
+      "title": "Licenc",
+      "text": "Egyedi MIT-alapú licenc, nem szabványos MIT. Minden áruház láblécében tartsa meg a látható kattintható joobox.eu-hivatkozást; a modulok egy közös linket használnak."
+    },
+    {
+      "id": "support",
+      "title": "Szerző és támogatás",
+      "text": "Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás."
+    }
+  ]
+}

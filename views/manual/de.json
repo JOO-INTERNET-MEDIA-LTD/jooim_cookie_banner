@@ -1,0 +1,84 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "Benutzerhandbuch. Regionale Varianten verwenden dieselbe Sprachfassung; keine muttersprachliche Prüfung. Weitere Entwicklerdetails stehen in der englischen technischen Referenz.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Überblick",
+      "text": "Shopbezogene Cookie-Entscheidungen und Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Hauptfunktionen",
+      "text": "Alle akzeptieren, optionale Cookies ablehnen, Einstellungen speichern und im Footer widerrufen. Notwendig, Präferenzen, Analyse, Marketing, ad_user_data und ad_personalization bleiben getrennt."
+    },
+    {
+      "id": "requirements",
+      "title": "Voraussetzungen",
+      "text": "Administratorzugriff, funktionsfähiger Shop, JavaScript und Theme-Hooks erforderlich. Jeden Multishop getrennt konfigurieren."
+    },
+    {
+      "id": "platforms",
+      "title": "Unterstützte Versionen",
+      "text": "Ziel: PrestaShop 8.x/9.x. PHP 7.4-kompatible Syntax; die PHP-Vorgaben der jeweiligen PrestaShop-Version gelten. Installation testen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sichern und im Testshop prüfen. Installations-ZIP und SHA256 aus den GitHub-Release-Anlagen laden, Prüfsumme kontrollieren und im Modulmanager hochladen. Nicht das automatische Source code ZIP installieren."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "HTTPS-Richtlinie, Revision, übersetztes Verzeichnis/Texte, Darstellung/Farben und optional GTM einstellen. Einwilligungsprotokoll mit Aufbewahrung/CSV; Modulklassifizierung blockiert nicht beliebige Hooks."
+    },
+    {
+      "id": "consent",
+      "title": "Einwilligungsintegration",
+      "text": "Basic ist Standard; ausdrücklich aktiviertes Advanced erlaubt eingeschränkte Google-Anfragen vor Einwilligung. Joobox/Cookiebot/eigene Adapter benötigen eine zuständige Quelle. JOObox Consent API 2.0/Protokoll 2.1 verbindet GA4, Meta und Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Verwendung",
+      "text": "Footer öffnet Einstellungen; Widerruf verweigert optionale Kategorien und öffnet den Einstieg erneut. Entscheidungen gelten höchstens 180 Tage. Protokolle belegen Browsermeldungen, keine geprüfte Identität; externe CMPs führen eigene Nachweise."
+    },
+    {
+      "id": "verification",
+      "title": "Tests und Prüfung",
+      "text": "Unbekannte, verweigerte, erteilte, wiederhergestellte und widerrufene Einwilligung testen; Netzwerk, Speicher, Beträge und Shop-Trennung prüfen. Diagnose bestätigt keinen Anbieterempfang."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fehlerbehebung",
+      "text": "Shop, Einwilligungsquelle, Einstellungen, Hooks, CSP, Werbeblocker und Cache prüfen. Einwilligung nicht erzwingen; keine Schlüssel oder Kundendaten veröffentlichen."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilität und Grenzen",
+      "text": "Keine allgemeine Rechts- oder Plattformzertifizierung. Theme, Checkout, Optimierung, Browser und Multishop testen. Gesendete Daten sind nicht rückholbar; SDK-Bereinigung ist anbieterspezifisch."
+    },
+    {
+      "id": "faq",
+      "title": "Häufige Fragen",
+      "text": "Keine Messung? Zuerst tatsächliche Analyse-Einwilligung prüfen. Das Modul konfiguriert keine Google/Heureka-Konten und blockiert keine fremden Skripte automatisch."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualisierungen",
+      "text": "Sichern, geprüftes ZIP zunächst testen und Abnahme wiederholen. Die Versionsprüfung installiert keine Updates automatisch."
+    },
+    {
+      "id": "license",
+      "title": "Lizenz",
+      "text": "Eigene MIT-abgeleitete Lizenz, keine Standard-MIT. Sichtbaren anklickbaren joobox.eu-Link im Footer jedes Shops behalten; Joobox-Module teilen einen Link."
+    },
+    {
+      "id": "support",
+      "title": "Autor und Support",
+      "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
+    }
+  ]
+}

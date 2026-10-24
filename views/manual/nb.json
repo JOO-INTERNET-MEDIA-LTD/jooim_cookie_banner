@@ -1,0 +1,84 @@
+{
+  "language": "nb",
+  "title": "Brukerveiledning",
+  "settings": "Innstillinger",
+  "scope": "Brukerveiledning felles for regionale varianter; ikke morsmålsvurdert. Norsk no/nn viser til bokmål, ikke egen nynorsk oversettelse. Flere utviklerdetaljer finnes i engelsk teknisk referanse.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Oversikt",
+      "text": "Butikkspesifikke cookievalg og Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Hovedfunksjoner",
+      "text": "Godta alle, avslå valgfrie cookies, lagre preferanser og trekk tilbake i bunnteksten. Nødvendige, preferanser, analyse, markedsføring, ad_user_data og ad_personalization holdes atskilt."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Krever administrator, fungerende butikk, JavaScript og temahooker. Konfigurer hver butikk separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Støttede versjoner",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; bruk PHP som din PrestaShop-versjon krever og test installasjonen."
+    },
+    {
+      "id": "installation",
+      "title": "Installasjon",
+      "text": "Sikkerhetskopier og test i staging. Last ned installasjons-ZIP og SHA256 fra GitHub-utgivelsesvedlegg, kontroller hash og last opp i modulbehandleren. Ikke installer automatisk Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurasjon",
+      "text": "Sett HTTPS-policy, revisjon, oversatt oversikt/tekster, utseende/farger og valgfri GTM. Journal med lagringstid/CSV; modulklassifisering blokkerer ikke vilkårlige hooker."
+    },
+    {
+      "id": "consent",
+      "title": "Samtykkeintegrasjon",
+      "text": "Basic er standard; uttrykkelig Advanced tillater begrensede Google-forespørsler før samtykke. Joobox/Cookiebot/egen adapter krever én autoritet. JOObox Consent API 2.0/protokoll 2.1 knytter GA4, Meta og Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Bruk",
+      "text": "Bunnteksten åpner preferanser; tilbaketrekking avslår valgfrie kategorier og viser introduksjonen. Valg opptil 180 dager. Journalen beskriver nettleserhandlinger, ikke bekreftet identitet; eksterne CMP-er har egne bevis."
+    },
+    {
+      "id": "verification",
+      "title": "Testing og kontroll",
+      "text": "Test ukjent, avslått, gitt, gjenopprettet og trukket samtykke; nettverk, lagring, beløp og butikkisolasjon. Diagnostikk beviser ikke leverandørmottak."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Feilsøking",
+      "text": "Kontroller butikk, samtykkekilde, innstillinger, hooker, CSP, annonseblokkering og hurtigbuffer. Ikke tving samtykke eller del nøkler/kundedata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet og begrensninger",
+      "text": "Ingen generell juridisk eller plattformsertifisering. Test tema, kasse, optimalisering, nettlesere og multibutikk. Sendte data kan ikke tilbakekalles; SDK-opprydding er leverandørspesifikk."
+    },
+    {
+      "id": "faq",
+      "title": "Vanlige spørsmål",
+      "text": "Ingen måling? Kontroller først faktisk analysesamtykke. Modulen konfigurerer ikke Google/Heureka-kontoer og blokkerer ikke andre skript automatisk."
+    },
+    {
+      "id": "updates",
+      "title": "Oppdateringer",
+      "text": "Sikkerhetskopier, test godkjent ZIP og gjenta akseptanse. Versjonskontroll installerer ikke oppdateringer automatisk."
+    },
+    {
+      "id": "license",
+      "title": "Lisens",
+      "text": "Egen MIT-avledet lisens, ikke standard-MIT. Behold synlig klikkbar joobox.eu-lenke i hver butikks bunntekst; moduler deler én lenke."
+    },
+    {
+      "id": "support",
+      "title": "Forfatter og støtte",
+      "text": "Denne gratis GitHub-modulen har ikke individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstester, oppdateringer og feilsøking er betalte Joobox PrestaShop Cloud-tjenester eller avtalt med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

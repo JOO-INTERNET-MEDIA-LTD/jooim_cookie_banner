@@ -1,0 +1,84 @@
+{
+  "language": "nl",
+  "title": "Handleiding",
+  "settings": "Instellingen",
+  "scope": "Gebruikershandleiding gedeeld door regionale varianten; geen beoordeling door moedertaalsprekers. Extra ontwikkelaarsdetails staan in de Engelse technische referentie.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overzicht",
+      "text": "Cookiekeuzes per winkel en Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Belangrijkste functies",
+      "text": "Alles accepteren, optionele cookies weigeren, voorkeuren opslaan en intrekken via de footer. Noodzakelijk, voorkeuren, analyse, marketing, ad_user_data en ad_personalization blijven gescheiden."
+    },
+    {
+      "id": "requirements",
+      "title": "Vereisten",
+      "text": "Beheerderstoegang, werkende winkel, JavaScript en thema-hooks vereist. Configureer elke winkel afzonderlijk."
+    },
+    {
+      "id": "platforms",
+      "title": "Ondersteunde versies",
+      "text": "Doel: PrestaShop 8.x/9.x. PHP 7.4-compatibele syntaxis; gebruik de PHP-versie die uw PrestaShop vereist en test de installatie."
+    },
+    {
+      "id": "installation",
+      "title": "Installatie",
+      "text": "Maak een back-up en test op staging. Download installatie-ZIP en SHA256 uit GitHub-releasebijlagen, controleer de hash en upload via Modulebeheer. Installeer niet de automatische Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuratie",
+      "text": "Stel HTTPS-beleid, revisie, vertaalde inventaris/teksten, uiterlijk/kleuren en optioneel GTM in. Registratie met bewaartermijn/CSV; moduleclassificatie blokkeert niet willekeurige hooks."
+    },
+    {
+      "id": "consent",
+      "title": "Toestemmingsintegratie",
+      "text": "Standaard Basic; expliciet Advanced laat beperkte Google-verzoeken vóór toestemming toe. Joobox/Cookiebot/eigen adapter vereist één autoriteit. JOObox Consent API 2.0/protocol 2.1 koppelt GA4, Meta en Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Gebruik",
+      "text": "Footer heropent voorkeuren; intrekken weigert optionele categorieën en opent introductie. Keuzes maximaal 180 dagen. Registratie beschrijft browseracties, geen geverifieerde identiteit; externe CMP’s beheren eigen bewijs."
+    },
+    {
+      "id": "verification",
+      "title": "Testen en controleren",
+      "text": "Test onbekende, geweigerde, verleende, herstelde en ingetrokken toestemming; netwerk, opslag, bedragen en winkelscheiding. Diagnostiek bewijst geen ontvangst door de aanbieder."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problemen oplossen",
+      "text": "Controleer winkel, toestemmingsbron, instellingen, hooks, CSP, advertentieblokkers en cache. Forceer geen toestemming; deel geen sleutels/klantgegevens."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibiliteit en beperkingen",
+      "text": "Geen algemene juridische of platformcertificering. Test thema, checkout, optimalisatie, browsers en multistore. Verzonden gegevens zijn niet terug te halen; SDK-opruiming is aanbiederspecifiek."
+    },
+    {
+      "id": "faq",
+      "title": "Veelgestelde vragen",
+      "text": "Geen meting? Controleer eerst daadwerkelijke analysetoestemming. De module configureert geen Google/Heureka-accounts en blokkeert geen andere scripts automatisch."
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "text": "Maak een back-up, test de goedgekeurde ZIP en herhaal acceptatie. Versiecontrole installeert updates niet automatisch."
+    },
+    {
+      "id": "license",
+      "title": "Licentie",
+      "text": "Eigen MIT-afgeleide licentie, geen standaard-MIT. Behoud een zichtbare klikbare joobox.eu-link in elke winkelfooter; modules delen één link."
+    },
+    {
+      "id": "support",
+      "title": "Auteur en ondersteuning",
+      "text": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

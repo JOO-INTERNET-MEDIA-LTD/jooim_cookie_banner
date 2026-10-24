@@ -1,0 +1,84 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "Uporabniški priročnik za regionalne različice; brez pregleda maternega govorca. Dodatne razvojne podrobnosti so v angleški tehnični dokumentaciji.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pregled",
+      "text": "Odločitve o piškotkih po trgovini in Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Glavne funkcije",
+      "text": "Sprejmi vse, zavrni neobvezne, shrani nastavitve in umakni v nogi. Nujni, nastavitve, analitika, trženje, ad_user_data in ad_personalization so ločeni."
+    },
+    {
+      "id": "requirements",
+      "title": "Zahteve",
+      "text": "Potrebni so skrbnik, delujoča trgovina, JavaScript in kljuke teme. Vsako trgovino nastavite posebej."
+    },
+    {
+      "id": "platforms",
+      "title": "Podprte različice",
+      "text": "Cilj: PrestaShop 8.x/9.x. Sintaksa združljiva s PHP 7.4; uporabite PHP, ki ga zahteva vaš PrestaShop, in preverite namestitev."
+    },
+    {
+      "id": "installation",
+      "title": "Namestitev",
+      "text": "Varnostno kopirajte in testirajte izven produkcije. Prenesite namestitveni ZIP in SHA256 iz prilog GitHub izdaje, preverite vsoto in naložite z upraviteljem modulov. Ne uporabljajte samodejnega Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": "Nastavite HTTPS pravilnik, revizijo, preveden seznam/besedila, videz/barve in neobvezni GTM. Dnevnik s hrambo/CSV; razvrščanje ne blokira poljubnih kljuk."
+    },
+    {
+      "id": "consent",
+      "title": "Integracija soglasja",
+      "text": "Privzeto Basic; izrecni Advanced omogoča omejene Google zahteve pred soglasjem. Joobox/Cookiebot/lastni adapter potrebujejo en vir odločanja. JOObox Consent API 2.0/protokol 2.1 povezuje GA4, Meta in Heureko."
+    },
+    {
+      "id": "usage",
+      "title": "Uporaba",
+      "text": "Noga odpre nastavitve; umik zavrne neobvezne kategorije in vrne uvod. Izbire največ 180 dni. Dnevnik opisuje dejanja brskalnika, ne potrjene identitete; zunanji CMP hranijo lastne dokaze."
+    },
+    {
+      "id": "verification",
+      "title": "Testiranje in preverjanje",
+      "text": "Preverite neznano, zavrnjeno, dano, obnovljeno in umaknjeno soglasje; omrežje, shrambo, zneske in ločevanje trgovin. Diagnostika ne dokazuje prejema pri ponudniku."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Odpravljanje težav",
+      "text": "Preverite trgovino, vir soglasja, nastavitve, kljuke, CSP, blokatorje in predpomnilnik. Ne vsiljujte soglasja ali delite ključev/podatkov strank."
+    },
+    {
+      "id": "limitations",
+      "title": "Združljivost in omejitve",
+      "text": "Brez splošnega pravnega ali platformnega certifikata. Preizkusite temo, blagajno, optimizacijo, brskalnike in več trgovin. Poslanih podatkov ni mogoče priklicati; čiščenje SDK je odvisno od ponudnika."
+    },
+    {
+      "id": "faq",
+      "title": "Pogosta vprašanja",
+      "text": "Ni meritev? Najprej preverite dejansko analitično soglasje. Modul ne nastavlja računov Google/Heureka in ne blokira tujih skript samodejno."
+    },
+    {
+      "id": "updates",
+      "title": "Posodobitve",
+      "text": "Varnostno kopirajte, testirajte odobren ZIP in ponovite prevzem. Preverjanje različic ne namešča posodobitev samodejno."
+    },
+    {
+      "id": "license",
+      "title": "Licenca",
+      "text": "Lastna licenca na osnovi MIT, ne standardni MIT. V nogi vsake trgovine ohranite vidno povezavo joobox.eu; moduli delijo eno povezavo."
+    },
+    {
+      "id": "support",
+      "title": "Avtor in podpora",
+      "text": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

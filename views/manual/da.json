@@ -1,0 +1,84 @@
+{
+  "language": "da",
+  "title": "Vejledning",
+  "settings": "Indstillinger",
+  "scope": "Brugervejledning fælles for regionale varianter; ingen modersmålsrevision. Flere udviklerdetaljer findes i den engelske tekniske reference.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Oversigt",
+      "text": "Butiksspecifikke cookievalg og Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Vigtigste funktioner",
+      "text": "Acceptér alle, afvis valgfrie cookies, gem præferencer og tilbagekald i sidefoden. Nødvendige, præferencer, analyse, marketing, ad_user_data og ad_personalization er adskilte."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Kræver administrator, fungerende butik, JavaScript og tema-hooks. Konfigurer hver butik separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Understøttede versioner",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; brug PHP-versionen til din PrestaShop og test installationen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sikkerhedskopiér og test i staging. Hent installations-ZIP og SHA256 fra GitHub-releasebilag, kontrollér hash og upload via moduladministrationen. Brug ikke automatisk Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Indstil HTTPS-politik, revision, oversat inventar/tekster, udseende/farver og valgfrit GTM. Journal med opbevaring/CSV; modulklassifikation blokerer ikke vilkårlige hooks."
+    },
+    {
+      "id": "consent",
+      "title": "Samtykkeintegration",
+      "text": "Basic er standard; udtrykkeligt Advanced tillader begrænsede Google-anmodninger før samtykke. Joobox/Cookiebot/egen adapter kræver én autoritet. JOObox Consent API 2.0/protokol 2.1 forbinder GA4, Meta og Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Brug",
+      "text": "Sidefoden åbner præferencer; tilbagekaldelse afviser valgfrie kategorier og åbner introduktionen. Valg højst 180 dage. Journalen beskriver browserhandlinger, ikke verificeret identitet; eksterne CMP’er fører eget bevis."
+    },
+    {
+      "id": "verification",
+      "title": "Test og kontrol",
+      "text": "Test ukendt, afvist, givet, gendannet og tilbagekaldt samtykke; netværk, lager, beløb og butiksadskillelse. Diagnostik beviser ikke leverandørmodtagelse."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fejlfinding",
+      "text": "Kontrollér butik, samtykkekilde, indstillinger, hooks, CSP, reklameblokering og cache. Tving ikke samtykke; del ikke nøgler/kundedata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet og begrænsninger",
+      "text": "Ingen generel juridisk eller platformcertificering. Test tema, checkout, optimering, browsere og multibutik. Sendte data kan ikke tilbagekaldes; SDK-oprydning afhænger af leverandøren."
+    },
+    {
+      "id": "faq",
+      "title": "Ofte stillede spørgsmål",
+      "text": "Ingen måling? Kontrollér først det faktiske analysesamtykke. Modulet konfigurerer ikke Google/Heureka-konti og blokerer ikke andre scripts automatisk."
+    },
+    {
+      "id": "updates",
+      "title": "Opdateringer",
+      "text": "Sikkerhedskopiér, test den godkendte ZIP og gentag accept. Versionskontrol installerer ikke opdateringer automatisk."
+    },
+    {
+      "id": "license",
+      "title": "Licens",
+      "text": "Egen MIT-afledt licens, ikke standard-MIT. Bevar et synligt klikbart joobox.eu-link i hver butiks sidefod; moduler deler ét link."
+    },
+    {
+      "id": "support",
+      "title": "Forfatter og support",
+      "text": "Dette gratis GitHub-modul har ingen individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er betalte Joobox PrestaShop Cloud-tjenester eller aftalt med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

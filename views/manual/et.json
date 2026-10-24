@@ -1,0 +1,84 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "Piirkondlike variantide ühine kasutusjuhend; emakeelse kõneleja kontrolli pole tehtud. Täiendavad arendajadetailid on ingliskeelses tehnilises viites.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Ülevaade",
+      "text": "Poepõhised küpsisevalikud ja Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Põhifunktsioonid",
+      "text": "Nõustuge kõigega, keelduge valikulistest, salvestage eelistused ja võtke nõusolek jaluses tagasi. Vajalikud, eelistused, analüütika, turundus, ad_user_data ja ad_personalization on eraldi."
+    },
+    {
+      "id": "requirements",
+      "title": "Nõuded",
+      "text": "Vajalikud on administraator, töötav pood, JavaScript ja teema hook’id. Seadistage iga pood eraldi."
+    },
+    {
+      "id": "platforms",
+      "title": "Toetatud versioonid",
+      "text": "Siht: PrestaShop 8.x/9.x. PHP 7.4-ga ühilduv süntaks; kasutage konkreetsele PrestaShopile sobivat PHP-d ja testige paigaldust."
+    },
+    {
+      "id": "installation",
+      "title": "Paigaldamine",
+      "text": "Varundage ja testige katsekeskkonnas. Laadige GitHubi väljalaske manustest paigaldus-ZIP ja SHA256, kontrollige räsi ning laadige moodulihaldurisse. Ärge kasutage automaatset Source code ZIP-i."
+    },
+    {
+      "id": "configuration",
+      "title": "Seadistamine",
+      "text": "Määrake HTTPS-poliitika, redaktsioon, tõlgitud loend/tekstid, välimus/värvid ja valikuline GTM. Logi säilitustähtaja/CSV-ga; moodulite liigitamine ei blokeeri suvalisi hook’e."
+    },
+    {
+      "id": "consent",
+      "title": "Nõusoleku integreerimine",
+      "text": "Vaikimisi Basic; selgesõnaline Advanced lubab piiratud Google’i päringuid enne nõusolekut. Joobox/Cookiebot/oma adapter nõuavad üht autoriteeti. JOObox Consent API 2.0/protokoll 2.1 ühendab GA4, Meta ja Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Kasutamine",
+      "text": "Jalus avab eelistused; tagasivõtmine keelab valikulised kategooriad ja avab sissejuhatuse. Valikud kuni 180 päeva. Logi kajastab brauseriteateid, mitte kinnitatud isikut; välised CMP-d peavad oma tõendeid."
+    },
+    {
+      "id": "verification",
+      "title": "Testimine ja kontroll",
+      "text": "Testige tundmatut, keelatud, antud, taastatud ja tagasi võetud nõusolekut; võrku, salvestust, summasid ja poodide eraldamist. Diagnostika ei tõenda teenusepakkuja vastuvõttu."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Tõrkeotsing",
+      "text": "Kontrollige poodi, nõusolekuallikat, seadeid, hook’e, CSP-d, reklaamiblokeerijaid ja vahemälu. Ärge sundige nõusolekut ega jagage võtmeid/kliendiandmeid."
+    },
+    {
+      "id": "limitations",
+      "title": "Ühilduvus ja piirangud",
+      "text": "Üldine õigus- või platvormisertifikaat puudub. Testige teemat, kassat, optimeerimist, brausereid ja mitut poodi. Saadetud andmeid ei saa tagasi kutsuda; SDK puhastus sõltub teenusepakkujast."
+    },
+    {
+      "id": "faq",
+      "title": "Korduvad küsimused",
+      "text": "Mõõtmine puudub? Kontrollige esmalt tegelikku analüütikanõusolekut. Moodul ei seadista Google/Heureka kontosid ega blokeeri automaatselt võõraid skripte."
+    },
+    {
+      "id": "updates",
+      "title": "Uuendused",
+      "text": "Varundage, testige heakskiidetud ZIP-i ja korrake vastuvõtuteste. Versioonikontroll ei paigalda uuendusi automaatselt."
+    },
+    {
+      "id": "license",
+      "title": "Litsents",
+      "text": "Kohandatud MIT-põhine litsents, mitte tavaline MIT. Säilitage iga poe jaluses nähtav klõpsatav joobox.eu link; moodulid jagavad ühte linki."
+    },
+    {
+      "id": "support",
+      "title": "Autor ja tugi",
+      "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
+    }
+  ]
+}

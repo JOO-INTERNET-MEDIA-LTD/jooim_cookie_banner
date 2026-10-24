@@ -1,0 +1,84 @@
+{
+  "language": "lb",
+  "title": "Handbuch",
+  "settings": "Astellungen",
+  "scope": "Benotzerhandbuch fir regional Varianten; net vun engem Mammesproochler nogekuckt. Weider Entwécklerdetailer stinn an der englescher technescher Referenz.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Iwwersiicht",
+      "text": "Cookie-Decisioune pro Buttek a Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Haaptfunktiounen",
+      "text": "Alles akzeptéieren, optional Cookies refuséieren, Preferenze späicheren an am Footer zeréckzéien. Néideg, Preferenzen, Analyse, Marketing, ad_user_data an ad_personalization bleiwen getrennt."
+    },
+    {
+      "id": "requirements",
+      "title": "Viraussetzungen",
+      "text": "Administrateur, funktionéierende Buttek, JavaScript an Theme-Hooks sinn néideg. All Buttek separat astellen."
+    },
+    {
+      "id": "platforms",
+      "title": "Ënnerstëtzt Versiounen",
+      "text": "Zil: PrestaShop 8.x/9.x. PHP 7.4-kompatibel Syntax; benotzt de PHP vun Ärer PrestaShop-Versioun an test d’Installatioun."
+    },
+    {
+      "id": "installation",
+      "title": "Installatioun",
+      "text": "Sécherheetskopie maachen an am Testbuttek testen. Installatiouns-ZIP a SHA256 aus de GitHub-Release-Annexen eroflueden, Hash kontrolléieren an am Modulmanager eroplueden. Net den automatesche Source code ZIP installéieren."
+    },
+    {
+      "id": "configuration",
+      "title": "Astellungen",
+      "text": "HTTPS-Politik, Revisioun, iwwersaten Inventar/Texter, Ausgesinn/Faarwen an optionale GTM astellen. Journal mat Opbewahrung/CSV; Modulklassifikatioun blockéiert keng belibeg Hooks."
+    },
+    {
+      "id": "consent",
+      "title": "Integratioun vun der Zoustëmmung",
+      "text": "Basic ass Standard; ausdrécklechen Advanced erlaabt limitéiert Google-Ufroe virun Zoustëmmung. Joobox/Cookiebot/eegen Adapter brauchen eng Autoritéit. JOObox Consent API 2.0/Protokoll 2.1 verbënnt GA4, Meta an Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Benotzung",
+      "text": "Footer mécht Preferenzen op; Zeréckzéie refuséiert optional Kategorien a weist den Ufank. Entscheedunge bis 180 Deeg. Journal beschreift Browseraktiounen, net verifizéiert Identitéit; extern CMPe behalen eegene Beweis."
+    },
+    {
+      "id": "verification",
+      "title": "Tester a Kontroll",
+      "text": "Onbekannt, refuséiert, erdeelt, restauréiert an zeréckgezunn Zoustëmmung testen; Netzwierk, Späicher, Montanten a Buttekstrennung kontrolléieren. Diagnostik beweist keng Empfangsbestätegung vum Ubidder."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problemer léisen",
+      "text": "Buttek, Zoustëmmungsquell, Astellungen, Hooks, CSP, Reklammblocker a Cache kontrolléieren. Keng Zoustëmmung erzwingen a keng Schlësselen/Clientendate verëffentlechen."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitéit a Grenzen",
+      "text": "Keng allgemeng juristesch oder Plattformzertifizéierung. Theme, Checkout, Optimiséierung, Browser a Multibuttek testen. Geschéckt Date kënnen net zeréckgeholl ginn; SDK-Botze hänkt vum Ubidder of."
+    },
+    {
+      "id": "faq",
+      "title": "Heefeg Froen",
+      "text": "Keng Miessung? Fir d’éischt déi tatsächlech Analysezoustëmmung kontrolléieren. De Modul konfiguréiert keng Google/Heureka-Konten a blockéiert keng friem Skripten automatesch."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualiséierungen",
+      "text": "Sécherheetskopie maachen, approuvéierten ZIP testen an Ofnam widderhuelen. Versiounskontroll installéiert keng Aktualiséierungen automatesch."
+    },
+    {
+      "id": "license",
+      "title": "Lizenz",
+      "text": "Eegen MIT-ofgeleet Lizenz, net Standard-MIT. Siichtbaren uklickbare joobox.eu-Link am Footer vun all Buttek behalen; Moduler deelen ee Link."
+    },
+    {
+      "id": "support",
+      "title": "Auteur an Ënnerstëtzung",
+      "text": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
+    }
+  ]
+}

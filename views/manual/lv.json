@@ -1,0 +1,84 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "Reģionālajiem variantiem kopīga lietotāja rokasgrāmata; dzimtās valodas pārbaude nav veikta. Papildu izstrādātāju informācija angļu tehniskajā atsaucē.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pārskats",
+      "text": "Sīkdatņu izvēles katram veikalam un Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Galvenās funkcijas",
+      "text": "Pieņemt visu, noraidīt izvēles sīkdatnes, saglabāt preferences un atsaukt kājenē. Nepieciešamās, preferences, analītika, mārketings, ad_user_data un ad_personalization ir atsevišķi."
+    },
+    {
+      "id": "requirements",
+      "title": "Prasības",
+      "text": "Nepieciešams administrators, strādājošs veikals, JavaScript un tēmas āķi. Katru veikalu konfigurējiet atsevišķi."
+    },
+    {
+      "id": "platforms",
+      "title": "Atbalstītās versijas",
+      "text": "Mērķis: PrestaShop 8.x/9.x. Ar PHP 7.4 saderīga sintakse; izmantojiet konkrētā PrestaShop prasīto PHP un pārbaudiet instalāciju."
+    },
+    {
+      "id": "installation",
+      "title": "Instalēšana",
+      "text": "Veidojiet dublējumu un testējiet testa vidē. Lejupielādējiet instalācijas ZIP un SHA256 no GitHub laidiena pielikumiem, pārbaudiet summu un augšupielādējiet moduļu pārvaldniekā. Neizmantojiet automātisko Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurācija",
+      "text": "Iestatiet HTTPS politiku, redakciju, tulkotu sarakstu/tekstus, izskatu/krāsas un izvēles GTM. Žurnāls ar glabāšanas termiņu/CSV; moduļu klasifikācija nebloķē patvaļīgus āķus."
+    },
+    {
+      "id": "consent",
+      "title": "Piekrišanas integrācija",
+      "text": "Pēc noklusējuma Basic; skaidri ieslēgts Advanced atļauj ierobežotus Google pieprasījumus pirms piekrišanas. Joobox/Cookiebot/pašu adapterim vajag vienu autoritāti. JOObox Consent API 2.0/protokols 2.1 savieno GA4, Meta un Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Lietošana",
+      "text": "Kājene atver preferences; atsaukšana noraida izvēles kategorijas un atver sākumu. Izvēles līdz 180 dienām. Žurnāls fiksē pārlūka darbības, ne pārbaudītu identitāti; ārējie CMP glabā savus pierādījumus."
+    },
+    {
+      "id": "verification",
+      "title": "Testēšana un pārbaude",
+      "text": "Pārbaudiet nezināmu, noraidītu, dotu, atjaunotu un atsauktu piekrišanu; tīklu, glabāšanu, summas un veikalu izolāciju. Diagnostika nepierāda pieņemšanu piegādātāja pusē."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problēmu novēršana",
+      "text": "Pārbaudiet veikalu, piekrišanas avotu, iestatījumus, āķus, CSP, reklāmu bloķētājus un kešatmiņu. Neuzspiediet piekrišanu un neizpaudiet atslēgas/klientu datus."
+    },
+    {
+      "id": "limitations",
+      "title": "Saderība un ierobežojumi",
+      "text": "Nav vispārējas juridiskas vai platformas sertifikācijas. Testējiet tēmu, kasi, optimizāciju, pārlūkus un vairākus veikalus. Nosūtītos datus nevar atsaukt; SDK tīrīšana atkarīga no piegādātāja."
+    },
+    {
+      "id": "faq",
+      "title": "Bieži jautājumi",
+      "text": "Nav mērījumu? Vispirms pārbaudiet īsto analītikas piekrišanu. Modulis nekonfigurē Google/Heureka kontus un automātiski nebloķē svešus skriptus."
+    },
+    {
+      "id": "updates",
+      "title": "Atjauninājumi",
+      "text": "Dublējiet, testējiet apstiprināto ZIP un atkārtojiet pieņemšanu. Versiju pārbaude automātiski neinstalē atjauninājumus."
+    },
+    {
+      "id": "license",
+      "title": "Licence",
+      "text": "Pielāgota MIT atvasināta licence, nevis standarta MIT. Katrā veikala kājenē saglabājiet redzamu klikšķināmu joobox.eu saiti; moduļi koplieto vienu saiti."
+    },
+    {
+      "id": "support",
+      "title": "Autors un atbalsts",
+      "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "language": "es",
+  "title": "Manual",
+  "settings": "Ajustes",
+  "scope": "Guía de usuario compartida por variantes regionales; sin revisión de hablante nativo. La referencia técnica inglesa contiene detalles adicionales para desarrolladores.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Descripción",
+      "text": "Decisiones de cookies por tienda y Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Funciones principales",
+      "text": "Aceptar todo, rechazar opcionales, guardar preferencias y retirar desde el pie. Necesarias, preferencias, analítica, marketing, ad_user_data y ad_personalization permanecen separadas."
+    },
+    {
+      "id": "requirements",
+      "title": "Requisitos",
+      "text": "Requiere administrador, tienda funcional, JavaScript y hooks del tema. Configure cada tienda por separado."
+    },
+    {
+      "id": "platforms",
+      "title": "Versiones compatibles",
+      "text": "Objetivo: PrestaShop 8.x/9.x. Sintaxis compatible con PHP 7.4; utilice el PHP exigido por su versión de PrestaShop y pruebe la instalación."
+    },
+    {
+      "id": "installation",
+      "title": "Instalación",
+      "text": "Haga copia y pruebe en preproducción. Descargue ZIP de instalación y SHA256 de los adjuntos de GitHub, compruebe la suma e importe con el gestor de módulos. No instale el Source code ZIP automático."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuración",
+      "text": "Configure política HTTPS, revisión, inventario/textos traducidos, apariencia/colores y GTM opcional. Registro con retención/CSV; clasificar módulos no bloquea cualquier hook."
+    },
+    {
+      "id": "consent",
+      "title": "Integración del consentimiento",
+      "text": "Basic predeterminado; Advanced explícito permite solicitudes Google restringidas antes del consentimiento. Joobox/Cookiebot/adaptador propio requieren una autoridad. JOObox Consent API 2.0/protocolo 2.1 conecta GA4, Meta y Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Uso",
+      "text": "El pie reabre preferencias; retirar deniega categorías opcionales y muestra la introducción. Decisiones hasta 180 días. El registro recoge acciones del navegador, no identidad verificada; las CMP externas mantienen pruebas propias."
+    },
+    {
+      "id": "verification",
+      "title": "Pruebas y verificación",
+      "text": "Pruebe consentimiento desconocido, rechazado, concedido, restaurado y retirado; red, almacenamiento, importes y separación de tiendas. El diagnóstico no demuestra recepción del proveedor."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Solución de problemas",
+      "text": "Revise tienda, fuente de consentimiento, ajustes, hooks, CSP, bloqueadores y caché. No fuerce consentimiento ni divulgue claves/datos de clientes."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilidad y límites",
+      "text": "Sin certificación jurídica o universal de plataforma. Pruebe tema, pago, optimizadores, navegadores y multitienda. Los datos enviados no se pueden recuperar; la limpieza del SDK depende del proveedor."
+    },
+    {
+      "id": "faq",
+      "title": "Preguntas frecuentes",
+      "text": "¿Sin medición? Compruebe primero el consentimiento analítico real. El módulo no configura cuentas Google/Heureka ni bloquea automáticamente scripts ajenos."
+    },
+    {
+      "id": "updates",
+      "title": "Actualizaciones",
+      "text": "Haga copia, pruebe el ZIP aprobado y repita la aceptación. La comprobación de versiones no instala actualizaciones automáticamente."
+    },
+    {
+      "id": "license",
+      "title": "Licencia",
+      "text": "Licencia propia derivada de MIT, no MIT estándar. Mantenga el enlace joobox.eu visible y pulsable en el pie de cada tienda; los módulos comparten un enlace."
+    },
+    {
+      "id": "support",
+      "title": "Autor y asistencia",
+      "text": "Este módulo GitHub gratuito no incluye asistencia técnica individual. Instalación, configuración, pruebas productivas, actualizaciones y resolución de problemas son servicios de pago Joobox PrestaShop Cloud o acordados con JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

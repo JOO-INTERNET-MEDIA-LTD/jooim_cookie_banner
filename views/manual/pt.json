@@ -1,0 +1,84 @@
+{
+  "language": "pt",
+  "title": "Manual",
+  "settings": "Definições",
+  "scope": "Guia partilhado pelas variantes regionais; sem revisão por falante nativo. A referência técnica inglesa contém mais detalhes para programadores.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Visão geral",
+      "text": "Decisões de cookies por loja e Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Funcionalidades",
+      "text": "Aceitar tudo, recusar opcionais, guardar preferências e retirar no rodapé. Necessários, preferências, análise, marketing, ad_user_data e ad_personalization separados."
+    },
+    {
+      "id": "requirements",
+      "title": "Requisitos",
+      "text": "Requer administrador, loja funcional, JavaScript e hooks do tema. Configure cada loja separadamente."
+    },
+    {
+      "id": "platforms",
+      "title": "Versões suportadas",
+      "text": "Objetivo: PrestaShop 8.x/9.x. Sintaxe compatível com PHP 7.4; utilize o PHP exigido pela sua versão PrestaShop e teste a instalação."
+    },
+    {
+      "id": "installation",
+      "title": "Instalação",
+      "text": "Faça cópia e teste em pré-produção. Descarregue ZIP de instalação e SHA256 dos anexos GitHub, verifique a soma e carregue pelo gestor de módulos. Não instale Source code ZIP automático."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuração",
+      "text": "Configure política HTTPS, revisão, inventário/textos traduzidos, aspeto/cores e GTM opcional. Registo com retenção/CSV; classificar módulos não bloqueia hooks arbitrários."
+    },
+    {
+      "id": "consent",
+      "title": "Integração do consentimento",
+      "text": "Basic predefinido; Advanced explícito permite pedidos Google restritos antes do consentimento. Joobox/Cookiebot/adaptador próprio exigem uma autoridade. JOObox Consent API 2.0/protocolo 2.1 liga GA4, Meta e Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Utilização",
+      "text": "Rodapé reabre preferências; retirada recusa categorias opcionais e mostra introdução. Escolhas até 180 dias. Registos descrevem ações do navegador, não identidade verificada; CMP externas guardam provas próprias."
+    },
+    {
+      "id": "verification",
+      "title": "Testes e verificação",
+      "text": "Teste consentimento desconhecido, recusado, concedido, restaurado e retirado; rede, armazenamento, valores e isolamento das lojas. O diagnóstico não prova receção pelo fornecedor."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Resolução de problemas",
+      "text": "Verifique loja, origem do consentimento, definições, hooks, CSP, bloqueadores e cache. Não force consentimento nem divulgue chaves/dados de clientes."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilidade e limites",
+      "text": "Sem certificação jurídica ou universal da plataforma. Teste tema, checkout, otimização, navegadores e multiloja. Dados enviados não podem ser recuperados; limpeza do SDK depende do fornecedor."
+    },
+    {
+      "id": "faq",
+      "title": "Perguntas frequentes",
+      "text": "Sem medição? Verifique primeiro o consentimento analítico real. O módulo não configura contas Google/Heureka nem bloqueia automaticamente scripts alheios."
+    },
+    {
+      "id": "updates",
+      "title": "Atualizações",
+      "text": "Faça cópia, teste o ZIP aprovado e repita a aceitação. A verificação de versões não instala atualizações automaticamente."
+    },
+    {
+      "id": "license",
+      "title": "Licença",
+      "text": "Licença própria derivada de MIT, não MIT padrão. Mantenha a ligação joobox.eu visível e clicável no rodapé de cada loja; os módulos partilham uma ligação."
+    },
+    {
+      "id": "support",
+      "title": "Autor e apoio",
+      "text": "Este módulo GitHub gratuito não inclui apoio técnico individual. Instalação, configuração, testes produtivos, atualizações e resolução de problemas são serviços pagos Joobox PrestaShop Cloud ou acordados com JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

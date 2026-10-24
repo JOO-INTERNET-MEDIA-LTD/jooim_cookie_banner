@@ -1,3 +1,110 @@
+# GDPR Cookie Consent & Google Consent Mode v2
+
+[English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md) · [Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
+
+`en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
+
+`jooim_cookie_banner` · `1.02.01`
+
+User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.
+
+<!-- user-guide:overview -->
+## Overview
+
+Shop-specific cookie decisions and Google Consent Mode v2.
+
+<!-- user-guide:features -->
+## Main features
+
+Accept all, reject optional cookies, save individual preferences and withdraw through the footer. Necessary, preferences, analytics, marketing, ad_user_data and ad_personalization remain distinct.
+
+<!-- user-guide:requirements -->
+## Requirements
+
+Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately.
+
+<!-- user-guide:platforms -->
+## Supported versions
+
+Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation.
+
+<!-- user-guide:installation -->
+## Installation
+
+Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP.
+
+<!-- user-guide:configuration -->
+## Configuration
+
+Configure HTTPS policy URL, revision, translated inventory and storefront texts, appearance/colors and optional GTM. Consent records support retention and CSV export; module classification is integration metadata, not arbitrary hook blocking.
+
+<!-- user-guide:consent -->
+## Consent integration
+
+Basic is default; explicitly enabled Advanced allows restricted Google requests before consent. Joobox, Cookiebot and custom adapters require one authority. JOObox Consent API 2.0 / protocol 2.1 connects compatible GA4, Meta and Heureka modules.
+
+<!-- user-guide:usage -->
+## Usage
+
+Use footer settings to reopen preferences; withdrawal denies optional categories and reopens the introduction. Cookie choices last up to 180 days. Journal records browser-reported decisions, not verified identity; external CMPs keep their own evidence.
+
+<!-- user-guide:verification -->
+## Testing and verification
+
+Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance.
+
+<!-- user-guide:troubleshooting -->
+## Troubleshooting
+
+Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output.
+
+<!-- user-guide:limitations -->
+## Compatibility and limitations
+
+No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling.
+
+<!-- user-guide:faq -->
+## Frequently asked questions
+
+No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts.
+
+<!-- user-guide:updates -->
+## Updates
+
+Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically.
+
+<!-- user-guide:license -->
+## License
+
+Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit.
+
+[Joobox Module License 1.0](LICENSE) · [joobox.eu](https://joobox.eu/)
+
+<!-- user-guide:support -->
+## Author and support
+
+This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD.
+
+[JOO INTERNET MEDIA LTD](https://joobox.eu/) · [Joobox](https://support.joobox.eu) · [GitHub](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cookie_banner)
+
+<!-- user-guide:example -->
+```text
+PrestaShop 8.x / 9.x
+jooim_cookie_banner 1.02.01
+```
+
+```js
+window.JooboxConsent.getState('analytics');
+window.JooboxConsent.open();
+window.JooboxConsent.withdraw();
+```
+
+[English](README.md#technical-reference)
+
+<a id="technical-reference"></a>
+
+<!-- preserved-technical-reference -->
+
 # GDPR Cookie Consent & Google Consent Mode v2 for PrestaShop
 
 Give customers control over optional cookies and storage, with shop-specific preferences and consent withdrawal from the storefront footer.
@@ -5,7 +112,7 @@ Give customers control over optional cookies and storage, with shop-specific pre
 | | |
 | --- | --- |
 | Module | `jooim_cookie_banner` |
-| Version | `1.02.00` |
+| Version | `1.02.01` |
 | Target platforms | PrestaShop 8.x and 9.x |
 | PHP | 7.4-compatible module syntax; use the PHP version required by your PrestaShop release |
 | Author | JOO INTERNET MEDIA LTD |
@@ -172,7 +279,7 @@ Replace the comments with vendor-specific integration code. Register each integr
 | `joobox:consent-ready` | Signals that the integration API is available. |
 | `joobox:consent` | Reports a consent change through the event's `detail` value. |
 
-This version does not provide automatic discovery or universal blocking of third-party scripts, IAB TCF certification, Google CMP certification or a server-side consent audit log. A browser consent record is not a tamper-proof legal evidence register and must never be used for authorization. Merchants must maintain their disclosures, assess how consent is demonstrated and audit the actual storefront integrations.
+This version does not provide automatic discovery or universal blocking of third-party scripts, IAB TCF certification or Google CMP certification. A shop-scoped server journal and CSV export record native browser-reported decisions as described below; this is not verified identity or tamper-proof legal certification. A browser consent record is not a tamper-proof legal evidence register and must never be used for authorization. Merchants must maintain their disclosures, assess how consent is demonstrated and audit the actual storefront integrations.
 
 ## Updating and uninstalling
 
@@ -265,8 +372,8 @@ python3 tools/build.py --candidate
 The build creates:
 
 ```text
-dist/audit-candidate/jooim_cookie_banner-1.02.00.zip
-dist/audit-candidate/jooim_cookie_banner-1.02.00.zip.sha256
+dist/audit-candidate/jooim_cookie_banner-1.02.01.zip
+dist/audit-candidate/jooim_cookie_banner-1.02.01.zip.sha256
 ```
 
 The local `docs/` and `dist/` directories are ignored by Git. Installation archives exclude project documentation, Git metadata, tests and build tools. The public README and license are included in the installation archive.
@@ -352,3 +459,22 @@ The reported merchant acceptance covers the native consent and Heureka integrati
 ### Reported merchant acceptance
 
 On 23 October 2026, the merchant verified Consent API 2.0 / protocol 2.1 with native source, analytics grant/denial, restoration after reload and withdrawal blocking Heureka on later page loads. Heureka product/order SDK loading and a conversion accepted with HTTP 201 and dashboard confirmation were also reported. This evidence applies to the tested installation; exact platform/PHP/theme versions were not supplied. Absence of duplicate harvest requests, exact XML-feed ITEM_ID matching, Heureka.cz and all external CMPs were not conclusively verified.
+
+## Multilingual user documentation and Back Office Manual
+
+The language selector links to 28 equivalent user guides in root-level `README.<language>.md` files. English remains `README.md`. Regional French/Dutch/German Belgian variants and English/French Canadian variants use their canonical language guides. Norwegian `no`/`nn` use the Bokmål guide; a separate Nynorsk translation is not supplied. Icelandic and Luxembourgish guides are included. The original extended English technical reference is retained here for developer and detailed integration information.
+
+Open the module configuration and choose **Manual** below the module icon/title. The tab caption and its 15 user-guide sections follow the Back Office language, with regional-language and English fallback. It is read-only, works without external requests and shares its source paragraphs with the localized README. Existing configuration permissions, save forms and frontend consent/measurement behavior remain unchanged. The Heureka settings panel now has Settings and Manual tabs; GA4 keeps Measurement, Orders and Advanced plus Manual; the banner appends Manual to its existing tabs.
+
+Documentation maintenance:
+
+```sh
+python3 tools/readme/make.py
+python3 tools/readme/make.py --check
+python3 tools/readme/check.py
+php tools/readme/test.php
+```
+
+Edit `tools/readme/locales.json`, update every affected language, regenerate README/Manual files and update the internal project records with every functional change. Commit the public user guides, source messages, renderer and runtime Manual JSON together. `check.py` checks required sections/locales, navigation and local links, technical tokens, API spellings, versions, encoding and exact generated content. Identical untranslated English paragraphs are errors; this cannot certify semantic translation quality. Native-speaker review is not claimed. Internal reports remain in ignored `docs/`; they are not runtime documentation.
+
+Installation archives include localized user README files so their language links work after extraction, as well as the local Manual content. They exclude the documentation generator, tests, internal reports and AGENTS.md. Local candidates are not published releases.

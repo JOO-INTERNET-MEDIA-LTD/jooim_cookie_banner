@@ -1,0 +1,84 @@
+{
+  "language": "cs",
+  "title": "Manuál",
+  "settings": "Nastavení",
+  "scope": "Uživatelská příručka. Regionální varianty sdílejí jazykový návod; kontrola rodilým mluvčím neproběhla. Další vývojářské podrobnosti obsahuje anglická technická reference.",
+  "examples": "window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Přehled",
+      "text": "Rozhodnutí o cookies pro jednotlivé obchody a Google Consent Mode v2."
+    },
+    {
+      "id": "features",
+      "title": "Hlavní funkce",
+      "text": "Přijetí všeho, odmítnutí volitelných cookies, uložení předvoleb a odvolání v zápatí. Oddělené nezbytné, předvolby, analytika, marketing, ad_user_data a ad_personalization."
+    },
+    {
+      "id": "requirements",
+      "title": "Požadavky",
+      "text": "Vyžaduje se správce, funkční obchod, JavaScript a hooky tématu. Každý obchod nastavte samostatně."
+    },
+    {
+      "id": "platforms",
+      "title": "Podporované verze",
+      "text": "Cíl: PrestaShop 8.x/9.x. Syntax odpovídá PHP 7.4; použijte PHP podporované konkrétní verzí PrestaShop a ověřte instalaci."
+    },
+    {
+      "id": "installation",
+      "title": "Instalace",
+      "text": "Zálohujte a testujte mimo produkci. Stáhněte instalační ZIP a SHA256 z příloh vydání GitHub, ověřte součet a nahrajte přes správce modulů. Nepoužívejte automatický Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurace",
+      "text": "Nastavte HTTPS zásady, revizi, přeložený inventář/texty, vzhled/barvy a volitelně GTM. Záznamy mají uchovávání a CSV; kategorizace modulů neblokuje libovolné hooky."
+    },
+    {
+      "id": "consent",
+      "title": "Integrace souhlasu",
+      "text": "Výchozí Basic; výslovný Advanced dovoluje omezené požadavky Google před souhlasem. Joobox/Cookiebot/vlastní adaptér musí mít jednoho správce souhlasu. JOObox Consent API 2.0/protokol 2.1 propojuje GA4, Meta a Heureku."
+    },
+    {
+      "id": "usage",
+      "title": "Použití",
+      "text": "Zápatí otevírá předvolby; odvolání zakáže volitelné kategorie a otevře úvod. Volby platí nejvýše 180 dní. Záznam dokládá hlášení prohlížeče, nikoli ověřenou totožnost; externí CMP vede vlastní evidenci."
+    },
+    {
+      "id": "verification",
+      "title": "Testování a ověření",
+      "text": "Ověřte neznámý, odmítnutý, udělený, obnovený a odvolaný souhlas, síťové požadavky, úložiště, částky a oddělení obchodů. Diagnostika nepotvrzuje přijetí poskytovatelem."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Řešení problémů",
+      "text": "Zkontrolujte obchod, zdroj souhlasu, nastavení, hooky, CSP, blokování reklam a cache. Nevynucujte souhlas; nesdílejte klíče ani zákaznické údaje."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilita a omezení",
+      "text": "Bez všeobecné právní či platformové certifikace. Otestujte téma, pokladnu, optimalizace, prohlížeče a multishop. Odeslaná data nelze odvolat; úklid SDK závisí na poskytovateli."
+    },
+    {
+      "id": "faq",
+      "title": "Časté dotazy",
+      "text": "Nefunguje měření? Nejdříve ověřte skutečný analytický souhlas. Modul nenastavuje účty Google/Heureka ani automaticky neblokuje cizí skripty."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualizace",
+      "text": "Zálohujte, ověřený ZIP nejdříve vyzkoušejte a zopakujte akceptační testy. Kontrola vydání neinstaluje aktualizace automaticky."
+    },
+    {
+      "id": "license",
+      "title": "Licence",
+      "text": "Vlastní licence odvozená od MIT, nikoli standardní MIT. V každém obchodě ponechte viditelný klikací odkaz joobox.eu v zápatí; moduly sdílejí jeden odkaz."
+    },
+    {
+      "id": "support",
+      "title": "Autor a podpora",
+      "text": "Bezplatný modul nemá individuální technickou podporu. Instalace, konfigurace, produkční testy, aktualizace a řešení problémů jsou placené služby Joobox PrestaShop Cloud nebo služby výslovně dohodnuté s JOO INTERNET MEDIA LTD."
+    }
+  ]
+}
