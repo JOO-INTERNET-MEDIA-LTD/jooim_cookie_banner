@@ -4,7 +4,7 @@
 
 `en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
 
-`jooim_cookie_banner` · `1.02.02`
+`jooim_cookie_banner` · `1.02.01`
 
 User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.
 
@@ -90,7 +90,7 @@ This free GitHub module has no individual technical support. Installation, confi
 <!-- user-guide:example -->
 ```text
 PrestaShop 8.x / 9.x
-jooim_cookie_banner 1.02.02
+jooim_cookie_banner 1.02.01
 ```
 
 ```js
@@ -479,11 +479,11 @@ Edit `tools/readme/locales.json`, update every affected language, regenerate REA
 
 Installation archives include localized user README files so their language links work after extraction, as well as the local Manual content. They exclude the documentation generator, tests, internal reports and AGENTS.md. Local candidates are not published releases.
 
-## In-place consent lifecycle patch — 1.02.02
+## In-place consent lifecycle patch — 1.02.01
 
 Explicit native accept, reject, save and withdraw decisions now update integrated vendors in place instead of forcing a page reload. Google consent updates and the GTM container initialization queue precede integration callbacks. Withdrawal still stops optional integrations and clears known accessible first-party vendor cookies; the introduction is shown immediately. A later explicit grant restarts registered integrations without changing category meanings or granting advertising permission from analytics.
 
-Install together with GA4 1.01.02 for recovery from abandoned cart/identity requests. Older GA4 versions retain their asynchronous limitation. Receipt schema, revision, shop binding, 180-day maximum preference lifetime and server-side consent interpretation are unchanged. Cookie/session/memory persistence fallbacks remain fail-closed. External CMPs still own their own dialogs, storage and withdrawal behavior. Cross-tab changes, expiry/conflicts and BFCache refresh retain the conservative reload policy. No API can universally unload vendor SDKs, remove HttpOnly/third-party cookies or retract events already sent.
+Install together with GA4 1.01.01 for recovery from abandoned cart/identity requests. Older GA4 versions retain their asynchronous limitation. Receipt schema, revision, shop binding, 180-day maximum preference lifetime and server-side consent interpretation are unchanged. Cookie/session/memory persistence fallbacks remain fail-closed. External CMPs still own their own dialogs, storage and withdrawal behavior. Cross-tab changes, expiry/conflicts and BFCache refresh retain the conservative reload policy. No API can universally unload vendor SDKs, remove HttpOnly/third-party cookies or retract events already sent.
 
 Synthetic integration tests cover GA4, Meta and Heureka, Basic/Advanced, GTM initialization ordering, repeated decisions, purchase deduplication and saved-state restoration. They are not proof of real vendor delivery or full PrestaShop/theme certification.
 
