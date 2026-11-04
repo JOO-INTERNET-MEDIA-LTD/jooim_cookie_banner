@@ -21,7 +21,7 @@ class Jooim_Cookie_Banner extends Module
     {
         $this->name = 'jooim_cookie_banner';
         $this->tab = 'front_office_features';
-        $this->version = '1.02.01';
+        $this->version = '1.02.02';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;

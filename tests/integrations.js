@@ -8,8 +8,9 @@ var sources={
  meta:readFile('../jooim_facebook_pixel/views/js/front.js'),
  heureka:readFile('../jooim_heureka_conversion/views/js/tracking.js')
 };
-function fixture(mode,gtm,privacy){
- var handlers={},scripts=[],meta=[],heureka=[],memory={},requests=0,jar='',reloaded=0;
+function fixture(mode,gtm,privacy,options){
+ options=options||{};
+ var handlers={},scripts=[],meta=[],heureka=[],memory=options.memory||{},requests=0,jar=options.cookie||'',reloaded=0;
  var cart={currency:'EUR',items:[],value:0};
  var cfg={id:'G-TEST1234',shop:1,cmpExpected:true,debug:false,cart:cart,events:[{name:'view_item',params:{currency:'EUR',items:[{item_id:'1',price:10,quantity:1}]}}],endpoint:'/cart'};
  var window={dataLayer:[],navigator:privacy||{},location:{hostname:'example.org',pathname:'/shop/product',protocol:'https:',href:'https://example.org/shop/product?secret=omitted',reload:function(){reloaded++;}},
@@ -29,7 +30,7 @@ function fixture(mode,gtm,privacy){
  function resolved(v){return {then:function(f){return resolved(f(v));},catch:function(){return this;}};}
  function fetch(){requests++;return resolved({ok:true,json:function(){return cart;}});}
  function load(name){new Function('window','document','navigator','sessionStorage','URL','Promise','fetch','XMLHttpRequest','CustomEvent',sources[name])(window,document,window.navigator,sessionStorage,URL,Promise,fetch,XMLHttpRequest,CustomEvent);}
- return {window:window,document:document,cfg:cfg,scripts:scripts,meta:meta,heureka:heureka,load:load,requests:function(){return requests;},reloaded:function(){return reloaded;}};
+ return {window:window,document:document,cfg:cfg,scripts:scripts,meta:meta,heureka:heureka,load:load,cookie:function(){return jar;},memory:memory,requests:function(){return requests;},reloaded:function(){return reloaded;}};
 }
 function googleScripts(e){return e.scripts.filter(function(s){return s.src.indexOf('googletagmanager.com/gtag')!==-1;});}
 function pageViews(e){return e.window.dataLayer.filter(function(c){return c[0]==='event'&&c[1]==='page_view';});}
@@ -51,7 +52,10 @@ function pageViews(e){return e.window.dataLayer.filter(function(c){return c[0]==
  var before=e.window.dataLayer.length,requests=e.requests();
  e.window.jooboxGa4.event('view_item',{items:[]});
  check(e.window.dataLayer.length===before&&e.requests()===requests,'Basic denied blocks GA4 after withdrawal');
- check(e.reloaded()>0,'Withdrawal reloads all vendor integrations');
+ check(e.reloaded()===0,'Explicit withdrawal updates vendors without forced reload');
+ cmp.choose({analytics:true});
+ e.window.jooboxGa4.event('view_item',{items:[{item_id:'synthetic',price:1,quantity:1}],value:1});
+ check(e.window.dataLayer.some(function(c){return c[0]==='event'&&c[1]==='view_item'&&c[2].value===1;}),'GA4 resumes after native in-place regrant');
  check(googleScripts(e).length===1,'No duplicate direct Google loader');
 });
 var advanced=fixture('advanced');advanced.load('cmp');['ga4','meta','heureka'].forEach(advanced.load);
@@ -88,3 +92,37 @@ function disabledRequire(name){
 new Function('require','data',readFile('gtm/consent-template.js'))(disabledRequire,{gtmOnSuccess:function(){},gtmOnFailure:function(){throw Error('Disabled publisher failed');}});
 check(writes===0,'Disabled Google publisher leaves native GTM ownership unchanged');
 print('PASS '+count+' cross-module and GTM native API assertions');
+
+// Complete native lifecycle: fresh/reloaded grant, rejection, withdrawal and regrant.
+var cycle=fixture();cycle.cfg.events.push({name:'purchase',params:{currency:'EUR',value:10,transaction_id:'1-synthetic',items:[{item_id:'1',quantity:1,price:10}]}});cycle.load('cmp');cycle.load('ga4');
+check(pageViews(cycle).length===0,'Unknown native state blocks page events');
+cycle.window.JooboxConsent.choose({analytics:true});
+function purchases(e){return e.window.dataLayer.filter(function(c){return c[0]==='event'&&c[1]==='purchase';});}
+check(purchases(cycle).length===1,'One authorized purchase');
+for(var round=0;round<3;round++){
+ cycle.window.JooboxConsent.withdraw();
+ var size=cycle.window.dataLayer.length;
+ cycle.window.jooboxGa4.event('purchase',{currency:'EUR',transaction_id:'denied-'+round,items:[]});
+ check(cycle.window.dataLayer.length===size,'Denied purchase is neither queued nor sent');
+ var deniedPage=fixture('basic','',{}, {cookie:cycle.cookie(),memory:cycle.memory});deniedPage.load('cmp');deniedPage.load('ga4');
+ check(googleScripts(deniedPage).length===0&&pageViews(deniedPage).length===0,'Reload preserves withdrawn denial');
+ cycle.window.JooboxConsent.choose({analytics:true});
+ cycle.window.jooboxGa4.event('purchase',{currency:'EUR',transaction_id:'1-synthetic',items:[]});
+ check(purchases(cycle).length===1&&pageViews(cycle).length===1&&googleScripts(cycle).length===1,'Repeated regrant preserves purchase/page/loader idempotency');
+}
+var nextGranted=fixture('basic','',{}, {cookie:cycle.cookie(),memory:cycle.memory});nextGranted.cfg.events.push(cycle.cfg.events[1]);nextGranted.load('cmp');nextGranted.load('ga4');
+check(googleScripts(nextGranted).length===1&&purchases(nextGranted).length===0,'Reload resumes grant and preserves shop/stream purchase dedup');
+var reject=fixture();reject.cfg.events.push({name:'purchase',params:{transaction_id:'denied-confirmation',items:[]}});reject.load('cmp');reject.load('ga4');reject.window.JooboxConsent.choose({});reject.window.JooboxConsent.choose({analytics:true});
+check(purchases(reject).length===0&&pageViews(reject).length===1,'Initial explicit denial discards queued purchase before later grant');
+print('PASS '+count+' cross-module lifecycle assertions');
+
+var gtmQueue=gtm.window.dataLayer;
+check(gtmQueue.findIndex(function(c){return c.event==='gtm.js';}) < gtmQueue.findIndex(function(c){return c.event==='page_view';}),'GTM initialization precedes first GA4 event');
+print('PASS '+count+' integration ordering checks');
+
+var nativeGtag=cycle.window.gtag;cycle.window.gtag=function(command,action,state){
+ if(command==='consent'&&action==='update')check(cycle.window['ga-disable-G-TEST1234']===(state.analytics_storage!=='granted'),'Collection flag is synchronized before native Google update');
+ return nativeGtag.apply(null,arguments);
+};
+cycle.window.JooboxConsent.withdraw();cycle.window.JooboxConsent.choose({analytics:true});
+print('PASS '+count+' native collection-flag ordering checks');

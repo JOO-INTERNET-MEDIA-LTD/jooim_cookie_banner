@@ -41,7 +41,7 @@ e.click('accept'); check(starts===1 && api.allowed('analytics'),'Accept all star
 check(api.googleState().ad_user_data==='granted'&&api.googleState().ad_personalization==='granted','Advertising data and personalization explicit grants');
 api.open(); check(e.dialog.open && e.inputs[1].checked,'Preferences reopen');
 e.inputs[1].checked=false;e.click('save');
-check(stops===1&&e.reloads()===1&&!api.allowed('analytics'),'Selective withdrawal stops and reloads');
+check(stops===1&&e.reloads()===0&&!api.allowed('analytics'),'Selective withdrawal stops in place');
 api.choose({analytics:true});
 check(api.googleState().analytics_storage==='granted'&&api.googleState().ad_storage==='denied'&&api.googleState().ad_user_data==='denied','Analytics independent from advertising');
 api.choose({ad_user_data:true});
@@ -62,7 +62,7 @@ var unavailable=environment({noStorage:true});unavailable.api.choose({analytics:
 var readonly=environment({cookie:stored(),readonlyStorage:true});readonly.api.withdraw();readonly.tick();
 check(!readonly.api.allowed('analytics')&&readonly.reloads()===0,'Blocked writes cannot restore stale consent on reload');
 var tabMemory={};var tab=environment({cookie:stored(),readonlyStorage:true,tabMemory:tabMemory});tab.api.withdraw();
-check(tab.api.diagnostics().persistence==='tab'&&tab.reloads()===1,'Session fallback permits safe withdrawal reload');
+check(tab.api.diagnostics().persistence==='tab'&&tab.reloads()===0,'Session fallback permits in-place withdrawal');
 var nextPage=environment({cookie:stored(),readonlyStorage:true,tabMemory:tabMemory});check(!nextPage.api.allowed('analytics'),'Session override defeats stale granted cookie after navigation');
 var gtm=environment({gtm:'GTM-TEST123'});check(gtm.scripts.length===0,'Basic GTM not loaded without consent');
 var nativeStates=[];gtm.api.onGoogleConsent(function(state){nativeStates.push(state);});
