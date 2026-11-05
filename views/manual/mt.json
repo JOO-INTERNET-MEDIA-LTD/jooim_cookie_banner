@@ -80,5 +80,1474 @@
       "title": "Awtur u appoġġ",
       "text": "Dan il-modulu GitHub b’xejn ma jinkludix appoġġ tekniku individwali. Installazzjoni, konfigurazzjoni, testijiet fil-produzzjoni, aġġornamenti u soluzzjoni tal-problemi huma servizzi mħallsa Joobox PrestaShop Cloud jew miftiehma ma’ JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Ippubblika sinjali Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Mixgħul: il-banner nattiv jippubblika l-valuri predefiniti u l-aġġornamenti tal-kunsens Google. Mitfi: integrazzjoni oħra kkonfigurata apposta trid tikkontrolla dawn il-kmandi. Żomm responsabbli wieħed biss; it-tifi ma jagħtix permess lil Google u ma jiddiżattivax id-deċiżjonijiet tal-kategoriji tal-banner.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Ħabi tad-data tar-reklamar",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Mixgħul: itlob lil Google biex jaħbi d-data tar-reklamar waqt li l-ħażna tar-reklamar tkun miċħuda. Valur predefinit rakkomandat. Mitfi: din il-marka addizzjonali Google ma tintalabx. La tissostitwixxi l-kunsens u lanqas tħassar data diġà mibgħuta.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Trasferiment tad-data permezz tal-URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Mixgħul: ħalli Google URL passthrough jgħaddi informazzjoni ta’ attribuzzjoni permezz ta’ links skont ir-regoli tiegħu. Mitfi: titlobx din l-imġiba. Żommu mitfi sakemm tifhem l-implikazzjonijiet għall-URL/privatezza u jkollok bżonnu għall-konfigurazzjoni Google tiegħek.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Sors tal-kunsens",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Awtomatiku (Joobox nattiv jew Cookiebot ivverifikat)",
+                "meaning": "auto",
+                "text": "Uża l-API nattiva eżistenti ta’ JOObox l-ewwel, inkella Cookiebot identifikat mingħajr ambigwità. Agħżel għall-konfigurazzjoni integrata standard; ma jinstalla ebda maniġer tal-kunsens.",
+                "text_language": "mt"
+              },
+              {
+                "value": "joobox",
+                "label": "Kunsens tal-cookies GDPR u Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Irrekjedi l-banner tal-cookies ta’ JOObox u d-deċiżjoni reali tiegħu dwar il-kunsens. Agħżel meta dan il-banner jimmaniġġja l-kunsens; jekk l-API ma tkunx disponibbli, it-traċċar fakultattiv jibqa’ mblukkat.",
+                "text_language": "mt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Uża Cookiebot installat separatament u d-deċiżjonijiet espliċiti tiegħu skont il-kategorija. JOObox ma jurix it-tieni banner nattiv u ma jiħux il-kmandi tal-kunsens Google ta’ Cookiebot f’idejh. Ikkonfigura u ttestja Cookiebot separatament.",
+                "text_language": "mt"
+              },
+              {
+                "value": "custom",
+                "label": "Adapter CMP personalizzat",
+                "meaning": "custom",
+                "text": "Uża CMP oħra biss permezz ta’ adapter implimentat intenzjonalment li jippubblika d-deċiżjonijiet verifikati tagħha. Dan huwa għal integratur, mhux skoperta awtomatika ta’ kwalunkwe plugin tal-cookies. Mingħajr adapter li jippubblika deċiżjonijiet, it-traċċar jibqa’ mblukkat.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel il-maniġer tal-kunsens li l-ħanut juża tassew u l-istess sors fil-moduli li jikkooperaw. Sors nieqes jew konfliġġenti jżomm it-traċċar fakultattiv imblukkat; tagħżilx ieħor biss biex tisforza l-kejl.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Mod Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Bażiku (rakkomandat)",
+                "meaning": "basic",
+                "text": "Żomm il-kejl Google parteċipanti mblukkat sakemm jingħata l-permess rilevanti. Punt tat-tluq rakkomandat meta ma tridx kejl Google fakultattiv qabel il-kunsens.",
+                "text_language": "mt"
+              },
+              {
+                "value": "advanced",
+                "label": "Avvanzat (kejl mingħajr cookies)",
+                "meaning": "advanced",
+                "text": "Ħalli talbiet Google ristretti mingħajr cookies qabel il-kunsens fakultattiv. Huma meħtieġa konferma addizzjonali u avviż preċiż lill-viżitatur. Dan mhuwiex ekwivalenti għal ebda talba tan-netwerk qabel il-kunsens.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel x’jistgħu jagħmlu t-tags Google parteċipanti qabel il-kunsens fakultattiv. Dan mhuwiex swiċċ li jagħti kunsens għall-analitika jew marketing minflok il-viżitatur. Heureka u Meta xorta jeħtieġu permessi tal-kategoriji tagħhom.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_policy",
+            "label": "URL HTTPS tal-politika tal-cookies",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Daħħal il-URL HTTPS sħiħ tal-politika tal-cookies tal-ħanut, pereżempju https://example.org/cookies. Il-banner jgħaqqad magħha; dan il-qasam ma jiktibx il-politika għalik. Iddeskrivi fornituri, skopijiet u ħażna reali.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Verżjoni tal-politika",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Daħħal numru sħiħ pożittiv. Żidu meta jinbidlu fornituri jew skopijiet sabiex deċiżjonijiet qodma ssejvjati jiġu miċħuda f’tagħbijiet futuri tal-paġna u l-viżitaturi jerġgħu jagħżlu. Bidliet kosmetiċi fil-kulur waħedhom ma jeħtiġux reviżjoni ġdida.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "ID fakultattiv tal-kontenitur GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Fakultattiv: daħħal l-ID tal-container GTM-, mhux ID tal-Kejl G-. Ħallih vojt għal integrazzjoni diretta tat-tag Google. Ikkonfigura l-mudell nattiv tal-kunsens u t-tags f’GTM separatament; terġax ittella’ l-istess container fit-tema.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Stennija għall-kunsens (millisekondi, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Daħħal 0–2000 millisekonda; il-valur predefinit huwa 500. Google jista’ jistenna ftit għal kunsens irrestawrat qabel il-kejl. Dan ma jdewwimx il-banner u ma jistenniex għal dejjem l-għażla tal-viżitatur. Żomm il-valur predefinit sakemm it-testijiet juru raġuni għal bidla.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Nippermetti kejl ta’ Google mingħajr cookies qabel il-kunsens fakultattiv fil-mod avvanzat.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Immarka biss wara li tagħżel Avvanzat intenzjonalment u tirrevedi l-effett tiegħu. Mingħajr konferma l-modulu jirrifjuta li jissejvja Avvanzat. Din hija rikonoxxenza tal-amministratur, mhux kunsens tal-viżitatur.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Għanijiet, fornituri, ismijiet tal-cookies u żminijiet ta’ żamma",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Għal kull lingwa tal-ħanut, iddeskrivi l-iskopijiet, il-fornituri, l-ismijiet tal-cookies/ħażna u t-tulijiet reali. Uża test sempliċi li jinqara, mhux kodiċi tat-traċċar. Kontenut nieqes juża l-lingwa predefinita tal-ħanut; żomm kull traduzzjoni rilevanti preċiża.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Testi tal-ħanut",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Lingwa",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Agħżel il-lingwa installata tal-ħanut li trid teditja. Il-formola ssejvjata tibdel biss it-test tal-vetrina ta’ dik il-lingwa; l-għażla tal-lingwa ma tittraduċix awtomatikament.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Titlu",
+            "type": "text",
+            "default": "L-għażliet tal-cookies tiegħek",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Messaġġ tal-kunsens",
+            "type": "textarea",
+            "default": "Il-ħażna meħtieġa tappoġġja l-ħanut. Il-ħażna mhux obbligatorja tibqa’ mitfija sakemm tagħżel. Ara l-għanijiet u l-fornituri fil-politika tal-cookies. Tista’ tirrifjuta, tibdel jew tirtira l-kunsens fi kwalunkwe ħin mill-qiegħ tal-paġna.",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Buttuna: Aċċetta kollha",
+            "type": "text",
+            "default": "Aċċetta kollha",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Buttuna: Irrifjuta dawk mhux obbligatorji",
+            "type": "text",
+            "default": "Irrifjuta dawk mhux obbligatorji",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Buttuna: Issejvja l-għażliet",
+            "type": "text",
+            "default": "Issejvja l-għażliet",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Buttuna: Settings tal-cookies",
+            "type": "text",
+            "default": "Settings tal-cookies",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Buttuna: Irtira l-kunsens",
+            "type": "text",
+            "default": "Irtira l-kunsens",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorija: Meħtieġa — dejjem attivi",
+            "type": "text",
+            "default": "Meħtieġa — dejjem attivi",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorija: Preferenzi",
+            "type": "text",
+            "default": "Preferenzi",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorija: Analitika",
+            "type": "text",
+            "default": "Analitika",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorija: Kummerċjalizzazzjoni",
+            "type": "text",
+            "default": "Kummerċjalizzazzjoni",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Politika tal-cookies u fornituri",
+            "type": "text",
+            "default": "Politika tal-cookies u fornituri",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Buttuna: Agħlaq mingħajr ma tissejvja",
+            "type": "text",
+            "default": "Agħlaq mingħajr ma tissejvja",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Test tal-attribuzzjoni fil-footer",
+            "type": "text",
+            "default": "Modulu PrestaShop minn",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorija: Ibgħat dejta tal-utent lil Google għar-reklamar",
+            "type": "text",
+            "default": "Ibgħat dejta tal-utent lil Google għar-reklamar",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorija: Reklamar personalizzat minn Google",
+            "type": "text",
+            "default": "Reklamar personalizzat minn Google",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Avviż tal-mod avvanzat",
+            "type": "textarea",
+            "default": "Google tista’ tagħmel kejl limitat mingħajr cookies qabel l-għażla tiegħek. Il-cookies mhux obbligatorji jibqgħu mitfija sakemm tagħti l-kunsens.",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Messaġġ ta’ żball tar-reġistrazzjoni",
+            "type": "textarea",
+            "default": "L-għażla tiegħek ġiet issejvjata f’dan il-browser, iżda r-reġistrazzjoni tal-kunsens ma setgħetx tintbagħat.",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Buttuna biex terġa’ tirreġistra",
+            "type": "text",
+            "default": "Erġa’ pprova r-reġistrazzjoni",
+            "meaning": "text",
+            "text": "Editja t-test ta’ din it-tikketta jew messaġġ. Tikketta qasira ta’ buttuna għandha tiddeskrivi l-azzjoni ċar; uża test sempliċi itwal biss għal spjegazzjonijiet. Vojt juża t-testi lingwistiċi predefiniti inklużi. Bidla fit-test ma tbiddilx il-loġika tal-kunsens; il-link obbligatorju joobox.eu jibqa’.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Irrestawra t-testi predefiniti",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Irrestawra t-test inkluż tal-ħanut/lingwa magħżula billi tneħħi s-sostituzzjonijiet personalizzati. Lingwi oħra u settings Google jibqgħu l-istess. Issejvjar/restawr ma jżidx awtomatikament ir-reviżjoni tal-politika.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Dehra",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Skema tal-kuluri",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Ċara",
+                "meaning": "light",
+                "text": "Ibda bi sfondi ċari u test skur.",
+                "text_language": "mt"
+              },
+              {
+                "value": "dark",
+                "label": "Skura",
+                "meaning": "dark",
+                "text": "Ibda bi sfondi skuri u test ċar.",
+                "text_language": "mt"
+              },
+              {
+                "value": "custom",
+                "label": "Personalizzata",
+                "meaning": "custom_palette",
+                "text": "Uża l-kuluri individwali tiegħek; iċċekkja l-kuntrast fi stati normali, hover u fokus tat-tastiera.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel paletta inizjali. Ċara jew Skura ttella’ l-kuluri tagħha fl-editur; Personalizzata żżomm il-kuluri magħżula individwalment. Irrevedi l-previżjoni u ssejvja d-dehra biex tapplika. Ebda paletta ma tbiddel il-kunsens meħtieġ.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Pożizzjoni tal-banner",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Isfel",
+                "meaning": "bottom",
+                "text": "Poġġi l-banner isfel.",
+                "text_language": "mt"
+              },
+              {
+                "value": "top",
+                "label": "Fuq",
+                "meaning": "top",
+                "text": "Poġġi l-banner fuq.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel jekk il-banner ikunx fuq jew isfel fiż-żona tal-wiri. Dan ibiddel il-pożizzjoni biss; iċċekkja li ma jaħbix navigazzjoni jew kontrolli taċ-checkout.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Tqassim tal-banner",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Wisa’ sħiħa",
+                "meaning": "bar",
+                "text": "Uża banner mal-wisa’ kollha disponibbli.",
+                "text_language": "mt"
+              },
+              {
+                "value": "card",
+                "label": "Karta",
+                "meaning": "card",
+                "text": "Uża kard kompatta f’wiċċ l-ilma.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel strixxa ta’ wisa’ sħiħa jew kard iżgħar. Dan ibiddel il-forma tal-banner, mhux l-għażliet tal-kunsens. Ittestja traduzzjonijiet twal fuq il-mobile.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Spazjar",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Uża spazjar normali.",
+                "text_language": "mt"
+              },
+              {
+                "value": "compact",
+                "label": "Kompatt",
+                "meaning": "compact",
+                "text": "Uża spazjar iżgħar.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel spazjar intern standard għall-qari jew kompatt għal banner iżgħar. Żomm it-test u l-kontrolli komdi biex jinqraw u jintużaw.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Tqassim tal-buttuni",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Kebbeb",
+                "meaning": "wrap",
+                "text": "Poġġi buttuni ħdejn xulxin fejn hemm spazju, b’pass għal ringiela oħra meta meħtieġ.",
+                "text_language": "mt"
+              },
+              {
+                "value": "stack",
+                "label": "F’munzell",
+                "meaning": "stack",
+                "text": "Poġġi buttuni waħda taħt l-oħra. Spiss jinqraw aħjar fuq il-mobile.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel l-arranġament tal-buttuni tal-azzjonijiet. Buttuni tal-mobile hija għażla separata għal skrins dojoq. Żomm l-aċċettazzjoni u ċ-ċaħda faċli biex jinstabu bl-istess mod.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Buttuni mobbli",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Kebbeb",
+                "meaning": "wrap",
+                "text": "Poġġi buttuni ħdejn xulxin fejn hemm spazju, b’pass għal ringiela oħra meta meħtieġ.",
+                "text_language": "mt"
+              },
+              {
+                "value": "stack",
+                "label": "F’munzell",
+                "meaning": "stack",
+                "text": "Poġġi buttuni waħda taħt l-oħra. Spiss jinqraw aħjar fuq il-mobile.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel l-arranġament tal-buttuni tal-azzjonijiet. Buttuni tal-mobile hija għażla separata għal skrins dojoq. Żomm l-aċċettazzjoni u ċ-ċaħda faċli biex jinstabu bl-istess mod.",
+            "text_language": "mt"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Raġġ tal-bordura",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Issettja t-tond tal-kantunieri f’pixels. 0 ifisser kantunieri kwadri; valuri ogħla jdawruhom aktar. Dan huwa setting viżiv biss.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Raġġ tal-buttuni",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Issettja t-tond tal-kantunieri f’pixels. 0 ifisser kantunieri kwadri; valuri ogħla jdawruhom aktar. Dan huwa setting viżiv biss.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Ħxuna tal-bordura",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Issettja l-ħxuna tal-bordura viżibbli f’pixels. 0 jaħbi l-bordura, iżda ma jneħħix l-indikaturi tal-fokus tat-tastiera.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Opaċità tal-kisja",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Issettja d-dlam tas-saff fuq il-paġna wara d-djalogu tal-preferenzi f’perċentwal. Valuri ogħla jaħbu aktar mill-paġna; tnaqqasx il-leġibbiltà tat-test tad-djalogu.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Test sekondarju",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Intestatura",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Djalogu — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Djalogu — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Djalogu — Test sekondarju",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Djalogu — Titlu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Djalogu — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Djalogu — Kisja",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Djalogu — Titli tal-kategoriji",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Links u kontrolli — Links",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Links u kontrolli — Link taħt il-pointer",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Links u kontrolli — Fokus tal-link",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Links u kontrolli — Kontroll attiv",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Links u kontrolli — Kontroll inattiv",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Links u kontrolli — Bordura tal-kontroll",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Links u kontrolli — Fokus tal-kontroll",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Links u kontrolli — Kontroll diżattivat",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Aċċetta kollha — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Aċċetta kollha — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Aċċetta kollha — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Aċċetta kollha — Sfond taħt il-cursor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Aċċetta kollha — Test taħt il-cursor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Aċċetta kollha — Bordura taħt il-cursor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Aċċetta kollha — Fokus tat-tastiera",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Sfond taħt il-cursor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Test taħt il-cursor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Bordura taħt il-cursor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Irrifjuta dawk mhux obbligatorji — Fokus tat-tastiera",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Issejvja l-għażliet — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Issejvja l-għażliet — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Issejvja l-għażliet — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Issejvja l-għażliet — Sfond taħt il-cursor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Issejvja l-għażliet — Test taħt il-cursor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Issejvja l-għażliet — Bordura taħt il-cursor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Issejvja l-għażliet — Fokus tat-tastiera",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Settings tal-cookies — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Settings tal-cookies — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Settings tal-cookies — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Settings tal-cookies — Sfond taħt il-cursor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Settings tal-cookies — Test taħt il-cursor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Settings tal-cookies — Bordura taħt il-cursor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Settings tal-cookies — Fokus tat-tastiera",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Agħlaq mingħajr ma tissejvja — Sfond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Agħlaq mingħajr ma tissejvja — Test ewlieni",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Agħlaq mingħajr ma tissejvja — Bordura",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Agħlaq mingħajr ma tissejvja — Sfond taħt il-cursor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Agħlaq mingħajr ma tissejvja — Test taħt il-cursor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Agħlaq mingħajr ma tissejvja — Bordura taħt il-cursor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Agħlaq mingħajr ma tissejvja — Fokus tat-tastiera",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Agħżel kulur jew daħħal #RRGGBB, pereżempju #123047, għall-komponent u l-istat imsemmi. Sfond/test/bordura jaffettwaw dawk l-uċuħ; Hover japplika taħt il-pointer; Fokus jimmarka navigazzjoni bit-tastiera. Ara l-istati kollha u żomm it-test leġibbli; twissija tagħti parir, mhux korrezzjoni awtomatika.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Irrestawra l-kulur",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Irrisettja dan il-kulur individwali għall-preset attwali fl-editur. Issejvja d-dehra biex tippubblika l-kuluri editjati.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Irrestawra d-dehra predefinita",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Wara konferma, irrestawra s-settings kollha tad-dehra għal dan il-ħanut għall-valuri predefiniti. Dan jissostitwixxi kuluri u ġeometrija personalizzati, mhux rekords tal-kunsens, settings tal-politika jew test tal-vetrina.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Daqs tal-previżjoni",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "kompjuter",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              },
+              {
+                "value": "mobile",
+                "label": "mowbajl",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+            "text_language": "mt"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Komponent tal-previżjoni",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              },
+              {
+                "value": "dialog",
+                "label": "djalogu",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+            "text_language": "mt"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stat tal-previżjoni",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normali",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              },
+              {
+                "value": "hover",
+                "label": "taħt il-pointer",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Il-kontrolli tal-previżjoni jissimulaw biss daqs, komponent jew stat fl-editur. Ma jissejvjawx preferenza u ma jibagħtux traċċar. Uża Desktop/Mobile, Banner/Djalogu u Normali/Hover/Fokus tat-tastiera biex tispezzjona kull dehra.",
+            "text_language": "mt"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Kunsens",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Irreġistra deċiżjonijiet tal-kunsens",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Mixgħul: irreġistra deċiżjonijiet ġodda espliċiti tal-banner nattiv għall-ħanut magħżul. Issejvja darba biex tinizjalizza l-ġurnal. Mitfi: waqqaf reġistrazzjoni ġdida iżda żomm rekords mhux skaduti. Deċiżjonijiet preċedenti ma jistgħux jiġu rikostruwiti. Referenza tal-browser mhijiex identità personali verifikata; id-diżinstallazzjoni tħassar il-ġurnal.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Jiem ta’ żamma",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Daħħal 30–730 jum; il-valur predefinit huwa 180. Evidenza eqdem titneħħa waqt l-attività tal-modulu, mhux bi skeda garantita fl-isfond. Agħżel perjodu xieraq għall-politika dokumentata taż-żamma tal-ħanut u pproteġi l-esportazzjonijiet separatament.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Minn (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Agħżel l-ewwel u l-aħħar data UTC li għandhom jiġu inklużi. L-intervall jinkludi ż-żewġt itruf u jista’ jkopri sa 367 jum kalendarju. Uża intervall iżgħar jekk l-esportazzjoni tkun kbira.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Sa (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Agħżel l-ewwel u l-aħħar data UTC li għandhom jiġu inklużi. L-intervall jinkludi ż-żewġt itruf u jista’ jkopri sa 367 jum kalendarju. Uża intervall iżgħar jekk l-esportazzjoni tkun kbira.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Niżżel CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Niżżel rekords biss għall-ħanut/intervall tad-dati magħżul. CSV fih referenzi tal-browser, ID tal-klijent fil-ħin tal-wasla fejn applikabbli, deċiżjonijiet u snapshots tal-politika; ittrattah bħala data personali. It-tniżżil ma jneħħix rekords. Deċiżjonijiet ta’ CMP esterna ma jiġux irreġistrati hawn.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Lista tal-moduli",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorija",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Mhux assenjat",
+                "meaning": "unassigned",
+                "text": "Ebda kategorija assenjata; l-helper tal-kategoriji ma jibdiex integrazzjoni fakultattiva mhux magħrufa jew mhux assenjata.",
+                "text_language": "mt"
+              },
+              {
+                "value": "necessary",
+                "label": "Meħtieġa — dejjem attivi",
+                "meaning": "necessary",
+                "text": "Dejjem attiv permezz tal-helper. Uża biss għal funzjonijiet strettament meħtieġa tal-ħanut, qatt biex tevita kunsens għall-analitika fakultattiva. Il-banner innifsu jibqa’ Meħtieġ.",
+                "text_language": "mt"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferenzi",
+                "meaning": "preferences",
+                "text": "Ibda l-integrazzjoni konnessa biss wara li tingħata l-kategorija Preferenzi.",
+                "text_language": "mt"
+              },
+              {
+                "value": "analytics",
+                "label": "Analitika",
+                "meaning": "analytics",
+                "text": "Ibda l-integrazzjoni konnessa biss wara kunsens għall-analitika. Dan ma jagħtix permess għall-marketing.",
+                "text_language": "mt"
+              },
+              {
+                "value": "marketing",
+                "label": "Kummerċjalizzazzjoni",
+                "meaning": "marketing",
+                "text": "Ibda l-integrazzjoni konnessa biss wara kunsens għall-marketing. Google ad_user_data u ad_personalization jibqgħu għażliet separati tal-viżitatur.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel kategorija għall-modulu, imbagħad issejvja Lista tal-moduli. L-assenjazzjoni tikkontrolla integrazzjonijiet konnessi mal-API tal-kunsens, mhux hooks arbitrarji tal-moduli. Bidliet iżidu r-reviżjoni tal-politika u jeħtieġu għażliet ġodda. GA4/Heureka jżommu r-rekwiżiti tal-analitika u Meta tal-marketing anki wara riassenjazzjoni.",
+            "text_language": "mt"
+          },
+          {
+            "name": "@module_board",
+            "label": "Lista tal-moduli",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Fittex bl-isem jew l-identifikatur tal-modulu, agħżel il-kard u Assenja hawn ħdejn kategorija. Neħħi/Erġa’ lura għal-lista jneħħi l-assenjazzjoni; Issejvja tapplika l-bidliet. Tiftix u ċaqliq ta’ kards waħedhom ma jissejvjaw xejn.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operazzjonijiet",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Issejvja",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Issejvja tapplika l-formola attwali għall-ħanut magħżul; bidla fi swiċċ jew lista waħedha ma tissejvjax. Fil-GA4 l-issejvjar ikopri l-Kejl, l-Ordnijiet u l-Avvanzat flimkien; il-formoli separati tal-banner jiġu ssejvjati indipendentement.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Dijanjostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Id-dijanjostika tiddeskrivi konfigurazzjoni ssejvjata u ismijiet magħrufa ta’ moduli duplikati, mhux kunsens ta’ viżitatur attwali jew prova ta’ kunsinna. Iċċekkja l-vetrina/netwerk reali u l-kont tal-fornitur. Nuqqas ta’ duplikat magħruf ma jipprovax li ma hemmx duplikat fit-tema/GTM/parti terza.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Iċċekkja l-aġġornamenti",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Iċċekkja l-metadata tal-aħħar rilaxx stabbli ta’ GitHub. Ma jniżżilx jew jinstalla kodiċi. Il-verżjoni installata, l-aħħar verżjoni u l-ħin tal-kontroll UTC huma valuri differenti; mhux disponibbli ma jfissirx aġġornat. Installa biss iż-ZIP tal-installazzjoni tar-rilaxx bis-SHA256 tiegħu.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sib l-istess tab u isem tas-setting bħal fil-formola tal-konfigurazzjoni. Kull entrata tispjega l-effett, x’għandek iddaħħal u l-għażliet disponibbli. Ibdel is-settings għal ħanut wieħed, imbagħad uża l-buttuna Issejvja ta’ dik it-taqsima.",
+      "default": "Valur predefinit",
+      "expected": "X'għandek iddaħħal / tagħżel",
+      "choices": "Għażliet disponibbli",
+      "on": "Mixgħul",
+      "off": "Mitfi",
+      "empty": "Vojt",
+      "action": "Azzjoni; ebda valur maħżun",
+      "dynamic": "Skont il-ħanut / il-lingwa magħżula"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

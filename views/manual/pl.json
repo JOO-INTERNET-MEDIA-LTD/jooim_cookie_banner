@@ -80,5 +80,1474 @@
       "title": "Autor i wsparcie",
       "text": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Ustawienia",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Wysyłaj sygnały Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Włączone: natywny baner publikuje domyślne ustawienia i aktualizacje zgody Google. Wyłączone: polecenia musi obsługiwać inna świadomie skonfigurowana integracja. Utrzymuj tylko jednego właściciela; wyłączenie nie daje Google zgody ani nie wyłącza decyzji kategorii banera.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Ukrywanie danych reklamowych",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Włączone: żądaj od Google redagowania danych reklamowych, gdy zapis reklamowy jest zabroniony. Zalecane ustawienie domyślne. Wyłączone: dodatkowa flaga Google nie jest żądana. Nie zastępuje zgody ani nie usuwa już wysłanych danych.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Przekazywanie danych przez URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Włączone: zezwól Google URL passthrough na przekazywanie informacji atrybucji przez linki zgodnie z jego zasadami. Wyłączone: nie żądaj tego działania. Pozostaw wyłączone, chyba że rozumiesz skutki dla adresów URL i prywatności oraz potrzebujesz tego w konfiguracji Google.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Źródło zgody",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatycznie (natywny Joobox lub zweryfikowany Cookiebot)",
+                "meaning": "auto",
+                "text": "Najpierw użyj istniejącego natywnego API JOObox, a w przeciwnym razie jednoznacznie wykrytego Cookiebot. Wybierz dla standardowej zintegrowanej konfiguracji; nie instaluje żadnego menedżera zgód.",
+                "text_language": "pl"
+              },
+              {
+                "value": "joobox",
+                "label": "Zgoda na pliki cookie RODO i Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Wymagaj banera cookie JOObox i jego rzeczywistej decyzji o zgodzie. Wybierz, gdy ten baner zarządza zgodą; jeśli jego API jest niedostępne, opcjonalne śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Użyj osobno zainstalowanego Cookiebot i jego wyraźnych decyzji dotyczących kategorii. JOObox nie wyświetla drugiego natywnego banera ani nie przejmuje poleceń zgody Google należących do Cookiebot. Skonfiguruj i przetestuj Cookiebot osobno.",
+                "text_language": "pl"
+              },
+              {
+                "value": "custom",
+                "label": "Własny adapter CMP",
+                "meaning": "custom",
+                "text": "Używaj innej CMP tylko przez celowo wdrożony adapter publikujący zweryfikowane decyzje. To rozwiązanie dla integratora, a nie automatyczne wykrywanie dowolnej wtyczki cookie. Bez adaptera publikującego decyzje śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz menedżera zgód faktycznie używanego w sklepie i to samo źródło w współpracujących modułach. Brak lub konflikt źródła blokuje opcjonalne śledzenie; nie wybieraj innego źródła tylko po to, by wymusić pomiar.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Tryb Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Podstawowy (zalecany)",
+                "meaning": "basic",
+                "text": "Blokuj współpracujący pomiar Google do udzielenia odpowiedniej zgody. Zalecany punkt wyjścia, gdy nie chcesz opcjonalnego pomiaru Google przed zgodą.",
+                "text_language": "pl"
+              },
+              {
+                "value": "advanced",
+                "label": "Zaawansowany (pomiar bez plików cookie)",
+                "meaning": "advanced",
+                "text": "Zezwól na ograniczone żądania Google bez plików cookie przed opcjonalną zgodą. Wymagane są dodatkowe potwierdzenie i dokładna informacja dla odwiedzającego. Nie oznacza to braku żądań sieciowych przed zgodą.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz, co współpracujące tagi Google mogą robić przed opcjonalną zgodą. Nie jest to przełącznik udzielający zgody analitycznej lub marketingowej za odwiedzającego. Heureka i Meta nadal wymagają zgód na własne kategorie.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Adres HTTPS polityki plików cookie",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Wpisz pełny adres HTTPS polityki cookie sklepu, np. https://example.org/cookies. Baner do niej odsyła; to pole nie tworzy polityki. Opisz faktycznych dostawców, cele i przechowywanie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Wersja polityki",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Wpisz dodatnią liczbę całkowitą. Zwiększ ją po zmianie dostawców lub celów, aby stare zapisane decyzje zostały odrzucone przy kolejnych wczytaniach i odwiedzający dokonali nowego wyboru. Kosmetyczne zmiany kolorów same nie wymagają nowej rewizji.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Opcjonalny identyfikator kontenera GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Opcjonalnie wpisz identyfikator kontenera GTM-, a nie identyfikator pomiaru G-. Pozostaw puste dla bezpośredniej integracji tagu Google. Natywny szablon zgody i tagi skonfiguruj w GTM osobno; nie ładuj tego samego kontenera ponownie w motywie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Oczekiwanie na zgodę (milisekundy, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Wpisz 0–2000 milisekund; domyślnie 500. Google może krótko poczekać na przywrócenie zgody przed pomiarem. Nie opóźnia to banera ani nie czeka bez końca na wybór odwiedzającego. Zachowaj domyślne ustawienie, chyba że testy uzasadniają zmianę.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Zezwalam na pomiar Google bez plików cookie przed opcjonalną zgodą w trybie zaawansowanym.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Zaznacz dopiero po świadomym wybraniu trybu Zaawansowanego i zapoznaniu się z jego skutkami. Bez potwierdzenia moduł odrzuca zapis tego trybu. To potwierdzenie administratora, a nie zgoda odwiedzającego.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Cele, dostawcy, nazwy plików cookie i okresy przechowywania",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Dla każdego języka sklepu opisz rzeczywiste cele, dostawców, nazwy cookie i pamięci oraz okresy przechowywania. Używaj czytelnego zwykłego tekstu, a nie kodu śledzącego. Brakującą treść zastępuje język domyślny sklepu; dbaj o dokładność wszystkich potrzebnych tłumaczeń.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Teksty sklepu",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Język",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Wybierz zainstalowany język sklepu do edycji. Zapis formularza zmienia teksty witryny tylko w tym języku; sam wybór języka nie tłumaczy tekstów automatycznie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Nagłówek",
+            "type": "text",
+            "default": "Twój wybór plików cookie",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Komunikat o zgodzie",
+            "type": "textarea",
+            "default": "Niezbędna pamięć umożliwia działanie sklepu. Opcjonalna pozostaje wyłączona do czasu wyboru. Cele i dostawców opisano w polityce cookies. Możesz odmówić, zmienić lub wycofać zgodę w dowolnym momencie w stopce.",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Przycisk: Akceptuj wszystkie",
+            "type": "text",
+            "default": "Akceptuj wszystkie",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Przycisk: Odrzuć opcjonalne",
+            "type": "text",
+            "default": "Odrzuć opcjonalne",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Przycisk: Zapisz wybór",
+            "type": "text",
+            "default": "Zapisz wybór",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Przycisk: Ustawienia plików cookie",
+            "type": "text",
+            "default": "Ustawienia plików cookie",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Przycisk: Wycofaj zgodę",
+            "type": "text",
+            "default": "Wycofaj zgodę",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategoria: Niezbędne — zawsze aktywne",
+            "type": "text",
+            "default": "Niezbędne — zawsze aktywne",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategoria: Preferencje",
+            "type": "text",
+            "default": "Preferencje",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategoria: Analityka",
+            "type": "text",
+            "default": "Analityka",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategoria: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Polityka cookies i dostawcy",
+            "type": "text",
+            "default": "Polityka cookies i dostawcy",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Przycisk: Zamknij bez zapisywania",
+            "type": "text",
+            "default": "Zamknij bez zapisywania",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Tekst autorstwa w stopce",
+            "type": "text",
+            "default": "Moduł PrestaShop od",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategoria: Przesyłanie danych użytkownika do Google w celach reklamowych",
+            "type": "text",
+            "default": "Przesyłanie danych użytkownika do Google w celach reklamowych",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategoria: Spersonalizowane reklamy Google",
+            "type": "text",
+            "default": "Spersonalizowane reklamy Google",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Informacja o trybie zaawansowanym",
+            "type": "textarea",
+            "default": "Google może prowadzić ograniczone pomiary bez plików cookie przed wyborem. Opcjonalne pliki cookie pozostają wyłączone do czasu zgody.",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Komunikat błędu rejestracji",
+            "type": "textarea",
+            "default": "Twój wybór zapisano w tej przeglądarce, ale nie udało się wysłać zapisu zgody.",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Przycisk ponownej rejestracji",
+            "type": "text",
+            "default": "Ponów zapis",
+            "meaning": "text",
+            "text": "Edytuj tekst tej etykiety lub komunikatu. Krótka etykieta przycisku powinna jasno opisywać działanie; dłuższy zwykły tekst stosuj do wyjaśnień. Puste pole używa dołączonych tekstów domyślnych języka. Zmiana treści nie zmienia logiki zgody; wymagany link joobox.eu pozostaje.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Przywróć teksty domyślne",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Przywróć dołączone teksty wybranego sklepu i języka, usuwając własne nadpisania. Inne języki i ustawienia Google pozostają bez zmian. Zapis lub przywrócenie nie zwiększa automatycznie rewizji polityki.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Wygląd",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Schemat kolorów",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Jasny",
+                "meaning": "light",
+                "text": "Zacznij od jasnych teł i ciemnego tekstu.",
+                "text_language": "pl"
+              },
+              {
+                "value": "dark",
+                "label": "Ciemny",
+                "meaning": "dark",
+                "text": "Zacznij od ciemnych teł i jasnego tekstu.",
+                "text_language": "pl"
+              },
+              {
+                "value": "custom",
+                "label": "Własny",
+                "meaning": "custom_palette",
+                "text": "Użyj własnych kolorów; sprawdź kontrast w stanie zwykłym, po najechaniu i przy fokusie klawiatury.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz początkową paletę kolorów. Jasna lub Ciemna wczytuje jej kolory do edytora; Własna zachowuje indywidualne kolory. Sprawdź podgląd i zapisz wygląd, aby zastosować zmiany. Paleta nie zmienia wymaganych zgód.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Pozycja banera",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Na dole",
+                "meaning": "bottom",
+                "text": "Umieść baner u dołu.",
+                "text_language": "pl"
+              },
+              {
+                "value": "top",
+                "label": "Na górze",
+                "meaning": "top",
+                "text": "Umieść baner u góry.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz położenie banera u góry lub u dołu obszaru widoku. Zmienia to tylko pozycję; sprawdź, czy nie zasłania nawigacji lub elementów zakupu.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Układ banera",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Pełna szerokość",
+                "meaning": "bar",
+                "text": "Użyj banera na całą dostępną szerokość.",
+                "text_language": "pl"
+              },
+              {
+                "value": "card",
+                "label": "Karta",
+                "meaning": "card",
+                "text": "Użyj zwartej pływającej karty.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz pasek na całą szerokość lub mniejszą kartę. Zmienia to kształt banera, a nie dostępne zgody. Przetestuj długie tłumaczenia na telefonie.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Odstępy",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standardowe",
+                "meaning": "standard",
+                "text": "Użyj zwykłych odstępów.",
+                "text_language": "pl"
+              },
+              {
+                "value": "compact",
+                "label": "Zwarte",
+                "meaning": "compact",
+                "text": "Użyj mniejszych odstępów.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz standardowe odstępy dla czytelności lub zwarte dla mniejszego banera. Tekst i elementy sterujące powinny pozostać wygodne do czytania i obsługi.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Układ przycisków",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zawijaj",
+                "meaning": "wrap",
+                "text": "Umieść przyciski obok siebie, jeśli jest miejsce, z przenoszeniem do następnego wiersza w razie potrzeby.",
+                "text_language": "pl"
+              },
+              {
+                "value": "stack",
+                "label": "Pionowo",
+                "meaning": "stack",
+                "text": "Umieść przyciski jeden pod drugim. Często poprawia to czytelność na telefonie.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz układ przycisków działań. Przyciski mobilne to osobny wybór dla wąskich ekranów. Akceptacja i odrzucenie powinny być równie łatwe do znalezienia.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Przyciski na telefonie",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zawijaj",
+                "meaning": "wrap",
+                "text": "Umieść przyciski obok siebie, jeśli jest miejsce, z przenoszeniem do następnego wiersza w razie potrzeby.",
+                "text_language": "pl"
+              },
+              {
+                "value": "stack",
+                "label": "Pionowo",
+                "meaning": "stack",
+                "text": "Umieść przyciski jeden pod drugim. Często poprawia to czytelność na telefonie.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz układ przycisków działań. Przyciski mobilne to osobny wybór dla wąskich ekranów. Akceptacja i odrzucenie powinny być równie łatwe do znalezienia.",
+            "text_language": "pl"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Promień obramowania",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Ustaw zaokrąglenie narożników w pikselach. 0 oznacza proste narożniki; większe wartości mocniej je zaokrąglają. To wyłącznie ustawienie wyglądu.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Promień przycisków",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Ustaw zaokrąglenie narożników w pikselach. 0 oznacza proste narożniki; większe wartości mocniej je zaokrąglają. To wyłącznie ustawienie wyglądu.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Grubość obramowania",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Ustaw grubość widocznej ramki w pikselach. 0 ukrywa ramkę, ale nie usuwa wskaźników fokusu klawiatury.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Krycie nakładki",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Ustaw w procentach przyciemnienie nakładki strony za oknem preferencji. Wyższe wartości mocniej zasłaniają stronę; nie pogarszaj czytelności tekstu okna.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Baner — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Baner — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Baner — Tekst pomocniczy",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Baner — Nagłówek",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Baner — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Okno ustawień — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Okno ustawień — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Okno ustawień — Tekst pomocniczy",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Okno ustawień — Nagłówek",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Okno ustawień — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Okno ustawień — Nakładka",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Okno ustawień — Nagłówki kategorii",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Linki i elementy sterujące — Linki",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Linki i elementy sterujące — Najechanie na link",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Linki i elementy sterujące — Fokus linku",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Linki i elementy sterujące — Aktywny element",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Linki i elementy sterujące — Nieaktywny element",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Linki i elementy sterujące — Ramka elementu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Linki i elementy sterujące — Fokus elementu",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Linki i elementy sterujące — Wyłączony element",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Akceptuj wszystkie — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Akceptuj wszystkie — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Akceptuj wszystkie — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Akceptuj wszystkie — Tło po najechaniu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Akceptuj wszystkie — Tekst po najechaniu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Akceptuj wszystkie — Obramowanie po najechaniu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Akceptuj wszystkie — Fokus klawiatury",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Odrzuć opcjonalne — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Odrzuć opcjonalne — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Odrzuć opcjonalne — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Odrzuć opcjonalne — Tło po najechaniu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Odrzuć opcjonalne — Tekst po najechaniu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Odrzuć opcjonalne — Obramowanie po najechaniu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Odrzuć opcjonalne — Fokus klawiatury",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Zapisz wybór — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Zapisz wybór — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Zapisz wybór — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Zapisz wybór — Tło po najechaniu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Zapisz wybór — Tekst po najechaniu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Zapisz wybór — Obramowanie po najechaniu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Zapisz wybór — Fokus klawiatury",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Ustawienia plików cookie — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Ustawienia plików cookie — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Ustawienia plików cookie — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Ustawienia plików cookie — Tło po najechaniu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Ustawienia plików cookie — Tekst po najechaniu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Ustawienia plików cookie — Obramowanie po najechaniu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Ustawienia plików cookie — Fokus klawiatury",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Zamknij bez zapisywania — Tło",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Zamknij bez zapisywania — Tekst główny",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Zamknij bez zapisywania — Obramowanie",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Zamknij bez zapisywania — Tło po najechaniu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Zamknij bez zapisywania — Tekst po najechaniu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Zamknij bez zapisywania — Obramowanie po najechaniu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Zamknij bez zapisywania — Fokus klawiatury",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wybierz kolor lub wpisz #RRGGBB, np. #123047, dla danego elementu i stanu. Tło/tekst/ramka dotyczą tych powierzchni; Najechanie działa pod wskaźnikiem; Fokus oznacza nawigację klawiaturą. Sprawdź wszystkie stany i czytelność tekstu; ostrzeżenie jest wskazówką, a nie automatyczną korektą.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Przywróć kolor",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Przywróć ten pojedynczy kolor do bieżącego wzorca w edytorze. Zapisz wygląd, aby opublikować zmienione kolory.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Przywróć domyślny wygląd",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Po potwierdzeniu przywróć domyślne wszystkie ustawienia wyglądu tego sklepu. Zastępuje to własne kolory i geometrię, ale nie zapisy zgód, ustawienia polityki ani teksty witryny.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Rozmiar podglądu",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "komputer",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              },
+              {
+                "value": "mobile",
+                "label": "telefon",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+            "text_language": "pl"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Element podglądu",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "baner",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              },
+              {
+                "value": "dialog",
+                "label": "okno dialogowe",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+            "text_language": "pl"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stan podglądu",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "zwykły",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              },
+              {
+                "value": "hover",
+                "label": "najechanie",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Elementy podglądu jedynie symulują rozmiar, komponent lub stan w edytorze. Nie zapisują preferencji ani nie wysyłają śledzenia. Użyj Pulpit/Telefon, Baner/Okno i Zwykły/Najechanie/Fokus klawiatury, aby sprawdzić każdy widok.",
+            "text_language": "pl"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Zgoda",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Rejestruj decyzje dotyczące zgody",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Włączone: zapisuj nowe wyraźne decyzje z natywnego banera dla wybranego sklepu. Zapisz raz, aby zainicjować dziennik. Wyłączone: zatrzymaj nowe zapisy, zachowując niewygasłe rekordy. Wcześniejszych decyzji nie można odtworzyć. Referencja przeglądarki nie jest zweryfikowaną tożsamością osoby; odinstalowanie usuwa dziennik.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Okres przechowywania w dniach",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Wpisz 30–730 dni; domyślnie 180. Starsze dowody są usuwane podczas działania modułu, a nie według gwarantowanego harmonogramu w tle. Dobierz okres do udokumentowanej polityki przechowywania sklepu i osobno zabezpiecz eksporty.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Od (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wybierz pierwszą i ostatnią datę UTC do uwzględnienia. Przedział obejmuje oba końce i może liczyć najwyżej 367 dni kalendarzowych. Przy dużym eksporcie użyj krótszego przedziału.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Do (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wybierz pierwszą i ostatnią datę UTC do uwzględnienia. Przedział obejmuje oba końce i może liczyć najwyżej 367 dni kalendarzowych. Przy dużym eksporcie użyj krótszego przedziału.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Pobierz CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Pobierz rekordy tylko dla wybranego sklepu i przedziału dat. CSV zawiera referencje przeglądarek, identyfikator klienta w chwili otrzymania, jeśli dotyczy, decyzje i migawki polityki; traktuj go jako dane osobowe. Pobieranie nie usuwa rekordów. Decyzje zewnętrznych CMP nie są tu zapisywane.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Lista modułów",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategoria",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nieprzypisany",
+                "meaning": "unassigned",
+                "text": "Brak przypisanej kategorii; pomocnik kategorii nie uruchamia nieznanej lub nieprzypisanej opcjonalnej integracji.",
+                "text_language": "pl"
+              },
+              {
+                "value": "necessary",
+                "label": "Niezbędne — zawsze aktywne",
+                "meaning": "necessary",
+                "text": "Zawsze aktywne przez pomocnika. Używaj wyłącznie dla ściśle niezbędnych funkcji sklepu, nigdy do omijania zgody na opcjonalną analitykę. Sam baner pozostaje Niezbędny.",
+                "text_language": "pl"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferencje",
+                "meaning": "preferences",
+                "text": "Uruchom podłączoną integrację dopiero po udzieleniu zgody na kategorię Preferencje.",
+                "text_language": "pl"
+              },
+              {
+                "value": "analytics",
+                "label": "Analityka",
+                "meaning": "analytics",
+                "text": "Uruchom podłączoną integrację dopiero po zgodzie analitycznej. Nie udziela to zgody marketingowej.",
+                "text_language": "pl"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Uruchom podłączoną integrację dopiero po zgodzie marketingowej. Google ad_user_data i ad_personalization pozostają osobnymi wyborami odwiedzającego.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz kategorię modułu, a następnie zapisz Listę modułów. Przypisanie steruje integracjami podłączonymi do API zgody, a nie dowolnymi hookami modułów. Zmiany zwiększają rewizję polityki i wymagają nowych wyborów. GA4/Heureka nadal wymagają analityki, a Meta marketingu nawet po zmianie przypisania.",
+            "text_language": "pl"
+          },
+          {
+            "name": "@module_board",
+            "label": "Lista modułów",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Wyszukaj moduł po nazwie lub identyfikatorze, wybierz kartę i opcję Przypisz tutaj obok kategorii. Usuń/Powrót do listy usuwa przypisanie; Zapisz stosuje zmiany. Samo wyszukiwanie i przesuwanie kart niczego nie zapisuje.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacje",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Zapisz",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Zapisz stosuje bieżący formularz do wybranego sklepu; sama zmiana przełącznika lub listy nie zapisuje danych. W GA4 zapis obejmuje razem Pomiar, Zamówienia i Zaawansowane; oddzielne formularze banera zapisuje się niezależnie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostyka",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostyka opisuje zapisaną konfigurację i rozpoznane nazwy zduplikowanych modułów, a nie zgodę aktualnego odwiedzającego lub dowód dostarczenia. Sprawdź rzeczywistą witrynę, sieć i konto dostawcy. Brak rozpoznanego duplikatu nie dowodzi braku duplikatu w motywie, GTM lub innej integracji.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sprawdzanie aktualizacji",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Sprawdź metadane najnowszego stabilnego wydania GitHub. Nie pobiera ani nie instaluje kodu. Wersja zainstalowana, najnowsza wersja i czas sprawdzenia UTC to różne wartości; niedostępność nie oznacza aktualności. Instaluj wyłącznie instalacyjny plik ZIP wydania z jego SHA256.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Znajdź tę samą kartę i nazwę ustawienia co w formularzu konfiguracji. Każdy wpis wyjaśnia działanie, wymaganą wartość i dostępne opcje. Zmień ustawienia jednego sklepu, a następnie użyj przycisku Zapisz w danej sekcji.",
+      "default": "Wartość domyślna",
+      "expected": "Co wpisać / wybrać",
+      "choices": "Dostępne opcje",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "empty": "Puste",
+      "action": "Działanie; bez zapisywanej wartości",
+      "dynamic": "Zależnie od sklepu / wybranego języka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

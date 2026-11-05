@@ -80,5 +80,1474 @@
       "title": "Szerző és támogatás",
       "text": "Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Beállítások",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Google Consent Mode v2 jelek közzététele",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Be: a natív szalag közzéteszi a Google-hozzájárulás alapértékeit és frissítéseit. Ki: ezeket a parancsokat más, tudatosan konfigurált integrációnak kell kezelnie. Egyetlen gazdája legyen; a kikapcsolás nem ad engedélyt a Google-nek és nem tiltja le a szalag kategóriadöntéseit.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Hirdetési adatok kitakarása",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Be: kérje a Google hirdetési adatainak kitakarását, amíg a hirdetési tárolás tiltott. Ajánlott alapérték. Ki: ez a kiegészítő Google-jelző nem kerül kérésre. Nem helyettesíti a hozzájárulást és nem törli a már elküldött adatokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Adatátadás URL-en keresztül",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Be: engedélyezze, hogy a Google URL passthrough a szabályai szerint attribúciós adatokat továbbítson hivatkozásokon át. Ki: ne kérje ezt a működést. Hagyja kikapcsolva, ha nem érti az URL- és adatvédelmi következményeket, vagy nincs rá szükség a Google-beállításokhoz.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Hozzájárulás forrása",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatikus (natív Joobox vagy ellenőrzött Cookiebot)",
+                "meaning": "auto",
+                "text": "Először a meglévő natív JOObox API-t használja, egyébként az egyértelműen észlelt Cookiebotot. A szokásos integrált beállításhoz válassza; egyik hozzájárulás-kezelőt sem telepíti.",
+                "text_language": "hu"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-sütihozzájárulás és Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Követelje meg a JOObox sütiszalagot és annak tényleges hozzájárulási döntését. Akkor válassza, ha ez a szalag kezeli a hozzájárulást; elérhetetlen API esetén az opcionális követés blokkolva marad.",
+                "text_language": "hu"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Használja a külön telepített Cookiebotot és annak kifejezett kategóriadöntéseit. A JOObox nem jelenít meg második natív szalagot és nem veszi át a Cookiebot Google-hozzájárulási parancsait. A Cookiebotot külön konfigurálja és tesztelje.",
+                "text_language": "hu"
+              },
+              {
+                "value": "custom",
+                "label": "Egyéni CMP-adapter",
+                "meaning": "custom",
+                "text": "Más CMP-t csak szándékosan megvalósított, ellenőrzött döntéseket közzétevő adapteren keresztül használjon. Ez integrátori feladat, nem bármely sütibővítmény automatikus észlelése. Döntéseket közzétevő adapter nélkül a követés blokkolva marad.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki az üzletben ténylegesen használt hozzájárulás-kezelőt, és az együttműködő modulokban is ugyanezt a forrást. A hiányzó vagy ütköző forrás blokkolja az opcionális követést; ne válasszon más forrást pusztán a mérés kikényszerítéséhez.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-mód",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Alap (ajánlott)",
+                "meaning": "basic",
+                "text": "Tartsa blokkolva a részt vevő Google-mérést a megfelelő engedélyig. Ajánlott kiindulópont, ha a hozzájárulás előtt nem kíván opcionális Google-mérést.",
+                "text_language": "hu"
+              },
+              {
+                "value": "advanced",
+                "label": "Speciális (süti nélküli mérés)",
+                "meaning": "advanced",
+                "text": "Engedélyezzen korlátozott, süti nélküli Google-kéréseket az opcionális hozzájárulás előtt. További megerősítés és pontos látogatói tájékoztatás szükséges. Ez nem egyenértékű a hozzájárulás előtti hálózati kérések hiányával.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki, mit tehetnek a részt vevő Google-címkék az opcionális hozzájárulás előtt. Ez nem a látogató helyett analitikai vagy marketinghozzájárulást adó kapcsoló. A Heureka és a Meta továbbra is saját kategóriaengedélyt igényel.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Sütiszabályzat HTTPS-címe",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Adja meg az üzlet sütiszabályzatának teljes HTTPS URL-jét, például https://example.org/cookies. A szalag erre hivatkozik; a mező nem írja meg a szabályzatot. Mutassa be a tényleges szolgáltatókat, célokat és tárolást.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Szabályzat verziója",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Adjon meg pozitív egész számot. Szolgáltatók vagy célok változásakor növelje, hogy a régebbi mentett döntések későbbi oldalbetöltéskor érvénytelenek legyenek, és a látogatók újra válasszanak. A puszta színmódosítás nem igényel új verziót.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Opcionális GTM-tárolóazonosító",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Opcionális: a GTM- tárolóazonosítót adja meg, ne G- mérési azonosítót. Közvetlen Google-címke-integrációhoz hagyja üresen. A natív hozzájárulási sablont és a címkéket külön konfigurálja a GTM-ben; ugyanazt a tárolót ne töltse be újra a témában.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Várakozás a hozzájárulásra (ezredmásodperc, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Adjon meg 0–2000 ezredmásodpercet; az alapérték 500. A Google röviden várhat a visszaállított hozzájárulásra a mérés előtt. Ez nem késlelteti a szalagot, és nem vár korlátlan ideig a választásra. Tartsa meg az alapértéket, ha a tesztelés nem indokol mást.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Engedélyezem a Google süti nélküli mérését az opcionális hozzájárulás előtt speciális módban.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Csak a Speciális mód tudatos kiválasztása és hatásának ellenőrzése után jelölje be. Megerősítés nélkül a modul elutasítja a Speciális mód mentését. Ez adminisztrátori tudomásulvétel, nem látogatói hozzájárulás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Célok, szolgáltatók, sütinevek és megőrzési idők",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Az üzlet minden nyelvén írja le a tényleges célokat, szolgáltatókat, süti-/tárolóneveket és élettartamokat. Olvasható egyszerű szöveget használjon, ne követőkódot. A hiányzó tartalom helyett az alapértelmezett nyelv jelenik meg; minden szükséges fordítás legyen pontos.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Áruházi szövegek",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Nyelv",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Válassza ki a szerkesztendő telepített üzletnyelvet. Az űrlap mentése csak ezen nyelv kirakati szövegeit módosítja; a nyelvválasztás nem fordít automatikusan.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Címsor",
+            "type": "text",
+            "default": "Sütibeállítások",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Hozzájárulási üzenet",
+            "type": "textarea",
+            "default": "A szükséges tárolás biztosítja az áruház működését. Az opcionális tárolás a választásig kikapcsolva marad. A célok és szolgáltatók a sütiszabályzatban találhatók. A hozzájárulás bármikor elutasítható, módosítható vagy visszavonható a láblécben.",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Gomb: Összes elfogadása",
+            "type": "text",
+            "default": "Összes elfogadása",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Gomb: Opcionálisak elutasítása",
+            "type": "text",
+            "default": "Opcionálisak elutasítása",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Gomb: Választások mentése",
+            "type": "text",
+            "default": "Választások mentése",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Gomb: Sütibeállítások",
+            "type": "text",
+            "default": "Sütibeállítások",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Gomb: Hozzájárulás visszavonása",
+            "type": "text",
+            "default": "Hozzájárulás visszavonása",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategória: Szükséges — mindig aktív",
+            "type": "text",
+            "default": "Szükséges — mindig aktív",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategória: Beállítások",
+            "type": "text",
+            "default": "Beállítások",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategória: Analitika",
+            "type": "text",
+            "default": "Analitika",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategória: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Hivatkozás: Sütiszabályzat és szolgáltatók",
+            "type": "text",
+            "default": "Sütiszabályzat és szolgáltatók",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Gomb: Bezárás mentés nélkül",
+            "type": "text",
+            "default": "Bezárás mentés nélkül",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Lábléc szerzői szövege",
+            "type": "text",
+            "default": "PrestaShop-modul készítője",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategória: Felhasználói adatok küldése a Google-nak hirdetéshez",
+            "type": "text",
+            "default": "Felhasználói adatok küldése a Google-nak hirdetéshez",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategória: Személyre szabott Google-hirdetések",
+            "type": "text",
+            "default": "Személyre szabott Google-hirdetések",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Speciális mód értesítése",
+            "type": "textarea",
+            "default": "A Google korlátozott mérést végezhet sütik nélkül a választás előtt. Az opcionális sütik a hozzájárulásig kikapcsolva maradnak.",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Rögzítési hibaüzenet",
+            "type": "textarea",
+            "default": "A választása mentve van ebben a böngészőben, de a hozzájárulás bejegyzését nem sikerült elküldeni.",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Rögzítés ismétlése gomb",
+            "type": "text",
+            "default": "Rögzítés újrapróbálása",
+            "meaning": "text",
+            "text": "Szerkessze az adott címke vagy üzenet szövegét. A rövid gombfelirat világosan írja le a műveletet; hosszabb egyszerű szöveget csak magyarázathoz használjon. Az üres mező a mellékelt nyelvi alapértékeket használja. A szöveg módosítása nem változtatja meg a hozzájárulás logikáját; a kötelező joobox.eu-hivatkozás megmarad.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Alapértelmezett szövegek visszaállítása",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Állítsa vissza a kiválasztott üzlet/nyelv mellékelt szövegeit az egyéni felülírások törlésével. Más nyelvek és Google-beállítások nem változnak. A mentés/visszaállítás nem növeli automatikusan a szabályzat verzióját.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Megjelenés",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Színséma",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Világos",
+                "meaning": "light",
+                "text": "Kezdjen világos háttérrel és sötét szöveggel.",
+                "text_language": "hu"
+              },
+              {
+                "value": "dark",
+                "label": "Sötét",
+                "meaning": "dark",
+                "text": "Kezdjen sötét háttérrel és világos szöveggel.",
+                "text_language": "hu"
+              },
+              {
+                "value": "custom",
+                "label": "Egyéni",
+                "meaning": "custom_palette",
+                "text": "Használjon saját színeket; ellenőrizze a kontrasztot normál, rámutatási és billentyűzetfókusz-állapotban.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válasszon kiinduló színpalettát. A Világos vagy Sötét betölti színeit a szerkesztőbe; az Egyéni megőrzi az egyenként kiválasztott színeket. Ellenőrizze az előnézetet, és mentse a megjelenést az alkalmazáshoz. A paletta nem módosítja a szükséges hozzájárulást.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Sáv helyzete",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Alul",
+                "meaning": "bottom",
+                "text": "Helyezze a szalagot alulra.",
+                "text_language": "hu"
+              },
+              {
+                "value": "top",
+                "label": "Felül",
+                "meaning": "top",
+                "text": "Helyezze a szalagot felülre.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki, hogy a szalag a nézet tetején vagy alján legyen. Csak a helyzet változik; ellenőrizze, nem takarja-e a navigációt vagy a pénztári vezérlőket.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Sáv elrendezése",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Teljes szélesség",
+                "meaning": "bar",
+                "text": "Használjon a rendelkezésre álló teljes szélességet kitöltő szalagot.",
+                "text_language": "hu"
+              },
+              {
+                "value": "card",
+                "label": "Kártya",
+                "meaning": "card",
+                "text": "Használjon tömör lebegő kártyát.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válasszon teljes szélességű sávot vagy kisebb kártyát. A szalag alakja változik, nem az elérhető hozzájárulási lehetőségek. Tesztelje a hosszú fordításokat mobilon.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Térköz",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Normál",
+                "meaning": "standard",
+                "text": "Használjon normál térközt.",
+                "text_language": "hu"
+              },
+              {
+                "value": "compact",
+                "label": "Tömör",
+                "meaning": "compact",
+                "text": "Használjon kisebb térközt.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válasszon normál belső térközt az olvashatósághoz vagy tömöret a kisebb szalaghoz. A szöveg és a vezérlők maradjanak kényelmesen olvashatók és használhatók.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Gombok elrendezése",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Sortörés",
+                "meaning": "wrap",
+                "text": "Helyezze a gombokat egymás mellé, ahol elférnek, szükség esetén új sorba törve.",
+                "text_language": "hu"
+              },
+              {
+                "value": "stack",
+                "label": "Egymás alatt",
+                "meaning": "stack",
+                "text": "Helyezze a gombokat egymás alá. Mobilon gyakran olvashatóbb.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki a műveletgombok elrendezését. A Mobilgombok külön beállítás keskeny képernyőkre. Az elfogadás és az elutasítás egyformán könnyen megtalálható legyen.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilgombok",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Sortörés",
+                "meaning": "wrap",
+                "text": "Helyezze a gombokat egymás mellé, ahol elférnek, szükség esetén új sorba törve.",
+                "text_language": "hu"
+              },
+              {
+                "value": "stack",
+                "label": "Egymás alatt",
+                "meaning": "stack",
+                "text": "Helyezze a gombokat egymás alá. Mobilon gyakran olvashatóbb.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki a műveletgombok elrendezését. A Mobilgombok külön beállítás keskeny képernyőkre. Az elfogadás és az elutasítás egyformán könnyen megtalálható legyen.",
+            "text_language": "hu"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Szegély sugara",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Adja meg a saroklekerekítést pixelben. A 0 szögletes sarkokat jelent; a nagyobb érték erősebb lekerekítést ad. Ez csak megjelenési beállítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Gombok sugara",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Adja meg a saroklekerekítést pixelben. A 0 szögletes sarkokat jelent; a nagyobb érték erősebb lekerekítést ad. Ez csak megjelenési beállítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Szegély vastagsága",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Adja meg a látható szegély vastagságát pixelben. A 0 elrejti a szegélyt, de nem távolítja el a billentyűzetfókusz jelzőit.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Fedőréteg átlátszatlansága",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Adja meg százalékban a beállítási párbeszédablak mögötti oldalfedés sötétségét. A nagyobb érték jobban elfedi az oldalt; ne rontsa az ablak szövegének olvashatóságát.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Sáv — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Sáv — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Sáv — Másodlagos szöveg",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Sáv — Címsor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Sáv — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Párbeszédablak — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Párbeszédablak — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Párbeszédablak — Másodlagos szöveg",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Párbeszédablak — Címsor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Párbeszédablak — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Párbeszédablak — Fedőréteg",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Párbeszédablak — Kategóriacímsorok",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Hivatkozások és vezérlők — Hivatkozások",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Hivatkozások és vezérlők — Rámutatás hivatkozásra",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Hivatkozások és vezérlők — Hivatkozás fókusza",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Hivatkozások és vezérlők — Aktív vezérlő",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Hivatkozások és vezérlők — Inaktív vezérlő",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Hivatkozások és vezérlők — Vezérlő szegélye",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Hivatkozások és vezérlők — Vezérlő fókusza",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Hivatkozások és vezérlők — Letiltott vezérlő",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Összes elfogadása — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Összes elfogadása — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Összes elfogadása — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Összes elfogadása — Háttér rámutatáskor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Összes elfogadása — Szöveg rámutatáskor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Összes elfogadása — Szegély rámutatáskor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Összes elfogadása — Billentyűzetfókusz",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Opcionálisak elutasítása — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Opcionálisak elutasítása — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Opcionálisak elutasítása — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Opcionálisak elutasítása — Háttér rámutatáskor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Opcionálisak elutasítása — Szöveg rámutatáskor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Opcionálisak elutasítása — Szegély rámutatáskor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Opcionálisak elutasítása — Billentyűzetfókusz",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Választások mentése — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Választások mentése — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Választások mentése — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Választások mentése — Háttér rámutatáskor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Választások mentése — Szöveg rámutatáskor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Választások mentése — Szegély rámutatáskor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Választások mentése — Billentyűzetfókusz",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Sütibeállítások — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Sütibeállítások — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Sütibeállítások — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Sütibeállítások — Háttér rámutatáskor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Sütibeállítások — Szöveg rámutatáskor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Sütibeállítások — Szegély rámutatáskor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Sütibeállítások — Billentyűzetfókusz",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Bezárás mentés nélkül — Háttér",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Bezárás mentés nélkül — Főszöveg",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Bezárás mentés nélkül — Szegély",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Bezárás mentés nélkül — Háttér rámutatáskor",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Bezárás mentés nélkül — Szöveg rámutatáskor",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Bezárás mentés nélkül — Szegély rámutatáskor",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Bezárás mentés nélkül — Billentyűzetfókusz",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Válasszon színt vagy adjon meg #RRGGBB értéket, például #123047, a megnevezett elemhez és állapothoz. A háttér/szöveg/szegély ezeket a felületeket érinti; a Rámutatás a mutató alatt érvényes; a Fókusz a billentyűzetes navigációt jelöli. Nézzen meg minden állapotot, és őrizze meg az olvashatóságot; a figyelmeztetés tanács, nem automatikus javítás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Szín visszaállítása",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Állítsa vissza ezt az egy színt a szerkesztő aktuális előbeállítására. A módosított színek közzétételéhez mentse a megjelenést.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Alapértelmezett megjelenés visszaállítása",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Megerősítés után állítsa vissza az üzlet összes megjelenési beállítását az alapértékekre. Ez az egyéni színeket és geometriát cseréli le, nem a hozzájárulási rekordokat, szabályzatbeállításokat vagy kirakati szövegeket.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Előnézet mérete",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "asztali",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+            "text_language": "hu"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Előnézeti elem",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "szalag",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              },
+              {
+                "value": "dialog",
+                "label": "párbeszédablak",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+            "text_language": "hu"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Előnézeti állapot",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normál",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              },
+              {
+                "value": "hover",
+                "label": "rámutatás",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              },
+              {
+                "value": "focus",
+                "label": "fókusz",
+                "meaning": "preview",
+                "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Az előnézeti vezérlők csak méretet, elemet vagy állapotot szimulálnak a szerkesztőben. Nem mentenek preferenciát és nem küldenek követést. Az Asztali/Mobil, Szalag/Ablak és Normál/Rámutatás/Billentyűzetfókusz opciókkal ellenőrizzen minden nézetet.",
+            "text_language": "hu"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Hozzájárulás",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Hozzájárulási döntések rögzítése",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Be: rögzítse a natív szalag új, kifejezett döntéseit a kijelölt üzletben. A napló inicializálásához mentsen egyszer. Ki: állítsa le az új rögzítést, de őrizze meg a le nem járt rekordokat. Korábbi döntések nem rekonstruálhatók. A böngészőhivatkozás nem igazolt személyazonosság; az eltávolítás törli a naplót.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Megőrzési napok",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Adjon meg 30–730 napot; az alapérték 180. A régi bizonyíték a modul működése közben törlődik, nem garantált háttérütemezéssel. Válasszon az üzlet dokumentált megőrzési szabályzatához illő időt, és külön védje az exportokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Ettől (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Válassza ki az első és utolsó belefoglalandó UTC-dátumot. Mindkét végpont beletartozik, és legfeljebb 367 naptári nap lehet. Nagy export esetén rövidebb időszakot használjon.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Eddig (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Válassza ki az első és utolsó belefoglalandó UTC-dátumot. Mindkét végpont beletartozik, és legfeljebb 367 naptári nap lehet. Nagy export esetén rövidebb időszakot használjon.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "CSV letöltése",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Csak a kiválasztott üzlet és dátumtartomány rekordjait töltse le. A CSV böngészőhivatkozásokat, adott esetben az átvételkori ügyfélazonosítót, döntéseket és szabályzat-pillanatképeket tartalmaz; kezelje személyes adatként. A letöltés nem törli a rekordokat. Külső CMP-döntések itt nem kerülnek rögzítésre.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modullista",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategória",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nincs hozzárendelve",
+                "meaning": "unassigned",
+                "text": "Nincs besorolt kategória; a kategóriasegéd nem indít ismeretlen vagy be nem sorolt opcionális integrációt.",
+                "text_language": "hu"
+              },
+              {
+                "value": "necessary",
+                "label": "Szükséges — mindig aktív",
+                "meaning": "necessary",
+                "text": "A segéden keresztül mindig aktív. Csak szigorúan szükséges üzleti funkcióhoz használja, soha ne az opcionális analitikai hozzájárulás megkerülésére. Maga a szalag Szükséges marad.",
+                "text_language": "hu"
+              },
+              {
+                "value": "preferences",
+                "label": "Beállítások",
+                "meaning": "preferences",
+                "text": "Csak a Beállítások kategória engedélyezése után indítsa el a kapcsolt integrációt.",
+                "text_language": "hu"
+              },
+              {
+                "value": "analytics",
+                "label": "Analitika",
+                "meaning": "analytics",
+                "text": "Csak analitikai hozzájárulás után indítsa el a kapcsolt integrációt. Ez nem ad marketingengedélyt.",
+                "text_language": "hu"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Csak marketinghozzájárulás után indítsa el a kapcsolt integrációt. A Google ad_user_data és ad_personalization továbbra is külön látogatói választás.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válasszon kategóriát a modulhoz, majd mentse a Modullistát. A besorolás a hozzájárulási API-hoz kapcsolt integrációkat vezérli, nem tetszőleges modulhorgokat. A módosítások növelik a szabályzat verzióját és új választásokat igényelnek. A GA4/Heureka analitikai, a Meta marketingkövetelménye új besorolás után is megmarad.",
+            "text_language": "hu"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modullista",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Keressen modulnév vagy azonosító szerint, válassza ki a kártyát, majd a kategória melletti Hozzárendelés ide lehetőséget. Az Eltávolítás/Vissza a listához megszünteti a besorolást; a Mentés alkalmazza a változásokat. A keresés és a kártyamozgatás önmagában semmit nem ment.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Műveletek",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Mentés",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "A Mentés az aktuális űrlapot alkalmazza a kiválasztott üzletre; egy kapcsoló vagy lista módosítása önmagában nem ment. A GA4-ben a Mérés, Rendelések és Speciális együtt mentődik; a szalag külön űrlapjai egymástól függetlenül mentődnek.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosztika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "A diagnosztika mentett konfigurációt és felismert ismétlődő modulneveket ír le, nem egy aktuális látogató hozzájárulását vagy kézbesítési bizonyítékot. Ellenőrizze a tényleges kirakatot/hálózatot és a szolgáltató fiókját. A felismert ismétlődés hiánya nem bizonyítja, hogy a témában/GTM-ben/külső integrációban nincs ismétlődés.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Frissítések ellenőrzése",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Ellenőrizze a legújabb stabil GitHub-kiadás metaadatait. Nem tölt le és nem telepít kódot. A telepített verzió, a legújabb verzió és az ellenőrzés UTC-időpontja külön értékek; az elérhetetlenség nem jelent naprakészséget. Csak a kiadás telepítési ZIP-jét telepítse a hozzá tartozó SHA256-tal.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Keresse meg a konfigurációs űrlappal azonos lapot és beállításnevet. Minden bejegyzés ismerteti a hatást, a megadandó értéket és a lehetőségeket. Egy üzlet beállításait módosítsa, majd használja az adott rész Mentés gombját.",
+      "default": "Alapértelmezett érték",
+      "expected": "Mit kell megadni / kiválasztani",
+      "choices": "Elérhető lehetőségek",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "empty": "Üres",
+      "action": "Művelet; nincs mentett érték",
+      "dynamic": "Az áruháztól / a kiválasztott nyelvtől függ"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

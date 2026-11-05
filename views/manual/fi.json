@@ -80,5 +80,1474 @@
       "title": "Tekijä ja tuki",
       "text": "Ilmainen GitHub-moduuli ei sisällä henkilökohtaista teknistä tukea. Asennus, asetukset, tuotantotestaus, päivitykset ja vianmääritys ovat maksullisia Joobox PrestaShop Cloud-palveluja tai sovitaan JOO INTERNET MEDIA LTD:n kanssa."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Asetukset",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Julkaise Google Consent Mode v2 -signaalit",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Päällä: natiivi banneri julkaisee Googlen suostumusten oletukset ja päivitykset. Pois: toisen tarkoituksella määritetyn integraation on omistettava nämä komennot. Pidä vain yksi omistaja; poiskytkentä ei anna Googlelle lupaa eikä poista bannerin luokkapäätöksiä käytöstä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Mainostietojen peittäminen",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Päällä: pyydä Googlea peittämään mainostiedot, kun mainostallennus on kielletty. Suositeltu oletus. Pois: tätä ylimääräistä Google-lippua ei pyydetä. Se ei korvaa suostumusta eikä poista jo lähetettyjä tietoja.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Tietojen välitys URL-osoitteessa",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Päällä: salli Google URL passthrough -toiminnon välittää attribuutiotietoja linkkien kautta sääntöjensä mukaisesti. Pois: älä pyydä tätä toimintaa. Pidä poissa, ellet ymmärrä URL- ja yksityisyysvaikutuksia ja tarvitse sitä Google-määrityksiisi.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Suostumuksen lähde",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaattinen (natiivi Joobox tai tarkistettu Cookiebot)",
+                "meaning": "auto",
+                "text": "Käytä ensin olemassa olevaa natiivia JOObox-rajapintaa, muuten yksiselitteisesti tunnistettua Cookiebotia. Valitse tavalliseen integroituun kokoonpanoon; kumpaakaan suostumustenhallintaa ei asenneta.",
+                "text_language": "fi"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-evästesuostumus ja Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Edellytä JOOboxin evästebanneria ja sen todellista suostumuspäätöstä. Valitse, kun tämä banneri hallitsee suostumusta; jos rajapinta ei ole käytettävissä, valinnainen seuranta pysyy estettynä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Käytä erikseen asennettua Cookiebotia ja sen nimenomaisia luokkapäätöksiä. JOObox ei näytä toista natiivia banneria eikä ota haltuun Cookiebotin Google-suostumuskomentoja. Määritä ja testaa Cookiebot erikseen.",
+                "text_language": "fi"
+              },
+              {
+                "value": "custom",
+                "label": "Mukautettu CMP-sovitin",
+                "meaning": "custom",
+                "text": "Käytä muuta CMP:tä vain tarkoituksella toteutetun sovittimen kautta, joka julkaisee varmennetut päätökset. Tämä on integraattorin tehtävä, ei minkä tahansa evästelaajennuksen automaattinen tunnistus. Ilman päätöksiä julkaisevaa sovitinta seuranta pysyy estettynä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse kaupan oikeasti käyttämä suostumustenhallinta ja sama lähde yhteistyömoduuleissa. Puuttuva tai ristiriitainen lähde pitää valinnaisen seurannan estettynä; älä valitse toista lähdettä vain pakottaaksesi mittauksen.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-tila",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Perustila (suositeltu)",
+                "meaning": "basic",
+                "text": "Pidä osallistuva Google-mittaus estettynä asiaankuuluvaan lupaan asti. Suositeltu lähtökohta, kun valinnaista Google-mittausta ei haluta ennen suostumusta.",
+                "text_language": "fi"
+              },
+              {
+                "value": "advanced",
+                "label": "Edistynyt (mittaus ilman evästeitä)",
+                "meaning": "advanced",
+                "text": "Salli rajoitetut evästeettömät Google-pyynnöt ennen valinnaista suostumusta. Lisävahvistus ja tarkka kävijätiedote vaaditaan. Tämä ei tarkoita, ettei verkkopyyntöjä tehdä ennen suostumusta.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse, mitä osallistuvat Google-tagit saavat tehdä ennen valinnaista suostumusta. Tämä ei anna analytiikka- tai markkinointisuostumusta kävijän puolesta. Heureka ja Meta tarvitsevat edelleen omien luokkiensa luvat.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Evästekäytännön HTTPS-osoite",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Syötä kaupan evästekäytännön koko HTTPS-osoite, esimerkiksi https://example.org/cookies. Banneri linkittää siihen; kenttä ei kirjoita käytäntöä puolestasi. Kuvaa todelliset toimittajat, tarkoitukset ja tallennus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Käytännön versio",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Syötä positiivinen kokonaisluku. Kasvata sitä toimittajien tai tarkoitusten muuttuessa, jotta vanhat tallennetut päätökset hylätään seuraavilla sivulatauksilla ja kävijät valitsevat uudelleen. Pelkät kosmeettiset värimuutokset eivät vaadi uutta versiota.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Valinnainen GTM-säilön tunnus",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Valinnainen: syötä GTM-alkuinen säilötunnus, ei G-alkuista mittaustunnusta. Jätä tyhjäksi suoralle Google-tagien integraatiolle. Määritä natiivi suostumusmalli ja tagit GTM:ssä erikseen; älä lataa samaa säilöä uudelleen teemassa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Suostumuksen odotusaika (millisekuntia, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Syötä 0–2000 millisekuntia; oletus 500. Google voi odottaa hetken palautettua suostumusta ennen mittausta. Tämä ei viivytä banneria eikä odota kävijän valintaa loputtomiin. Säilytä oletus, ellei testaus osoita muutostarvetta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Sallin Googlen mittauksen ilman evästeitä ennen valinnaista suostumusta edistyneessä tilassa.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Valitse vasta kun olet tietoisesti valinnut Edistyneen tilan ja tarkistanut vaikutuksen. Ilman vahvistusta moduuli hylkää Edistyneen tilan tallennuksen. Tämä on ylläpitäjän kuittaus, ei kävijän suostumus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Tarkoitukset, toimittajat, evästeiden nimet ja säilytysajat",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Kuvaa kullekin kaupan kielelle todelliset tarkoitukset, toimittajat, evästeiden/tallennusten nimet ja elinajat. Käytä luettavaa tavallista tekstiä, älä seurantakoodia. Puuttuva sisältö korvataan kaupan oletuskielellä; pidä kaikki tarpeelliset käännökset tarkkoina.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Kaupan tekstit",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Kieli",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Valitse muokattava asennettu kaupan kieli. Lomakkeen tallennus muuttaa vain sen kielen kauppatekstejä; kielen valinta ei käännä tekstiä automaattisesti.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Otsikko",
+            "type": "text",
+            "default": "Evästevalintasi",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Suostumusviesti",
+            "type": "textarea",
+            "default": "Välttämätön tallennus tukee kauppaa. Valinnainen tallennus on pois käytöstä valintaasi asti. Lue tarkoitukset ja toimittajat evästekäytännöstä. Voit milloin tahansa hylätä, muuttaa tai peruuttaa suostumuksen alatunnisteesta.",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Painike: Hyväksy kaikki",
+            "type": "text",
+            "default": "Hyväksy kaikki",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Painike: Hylkää valinnaiset",
+            "type": "text",
+            "default": "Hylkää valinnaiset",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Painike: Tallenna valinnat",
+            "type": "text",
+            "default": "Tallenna valinnat",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Painike: Evästeasetukset",
+            "type": "text",
+            "default": "Evästeasetukset",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Painike: Peruuta suostumus",
+            "type": "text",
+            "default": "Peruuta suostumus",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Luokka: Välttämättömät — aina käytössä",
+            "type": "text",
+            "default": "Välttämättömät — aina käytössä",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Luokka: Asetukset",
+            "type": "text",
+            "default": "Asetukset",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Luokka: Analytiikka",
+            "type": "text",
+            "default": "Analytiikka",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Luokka: Markkinointi",
+            "type": "text",
+            "default": "Markkinointi",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Linkki: Evästekäytäntö ja toimittajat",
+            "type": "text",
+            "default": "Evästekäytäntö ja toimittajat",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Painike: Sulje tallentamatta",
+            "type": "text",
+            "default": "Sulje tallentamatta",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Alatunnisteen tekijätieto",
+            "type": "text",
+            "default": "PrestaShop-moduulin tekijä",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Luokka: Lähetä käyttäjätietoja Googlelle mainontaa varten",
+            "type": "text",
+            "default": "Lähetä käyttäjätietoja Googlelle mainontaa varten",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Luokka: Googlen personoitu mainonta",
+            "type": "text",
+            "default": "Googlen personoitu mainonta",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Edistyneen tilan ilmoitus",
+            "type": "textarea",
+            "default": "Google voi tehdä rajoitettua mittausta ilman evästeitä ennen valintaasi. Valinnaiset evästeet pysyvät pois käytöstä suostumukseesi asti.",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Tallennuksen virheilmoitus",
+            "type": "textarea",
+            "default": "Valintasi on tallennettu tähän selaimeen, mutta suostumustietoa ei voitu lähettää.",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Tallennuksen uusintapainike",
+            "type": "text",
+            "default": "Yritä tallennusta uudelleen",
+            "meaning": "text",
+            "text": "Muokkaa tämän nimikkeen tai viestin tekstiä. Lyhyen painiketekstin tulee kuvata toiminto selvästi; käytä pidempää tavallista tekstiä vain selityksiin. Tyhjä käyttää mukana toimitettuja kielioletuksia. Tekstin muuttaminen ei muuta suostumuslogiikkaa; pakollinen joobox.eu-linkki säilyy.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Palauta oletustekstit",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Palauta valitun kaupan/kielen mukana toimitetut tekstit tyhjentämällä omat tekstiohitukset. Muut kielet ja Google-asetukset eivät muutu. Tallennus/palautus ei kasvata käytännön versiota automaattisesti.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Ulkoasu",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Värimalli",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Vaalea",
+                "meaning": "light",
+                "text": "Aloita vaaleista taustoista ja tummasta tekstistä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "dark",
+                "label": "Tumma",
+                "meaning": "dark",
+                "text": "Aloita tummista taustoista ja vaaleasta tekstistä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "custom",
+                "label": "Mukautettu",
+                "meaning": "custom_palette",
+                "text": "Käytä omia värejä; tarkista kontrasti normaalina, osoitettaessa ja näppäimistökohdistuksessa.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse aloituspaletti. Vaalea tai Tumma lataa palettinsa värit muokkaimeen; Mukautettu säilyttää erikseen valitut värit. Tarkista esikatselu ja tallenna ulkoasu muutosten käyttöönottamiseksi. Mikään paletti ei muuta vaadittuja suostumuksia.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerin sijainti",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Alhaalla",
+                "meaning": "bottom",
+                "text": "Sijoita banneri alareunaan.",
+                "text_language": "fi"
+              },
+              {
+                "value": "top",
+                "label": "Ylhäällä",
+                "meaning": "top",
+                "text": "Sijoita banneri yläreunaan.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse, sijaitseeko banneri näyttöalueen ylä- vai alareunassa. Vain sijainti muuttuu; tarkista, ettei navigointi tai kassatoimintoja peity.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bannerin asettelu",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Täysi leveys",
+                "meaning": "bar",
+                "text": "Käytä koko käytettävissä olevan leveyden kattavaa banneria.",
+                "text_language": "fi"
+              },
+              {
+                "value": "card",
+                "label": "Kortti",
+                "meaning": "card",
+                "text": "Käytä kompaktia kelluvaa korttia.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse täysleveä palkki tai pienempi kortti. Bannerin muoto muuttuu, eivät käytettävissä olevat suostumusvalinnat. Testaa pitkät käännökset mobiilissa.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Välit",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Tavallinen",
+                "meaning": "standard",
+                "text": "Käytä tavallisia välejä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "compact",
+                "label": "Tiivis",
+                "meaning": "compact",
+                "text": "Käytä pienempiä välejä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse tavalliset sisämarginaalit luettavuuteen tai tiiviit pienempään banneriin. Pidä teksti ja säätimet mukavina lukea ja käyttää.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Painikkeiden asettelu",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Rivitä",
+                "meaning": "wrap",
+                "text": "Sijoita painikkeet vierekkäin tilan salliessa ja rivitä tarvittaessa seuraavalle riville.",
+                "text_language": "fi"
+              },
+              {
+                "value": "stack",
+                "label": "Pinoa",
+                "meaning": "stack",
+                "text": "Sijoita painikkeet allekkain. Usein helpompi lukea mobiilissa.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse toimintopainikkeiden järjestys. Mobiilipainikkeet on erillinen valinta kapeille näytöille. Pidä hyväksyminen ja hylkääminen yhtä helposti löydettävinä.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobiilipainikkeet",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Rivitä",
+                "meaning": "wrap",
+                "text": "Sijoita painikkeet vierekkäin tilan salliessa ja rivitä tarvittaessa seuraavalle riville.",
+                "text_language": "fi"
+              },
+              {
+                "value": "stack",
+                "label": "Pinoa",
+                "meaning": "stack",
+                "text": "Sijoita painikkeet allekkain. Usein helpompi lukea mobiilissa.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse toimintopainikkeiden järjestys. Mobiilipainikkeet on erillinen valinta kapeille näytöille. Pidä hyväksyminen ja hylkääminen yhtä helposti löydettävinä.",
+            "text_language": "fi"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Reunuksen pyöristys",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Aseta kulmien pyöristys pikseleinä. 0 tarkoittaa suoria kulmia; suuremmat arvot pyöristävät enemmän. Tämä on vain ulkoasuasetus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Painikkeiden pyöristys",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Aseta kulmien pyöristys pikseleinä. 0 tarkoittaa suoria kulmia; suuremmat arvot pyöristävät enemmän. Tämä on vain ulkoasuasetus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Reunuksen leveys",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Aseta näkyvän reunuksen paksuus pikseleinä. 0 piilottaa reunuksen, mutta ei poista näppäimistökohdistuksen ilmaisimia.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Peitteen peittävyys",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Aseta asetusikkunan takaisen sivupeitteen tummuus prosentteina. Suuremmat arvot peittävät enemmän sivua; älä heikennä ikkunan tekstin luettavuutta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banneri — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banneri — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banneri — Toissijainen teksti",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banneri — Otsikko",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banneri — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Valintaikkuna — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Valintaikkuna — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Valintaikkuna — Toissijainen teksti",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Valintaikkuna — Otsikko",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Valintaikkuna — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Valintaikkuna — Peite",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Valintaikkuna — Luokkien otsikot",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Linkit ja säätimet — Linkit",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Linkit ja säätimet — Linkin osoitus",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Linkit ja säätimet — Linkin kohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Linkit ja säätimet — Aktiivinen säädin",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Linkit ja säätimet — Epäaktiivinen säädin",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Linkit ja säätimet — Säätimen reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Linkit ja säätimet — Säätimen kohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Linkit ja säätimet — Käytöstä poistettu säädin",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Hyväksy kaikki — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Hyväksy kaikki — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Hyväksy kaikki — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Hyväksy kaikki — Tausta osoitettaessa",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Hyväksy kaikki — Teksti osoitettaessa",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Hyväksy kaikki — Reunus osoitettaessa",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Hyväksy kaikki — Näppäimistökohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Hylkää valinnaiset — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Hylkää valinnaiset — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Hylkää valinnaiset — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Hylkää valinnaiset — Tausta osoitettaessa",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Hylkää valinnaiset — Teksti osoitettaessa",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Hylkää valinnaiset — Reunus osoitettaessa",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Hylkää valinnaiset — Näppäimistökohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Tallenna valinnat — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Tallenna valinnat — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Tallenna valinnat — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Tallenna valinnat — Tausta osoitettaessa",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Tallenna valinnat — Teksti osoitettaessa",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Tallenna valinnat — Reunus osoitettaessa",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Tallenna valinnat — Näppäimistökohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Evästeasetukset — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Evästeasetukset — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Evästeasetukset — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Evästeasetukset — Tausta osoitettaessa",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Evästeasetukset — Teksti osoitettaessa",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Evästeasetukset — Reunus osoitettaessa",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Evästeasetukset — Näppäimistökohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Sulje tallentamatta — Tausta",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Sulje tallentamatta — Pääteksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Sulje tallentamatta — Reunus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Sulje tallentamatta — Tausta osoitettaessa",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Sulje tallentamatta — Teksti osoitettaessa",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Sulje tallentamatta — Reunus osoitettaessa",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Sulje tallentamatta — Näppäimistökohdistus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valitse väri tai syötä #RRGGBB, esimerkiksi #123047, nimetylle osalle ja tilalle. Tausta/teksti/reunus vaikuttavat näihin pintoihin; Osoitus vaikuttaa osoittimen alla; Kohdistus merkitsee näppäimistönavigointia. Esikatsele kaikki tilat ja pidä teksti luettavana; varoitus on neuvo, ei automaattinen korjaus.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Palauta väri",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Palauta tämä yksittäinen väri muokkaimen nykyiseen esiasetukseen. Tallenna ulkoasu julkaistaksesi muokatut värit.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Palauta oletusulkoasu",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Palauta vahvistuksen jälkeen kaupan kaikki ulkoasuasetukset oletuksiin. Tämä korvaa omat värit ja geometrian, ei suostumustietueita, käytäntöasetuksia tai kauppatekstejä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Esikatselun koko",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "työpöytä",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              },
+              {
+                "value": "mobile",
+                "label": "mobiili",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+            "text_language": "fi"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Esikatselun osa",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banneri",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              },
+              {
+                "value": "dialog",
+                "label": "valintaikkuna",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+            "text_language": "fi"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Esikatselun tila",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normaali",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              },
+              {
+                "value": "hover",
+                "label": "osoitus",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              },
+              {
+                "value": "focus",
+                "label": "kohdistus",
+                "meaning": "preview",
+                "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Esikatselun säätimet vain simuloivat kokoa, osaa tai tilaa muokkaimessa. Ne eivät tallenna valintaa eivätkä lähetä seurantaa. Tarkista kaikki näkymät valinnoilla Työpöytä/Mobiili, Banneri/Ikkuna ja Normaali/Osoitus/Näppäimistökohdistus.",
+            "text_language": "fi"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Suostumus",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Tallenna suostumuspäätökset",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Päällä: kirjaa valitun kaupan uudet nimenomaiset natiivibannerin päätökset. Alusta loki tallentamalla kerran. Pois: lopeta uudet kirjaukset mutta säilytä vanhentumattomat tietueet. Aikaisempia päätöksiä ei voida palauttaa. Selainviite ei ole varmennettu henkilöllisyys; asennuksen poisto poistaa lokin.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Säilytyspäivät",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Syötä 30–730 päivää; oletus 180. Vanhempi näyttö poistetaan moduulin toimiessa, ei taatulla tausta-aikataululla. Valitse kaupan dokumentoituun säilytyskäytäntöön sopiva aika ja suojaa viennit erikseen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Alkaen (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Valitse ensimmäinen ja viimeinen sisällytettävä UTC-päivä. Väli sisältää molemmat päätepäivät ja saa kattaa enintään 367 kalenteripäivää. Käytä lyhyempää väliä, jos vienti olisi suuri.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Asti (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Valitse ensimmäinen ja viimeinen sisällytettävä UTC-päivä. Väli sisältää molemmat päätepäivät ja saa kattaa enintään 367 kalenteripäivää. Käytä lyhyempää väliä, jos vienti olisi suuri.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Lataa CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Lataa vain valitun kaupan ja aikavälin tietueet. CSV sisältää selainviitteitä, vastaanottohetken asiakastunnuksen soveltuvin osin, päätökset ja käytäntövedokset; käsittele sitä henkilötietoina. Lataaminen ei poista tietueita. Ulkoisten CMP:iden päätöksiä ei kirjata tähän.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Moduuliluettelo",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Luokka",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Ei määritetty",
+                "meaning": "unassigned",
+                "text": "Luokkaa ei määritetty; luokka-apuri ei käynnistä tuntematonta tai määrittämätöntä valinnaista integraatiota.",
+                "text_language": "fi"
+              },
+              {
+                "value": "necessary",
+                "label": "Välttämättömät — aina käytössä",
+                "meaning": "necessary",
+                "text": "Aina aktiivinen apurin kautta. Käytä vain ehdottoman välttämättömiin kauppatoimintoihin, älä koskaan valinnaisen analytiikkasuostumuksen ohittamiseen. Banneri itse pysyy Välttämättömänä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "preferences",
+                "label": "Asetukset",
+                "meaning": "preferences",
+                "text": "Käynnistä liitetty integraatio vasta Asetukset-luokan luvan jälkeen.",
+                "text_language": "fi"
+              },
+              {
+                "value": "analytics",
+                "label": "Analytiikka",
+                "meaning": "analytics",
+                "text": "Käynnistä liitetty integraatio vasta analytiikkasuostumuksen jälkeen. Tämä ei anna markkinointilupaa.",
+                "text_language": "fi"
+              },
+              {
+                "value": "marketing",
+                "label": "Markkinointi",
+                "meaning": "marketing",
+                "text": "Käynnistä liitetty integraatio vasta markkinointisuostumuksen jälkeen. Googlen ad_user_data ja ad_personalization pysyvät kävijän erillisinä valintoina.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse moduulin luokka ja tallenna sitten Moduuliluettelo. Määritys ohjaa suostumusrajapintaan liitettyjä integraatioita, ei mielivaltaisia moduulikoukkuja. Muutokset kasvattavat käytännön versiota ja vaativat uudet valinnat. GA4/Heureka säilyttävät analytiikkavaatimuksensa ja Meta markkinointivaatimuksensa uudelleenmäärityksen jälkeenkin.",
+            "text_language": "fi"
+          },
+          {
+            "name": "@module_board",
+            "label": "Moduuliluettelo",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Hae moduulin nimellä tai tunnisteella, valitse kortti ja Määritä tähän luokan vieressä. Poista/Palaa luetteloon poistaa määrityksen; Tallenna ottaa muutokset käyttöön. Pelkkä haku ja korttien siirtäminen eivät tallenna mitään.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toiminnot",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Tallenna",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Tallenna ottaa nykyisen lomakkeen käyttöön valitussa kaupassa; pelkkä kytkimen tai valinnan muuttaminen ei tallenna. GA4:ssä tallennus kattaa Mittauksen, Tilaukset ja Lisäasetukset yhdessä; bannerin erilliset lomakkeet tallennetaan erikseen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostiikka",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostiikka kuvaa tallennettuja määrityksiä ja tunnistettujen kaksoismoduulien nimiä, ei nykyisen kävijän suostumusta tai toimitusnäyttöä. Tarkista todellinen kauppa/verkko ja toimittajan tili. Tunnistetun kaksoiskappaleen puuttuminen ei todista, ettei teemassa/GTM:ssä/kolmannen osapuolen ratkaisussa ole kaksoiskappaletta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Tarkista päivitykset",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Tarkista uusimman vakaan GitHub-julkaisun metatiedot. Tämä ei lataa eikä asenna koodia. Asennettu versio, uusin versio ja UTC-tarkistusaika ovat eri arvoja; tietojen puuttuminen ei tarkoita ajantasaisuutta. Asenna vain julkaisun asennus-ZIP ja sen SHA256.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Etsi sama välilehti ja asetuksen nimi kuin määrityslomakkeessa. Kukin kohta selittää vaikutuksen, syötettävän arvon ja vaihtoehdot. Muuta yhden kaupan asetuksia ja paina sitten kyseisen osion Tallenna-painiketta.",
+      "default": "Oletusarvo",
+      "expected": "Mitä syöttää / valita",
+      "choices": "Käytettävissä olevat vaihtoehdot",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "empty": "Tyhjä",
+      "action": "Toiminto; arvoa ei tallenneta",
+      "dynamic": "Riippuu kaupasta / valitusta kielestä"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

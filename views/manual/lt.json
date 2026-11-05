@@ -80,5 +80,1474 @@
       "title": "Autorius ir pagalba",
       "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nustatymai",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Skelbti Google Consent Mode v2 signalus",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Įjungta: savoji juosta skelbia numatytąsias Google sutikimo reikšmes ir atnaujinimus. Išjungta: šias komandas turi valdyti kita sąmoningai sukonfigūruota integracija. Palikite vieną valdytoją; išjungimas nesuteikia Google leidimo ir neišjungia juostos sprendimų pagal kategorijas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Reklamos duomenų slėpimas",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Įjungta: prašykite Google paslėpti reklamos duomenis, kai reklaminė saugykla uždrausta. Rekomenduojama numatytoji reikšmė. Išjungta: ši papildoma Google žyma neprašoma. Ji nepakeičia sutikimo ir neištrina jau išsiųstų duomenų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Duomenų perdavimas per URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Įjungta: leiskite Google URL passthrough perduoti priskyrimo informaciją per nuorodas pagal jo taisykles. Išjungta: neprašykite tokio veikimo. Palikite išjungta, nebent suprantate poveikį URL ir privatumui bei to reikia Google sąrankai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Sutikimo šaltinis",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatiškai (vietinis Joobox arba patikrintas Cookiebot)",
+                "meaning": "auto",
+                "text": "Pirmiausia naudokite esamą savąją JOObox API, kitaip vienareikšmiškai aptiktą Cookiebot. Rinkitės standartinei integruotai sąrankai; ji neįdiegia nė vienos sutikimų tvarkytuvės.",
+                "text_language": "lt"
+              },
+              {
+                "value": "joobox",
+                "label": "BDAR slapukų sutikimas ir Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Reikalaukite JOObox slapukų juostos ir tikro jos sprendimo dėl sutikimo. Rinkitės, kai sutikimus tvarko ši juosta; jei API nepasiekiama, neprivalomas sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Naudokite atskirai įdiegtą Cookiebot ir aiškius jo sprendimus pagal kategorijas. JOObox nerodo antros savosios juostos ir neperima Cookiebot Google sutikimo komandų. Cookiebot konfigūruokite ir tikrinkite atskirai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "custom",
+                "label": "Pasirinktinis CMP adapteris",
+                "meaning": "custom",
+                "text": "Kitą CMP naudokite tik per sąmoningai įgyvendintą adapterį, skelbiantį jos patikrintus sprendimus. Tai skirta integruotojui, ne bet kurio slapukų įskiepio automatiniam aptikimui. Be sprendimus skelbiančio adapterio sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite parduotuvėje iš tikrųjų naudojamą sutikimų tvarkytuvę ir tą patį šaltinį bendradarbiaujančiuose moduliuose. Trūkstamas ar prieštaringas šaltinis palieka neprivalomą sekimą užblokuotą; nesirinkite kito šaltinio vien matavimui priverstinai įjungti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google režimas",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Pagrindinis (rekomenduojamas)",
+                "meaning": "basic",
+                "text": "Palikite dalyvaujantį Google matavimą užblokuotą iki atitinkamo leidimo. Rekomenduojama pradžia, kai iki sutikimo nenorite jokio neprivalomo Google matavimo.",
+                "text_language": "lt"
+              },
+              {
+                "value": "advanced",
+                "label": "Išplėstinis (matavimas be slapukų)",
+                "meaning": "advanced",
+                "text": "Leiskite ribotas Google užklausas be slapukų iki neprivalomo sutikimo. Reikia papildomo patvirtinimo ir tikslaus pranešimo lankytojui. Tai nereiškia tinklo užklausų nebuvimo iki sutikimo.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite, ką dalyvaujančios Google žymos gali daryti iki neprivalomo sutikimo. Tai nėra jungiklis, suteikiantis lankytojo sutikimą analitikai ar rinkodarai. Heureka ir Meta vis tiek reikia jų kategorijų leidimų.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Slapukų politikos HTTPS adresas",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Įveskite visą šios parduotuvės slapukų politikos HTTPS URL, pavyzdžiui, https://example.org/cookies. Juosta pateikia nuorodą į ją; laukas neparašo politikos už jus. Aprašykite tikruosius tiekėjus, tikslus ir saugojimą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Politikos versija",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Įveskite teigiamą sveikąjį skaičių. Padidinkite pakeitę tiekėjus ar tikslus, kad vėliau įkeliant puslapius seni sprendimai būtų atmesti ir lankytojai pasirinktų iš naujo. Vien kosmetiniai spalvų pakeitimai nereikalauja naujos redakcijos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Pasirenkamas GTM sudėtinio rodinio ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Neprivaloma: įveskite GTM- sudėtinio rodinio ID, ne G- matavimo ID. Palikite tuščią tiesioginei Google žymos integracijai. Savąjį sutikimo šabloną ir žymas GTM konfigūruokite atskirai; nekraukite to paties sudėtinio rodinio dar kartą temoje.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Sutikimo laukimas (milisekundės, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Įveskite 0–2000 milisekundžių; numatyta 500. Google prieš matavimą gali trumpai palaukti atkurto sutikimo. Tai neatideda juostos ir nelaukia lankytojo pasirinkimo neribotai. Palikite numatytą reikšmę, nebent bandymai pagrindžia pakeitimą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Leidžiu Google matavimą be slapukų prieš pasirenkamą sutikimą išplėstiniu režimu.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Pažymėkite tik sąmoningai pasirinkę Išplėstinis ir įvertinę poveikį. Be patvirtinimo modulis atsisako išsaugoti Išplėstinį. Tai administratoriaus patvirtinimas, ne lankytojo sutikimas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Tikslai, teikėjai, slapukų pavadinimai ir saugojimo laikotarpiai",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Kiekvienai parduotuvės kalbai aprašykite tikruosius tikslus, tiekėjus, slapukų ir saugyklų pavadinimus bei trukmes. Naudokite skaitomą paprastą tekstą, ne sekimo kodą. Trūkstamam turiniui naudojama numatytoji kalba; išlaikykite kiekvieną aktualų vertimą tikslų.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Parduotuvės tekstai",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Kalba",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Pasirinkite įdiegtą parduotuvės kalbą redaguoti. Išsaugojus formą pakeičiami tik tos kalbos parduotuvės tekstai; kalbos pasirinkimas automatiškai neverčia teksto.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Antraštė",
+            "type": "text",
+            "default": "Jūsų slapukų pasirinkimai",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Sutikimo pranešimas",
+            "type": "textarea",
+            "default": "Būtinas saugojimas užtikrina parduotuvės veikimą. Nebūtinas lieka išjungtas iki jūsų pasirinkimo. Tikslai ir tiekėjai aprašyti slapukų politikoje. Sutikimą galite atmesti, pakeisti ar atšaukti bet kada poraštėje.",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Mygtukas: Priimti visus",
+            "type": "text",
+            "default": "Priimti visus",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Mygtukas: Atmesti nebūtinus",
+            "type": "text",
+            "default": "Atmesti nebūtinus",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Mygtukas: Išsaugoti pasirinkimus",
+            "type": "text",
+            "default": "Išsaugoti pasirinkimus",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Mygtukas: Slapukų nustatymai",
+            "type": "text",
+            "default": "Slapukų nustatymai",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Mygtukas: Atšaukti sutikimą",
+            "type": "text",
+            "default": "Atšaukti sutikimą",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorija: Būtini — visada aktyvūs",
+            "type": "text",
+            "default": "Būtini — visada aktyvūs",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorija: Nuostatos",
+            "type": "text",
+            "default": "Nuostatos",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorija: Analitika",
+            "type": "text",
+            "default": "Analitika",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorija: Rinkodara",
+            "type": "text",
+            "default": "Rinkodara",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Nuoroda: Slapukų politika ir tiekėjai",
+            "type": "text",
+            "default": "Slapukų politika ir tiekėjai",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Mygtukas: Uždaryti neišsaugant",
+            "type": "text",
+            "default": "Uždaryti neišsaugant",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Poraštės autorystės tekstas",
+            "type": "text",
+            "default": "PrestaShop modulis iš",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorija: Naudotojų duomenų siuntimas Google reklamos tikslais",
+            "type": "text",
+            "default": "Naudotojų duomenų siuntimas Google reklamos tikslais",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorija: Google suasmeninta reklama",
+            "type": "text",
+            "default": "Google suasmeninta reklama",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Išplėstinio režimo pranešimas",
+            "type": "textarea",
+            "default": "Google gali atlikti ribotą matavimą be slapukų prieš jūsų pasirinkimą. Nebūtini slapukai lieka išjungti iki sutikimo.",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Registravimo klaidos pranešimas",
+            "type": "textarea",
+            "default": "Jūsų pasirinkimas išsaugotas šioje naršyklėje, tačiau sutikimo įrašo nepavyko išsiųsti.",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Pakartotinio registravimo mygtukas",
+            "type": "text",
+            "default": "Kartoti registravimą",
+            "meaning": "text",
+            "text": "Redaguokite šios etiketės ar pranešimo tekstą. Trumpa mygtuko etiketė turėtų aiškiai aprašyti veiksmą; ilgesnį paprastą tekstą naudokite tik paaiškinimams. Tuščia naudoja pateiktus numatytuosius kalbos tekstus. Teksto keitimas nekeičia sutikimo logikos; privaloma joobox.eu nuoroda lieka.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Atkurti numatytuosius tekstus",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Atkurkite pateiktus pasirinktos parduotuvės ir kalbos tekstus išvalydami jų pritaikymus. Kitos kalbos ir Google nustatymai nesikeičia. Išsaugojimas ar atkūrimas automatiškai nedidina politikos redakcijos.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Išvaizda",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Spalvų schema",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Šviesi",
+                "meaning": "light",
+                "text": "Pradėkite nuo šviesių fonų ir tamsaus teksto.",
+                "text_language": "lt"
+              },
+              {
+                "value": "dark",
+                "label": "Tamsi",
+                "meaning": "dark",
+                "text": "Pradėkite nuo tamsių fonų ir šviesaus teksto.",
+                "text_language": "lt"
+              },
+              {
+                "value": "custom",
+                "label": "Pasirinktinė",
+                "meaning": "custom_palette",
+                "text": "Naudokite savo spalvas; patikrinkite įprastos, užvedimo ir klaviatūros fokuso būsenų kontrastą.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite pradinę spalvų paletę. Šviesi ar Tamsi įkelia jos spalvas į redaktorių; Pasirinktinė išlaiko atskirai parinktas spalvas. Peržiūrėkite vaizdą ir išsaugokite išvaizdą pakeitimams pritaikyti. Jokia paletė nekeičia reikalingo sutikimo.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Juostos padėtis",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Apačioje",
+                "meaning": "bottom",
+                "text": "Dėkite juostą apačioje.",
+                "text_language": "lt"
+              },
+              {
+                "value": "top",
+                "label": "Viršuje",
+                "meaning": "top",
+                "text": "Dėkite juostą viršuje.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite juostos vietą matomos srities viršuje ar apačioje. Tai keičia tik vietą; patikrinkite, kad ji neslėptų navigacijos ar atsiskaitymo valdiklių.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Juostos išdėstymas",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Visas plotis",
+                "meaning": "bar",
+                "text": "Naudokite juostą per visą galimą plotį.",
+                "text_language": "lt"
+              },
+              {
+                "value": "card",
+                "label": "Kortelė",
+                "meaning": "card",
+                "text": "Naudokite kompaktišką slankiąją kortelę.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite viso pločio juostą arba mažesnę kortelę. Tai keičia juostos formą, ne galimus sutikimo pasirinkimus. Ilgus vertimus tikrinkite mobiliajame įrenginyje.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Tarpai",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standartiniai",
+                "meaning": "standard",
+                "text": "Naudokite įprastus tarpus.",
+                "text_language": "lt"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktiški",
+                "meaning": "compact",
+                "text": "Naudokite mažesnius tarpus.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite standartinius vidinius tarpus skaitomumui arba kompaktiškus mažesnei juostai. Tekstą ir valdiklius turi būti patogu skaityti ir naudoti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Mygtukų išdėstymas",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Laužyti eilutę",
+                "meaning": "wrap",
+                "text": "Dėkite mygtukus greta, kai pakanka vietos, prireikus perkeldami į naują eilutę.",
+                "text_language": "lt"
+              },
+              {
+                "value": "stack",
+                "label": "Vertikaliai",
+                "meaning": "stack",
+                "text": "Dėkite mygtukus vieną po kitu. Dažnai lengviau skaityti mobiliajame įrenginyje.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite veiksmų mygtukų išdėstymą. Mobilieji mygtukai yra atskiras pasirinkimas siauriems ekranams. Priėmimas ir atmetimas turi būti vienodai lengvai randami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilieji mygtukai",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Laužyti eilutę",
+                "meaning": "wrap",
+                "text": "Dėkite mygtukus greta, kai pakanka vietos, prireikus perkeldami į naują eilutę.",
+                "text_language": "lt"
+              },
+              {
+                "value": "stack",
+                "label": "Vertikaliai",
+                "meaning": "stack",
+                "text": "Dėkite mygtukus vieną po kitu. Dažnai lengviau skaityti mobiliajame įrenginyje.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite veiksmų mygtukų išdėstymą. Mobilieji mygtukai yra atskiras pasirinkimas siauriems ekranams. Priėmimas ir atmetimas turi būti vienodai lengvai randami.",
+            "text_language": "lt"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Kraštinės spindulys",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Nustatykite kampų apvalinimą pikseliais. 0 reiškia stačius kampus; didesnės reikšmės labiau apvalina. Tai tik vaizdinis nustatymas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Mygtukų spindulys",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Nustatykite kampų apvalinimą pikseliais. 0 reiškia stačius kampus; didesnės reikšmės labiau apvalina. Tai tik vaizdinis nustatymas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Kraštinės storis",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Nustatykite matomo rėmelio storį pikseliais. 0 paslepia rėmelį, bet nepašalina klaviatūros fokuso indikatorių.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Perdangos nepermatomumas",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Nustatykite puslapio perdangos už nuostatų dialogo tamsumą procentais. Didesnės reikšmės labiau uždengia puslapį; nebloginkite dialogo teksto skaitomumo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Juosta — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Juosta — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Juosta — Papildomas tekstas",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Juosta — Antraštė",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Juosta — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialogas — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialogas — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialogas — Papildomas tekstas",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialogas — Antraštė",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialogas — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialogas — Perdanga",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialogas — Kategorijų antraštės",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Nuorodos ir valdikliai — Nuorodos",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Nuorodos ir valdikliai — Nuorodos užvedimas",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Nuorodos ir valdikliai — Nuorodos fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Nuorodos ir valdikliai — Aktyvus valdiklis",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Nuorodos ir valdikliai — Neaktyvus valdiklis",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Nuorodos ir valdikliai — Valdiklio rėmelis",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Nuorodos ir valdikliai — Valdiklio fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Nuorodos ir valdikliai — Išjungtas valdiklis",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Priimti visus — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Priimti visus — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Priimti visus — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Priimti visus — Fonas užvedus",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Priimti visus — Tekstas užvedus",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Priimti visus — Kraštinė užvedus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Priimti visus — Klaviatūros fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Atmesti nebūtinus — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Atmesti nebūtinus — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Atmesti nebūtinus — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Atmesti nebūtinus — Fonas užvedus",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Atmesti nebūtinus — Tekstas užvedus",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Atmesti nebūtinus — Kraštinė užvedus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Atmesti nebūtinus — Klaviatūros fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Išsaugoti pasirinkimus — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Išsaugoti pasirinkimus — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Išsaugoti pasirinkimus — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Išsaugoti pasirinkimus — Fonas užvedus",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Išsaugoti pasirinkimus — Tekstas užvedus",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Išsaugoti pasirinkimus — Kraštinė užvedus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Išsaugoti pasirinkimus — Klaviatūros fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Slapukų nustatymai — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Slapukų nustatymai — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Slapukų nustatymai — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Slapukų nustatymai — Fonas užvedus",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Slapukų nustatymai — Tekstas užvedus",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Slapukų nustatymai — Kraštinė užvedus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Slapukų nustatymai — Klaviatūros fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Uždaryti neišsaugant — Fonas",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Uždaryti neišsaugant — Pagrindinis tekstas",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Uždaryti neišsaugant — Kraštinė",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Uždaryti neišsaugant — Fonas užvedus",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Uždaryti neišsaugant — Tekstas užvedus",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Uždaryti neišsaugant — Kraštinė užvedus",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Uždaryti neišsaugant — Klaviatūros fokusas",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Pasirinkite spalvą arba įveskite #RRGGBB, pavyzdžiui, #123047, nurodytam komponentui ir būsenai. Fonas/tekstas/rėmelis veikia tuos paviršius; Užvedimas taikomas po žymekliu; Fokusas žymi navigaciją klaviatūra. Peržiūrėkite visas būsenas ir išlaikykite skaitomą tekstą; įspėjimas yra patarimas, ne automatinė pataisa.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Atkurti spalvą",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Atkurkite šią atskirą spalvą pagal dabartinę išankstinę paletę redaktoriuje. Išsaugokite išvaizdą pakeistoms spalvoms paskelbti.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Atkurti numatytąją išvaizdą",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Patvirtinę atkurkite visus šios parduotuvės išvaizdos nustatymus į numatytuosius. Pakeičiamos pasirinktinės spalvos ir geometrija, ne sutikimo įrašai, politikos nustatymai ar parduotuvės tekstai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Peržiūros dydis",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "kompiuteris",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              },
+              {
+                "value": "mobile",
+                "label": "mobilusis",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Peržiūros komponentas",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "juosta",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              },
+              {
+                "value": "dialog",
+                "label": "dialogas",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Peržiūros būsena",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "įprasta",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              },
+              {
+                "value": "hover",
+                "label": "užvedimas",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              },
+              {
+                "value": "focus",
+                "label": "fokusas",
+                "meaning": "preview",
+                "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Peržiūros valdikliai tik imituoja dydį, komponentą ar būseną redaktoriuje. Jie neišsaugo nuostatos ir nesiunčia sekimo. Naudokite Kompiuteris/Mobilusis, Juosta/Dialogas ir Įprasta/Užvedimas/Klaviatūros fokusas visiems vaizdams apžiūrėti.",
+            "text_language": "lt"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Sutikimas",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Registruoti sutikimo sprendimus",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Įjungta: registruokite naujus aiškius savosios juostos sprendimus pasirinktai parduotuvei. Išsaugokite kartą žurnalui inicijuoti. Išjungta: sustabdykite naujus įrašus, bet išlaikykite nepasibaigusius. Ankstesnių sprendimų atkurti neįmanoma. Naršyklės nuoroda nėra patikrinta asmens tapatybė; pašalinus modulį žurnalas ištrinamas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Saugojimo dienos",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Įveskite 30–730 dienų; numatyta 180. Senesni įrodymai šalinami modulio veiklos metu, ne pagal garantuotą foninį grafiką. Pasirinkite laikotarpį pagal dokumentuotą parduotuvės saugojimo politiką ir atskirai apsaugokite eksportus.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Nuo (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Pasirinkite pirmą ir paskutinę įtraukiamą UTC datą. Įtraukiamos abi ribos; intervalas gali apimti daugiausia 367 kalendorines dienas. Dideliam eksportui rinkitės trumpesnį intervalą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Iki (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Pasirinkite pirmą ir paskutinę įtraukiamą UTC datą. Įtraukiamos abi ribos; intervalas gali apimti daugiausia 367 kalendorines dienas. Dideliam eksportui rinkitės trumpesnį intervalą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Atsisiųsti CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Atsisiųskite tik pasirinktos parduotuvės ir datų intervalo įrašus. CSV yra naršyklių nuorodos, kliento ID gavimo metu, kai taikoma, sprendimai ir politikų momentinės kopijos; laikykite jį asmens duomenimis. Atsisiuntimas įrašų nepašalina. Išorinių CMP sprendimai čia neregistruojami.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modulių sąrašas",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorija",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nepriskirta",
+                "meaning": "unassigned",
+                "text": "Kategorija nepriskirta; kategorijų pagalbininkas nepaleidžia nežinomos ar nepriskirtos neprivalomos integracijos.",
+                "text_language": "lt"
+              },
+              {
+                "value": "necessary",
+                "label": "Būtini — visada aktyvūs",
+                "meaning": "necessary",
+                "text": "Visada aktyvu per pagalbininką. Naudokite tik būtinoms parduotuvės funkcijoms, niekada neprivalomam analitikos sutikimui apeiti. Pati juosta lieka Būtina.",
+                "text_language": "lt"
+              },
+              {
+                "value": "preferences",
+                "label": "Nuostatos",
+                "meaning": "preferences",
+                "text": "Susietą integraciją paleiskite tik suteikus leidimą Nuostatų kategorijai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "analytics",
+                "label": "Analitika",
+                "meaning": "analytics",
+                "text": "Susietą integraciją paleiskite tik po sutikimo analitikai. Tai nesuteikia leidimo rinkodarai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "marketing",
+                "label": "Rinkodara",
+                "meaning": "marketing",
+                "text": "Susietą integraciją paleiskite tik po sutikimo rinkodarai. Google ad_user_data ir ad_personalization lieka atskiri lankytojo pasirinkimai.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite pasirinkto modulio kategoriją, tada išsaugokite Modulių sąrašą. Priskyrimas valdo integracijas, susietas su sutikimo API, ne bet kokius modulių kablius. Pakeitimai didina politikos redakciją ir reikalauja naujų pasirinkimų. GA4/Heureka išlaiko analitikos, o Meta rinkodaros reikalavimus net pakeitus priskyrimą.",
+            "text_language": "lt"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modulių sąrašas",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Ieškokite pagal modulio pavadinimą ar identifikatorių, pasirinkite jo kortelę ir Priskirti čia prie kategorijos. Pašalinti/Grįžti į sąrašą panaikina priskyrimą; Išsaugoti pritaiko pakeitimus. Vien paieška ir kortelių perkėlimas nieko neišsaugo.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Išsaugoti pritaiko dabartinę formą pasirinktai parduotuvei; vien jungiklio ar pasirinkimo pakeitimas neišsaugo. GA4 išsaugojimas kartu apima Matavimą, Užsakymus ir Išplėstinius nustatymus; atskiros juostos formos išsaugomos nepriklausomai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika aprašo išsaugotą konfigūraciją ir atpažintus besidubliuojančių modulių pavadinimus, ne dabartinio lankytojo sutikimą ar pristatymo įrodymą. Patikrinkite tikrą parduotuvę, tinklą ir tiekėjo paskyrą. Atpažinto dublikato nebuvimas neįrodo, kad nėra temos, GTM ar trečiosios šalies dublikatų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atnaujinimų tikrinimas",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

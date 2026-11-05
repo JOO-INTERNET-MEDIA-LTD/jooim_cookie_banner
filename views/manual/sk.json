@@ -80,5 +80,1474 @@
       "title": "Autor a podpora",
       "text": "Bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, produkčné testovanie, aktualizácie a riešenie problémov sú platené služby Joobox PrestaShop Cloud alebo služby výslovne dohodnuté s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavenia",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Odosielať signály Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Zapnuté: natívny banner publikuje predvolené stavy a aktualizácie súhlasu Google. Vypnuté: príkazy musí spravovať iná výslovne nastavená integrácia. Používajte jediného vlastníka; vypnutím nedáte Googlu povolenie ani nevypnete rozhodnutia bannera o kategóriách.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Skrytie reklamných údajov",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Zapnuté: pri odmietnutom reklamnom úložisku vyžiada redakciu reklamných údajov Google. Odporúčaná predvolená voľba. Vypnuté: tento doplnkový príznak sa nežiada. Nenahrádza súhlas a nevymaže už odoslané údaje.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Prenos údajov cez URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Zapnuté: povolí Google URL passthrough na prenos atribučných informácií odkazmi podľa pravidiel Google. Vypnuté: také správanie sa nevyžiada. Ponechajte vypnuté, ak ho zámerne nepotrebujete a nemáte posúdené dôsledky pre URL a súkromie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Zdroj súhlasu",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaticky (natívny Joobox alebo overený Cookiebot)",
+                "meaning": "auto",
+                "text": "Prednostne použije existujúce natívne API JOObox, inak jednoznačne rozpoznaný Cookiebot. Zvoľte pri štandardnej integrovanej zostave; žiadneho správcu súhlasu tým nenainštalujete.",
+                "text_language": "sk"
+              },
+              {
+                "value": "joobox",
+                "label": "Súhlas s cookies podľa GDPR a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vyžaduje cookie banner JOObox a jeho skutočné rozhodnutie o súhlase. Zvoľte, keď súhlas spravuje tento banner; ak jeho API nie je dostupné, voliteľné meranie zostane zablokované.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Použije samostatne nainštalovaný Cookiebot a jeho výslovné voľby kategórií. JOObox nezobrazí druhý natívny banner ani nepreberie príkazy súhlasu Google od Cookiebot. Cookiebot nastavte a otestujte samostatne.",
+                "text_language": "sk"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastný adaptér CMP",
+                "meaning": "custom",
+                "text": "Iný správca súhlasu funguje iba cez výslovne vytvorený adaptér, ktorý odovzdáva overené rozhodnutia. Ide o voľbu pre integrátora, nie automatické rozpoznanie ľubovoľného cookie pluginu. Bez adaptéra a odovzdaných volieb zostane meranie zablokované.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte správcu súhlasu, ktorý obchod skutočne používa, a rovnaký zdroj nastavte v spolupracujúcich moduloch. Chýbajúci alebo konfliktný zdroj necháva voliteľné meranie zablokované; nemeňte ho iba preto, aby ste meranie vynútili.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Režim Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Základný (odporúčaný)",
+                "meaning": "basic",
+                "text": "Zapojené meranie Google nechá zablokované do príslušného súhlasu. Odporúčaný začiatok, ak pred súhlasom nechcete voliteľné meranie Google.",
+                "text_language": "sk"
+              },
+              {
+                "value": "advanced",
+                "label": "Pokročilý (meranie bez cookies)",
+                "meaning": "advanced",
+                "text": "Povolí obmedzené požiadavky Google bez cookies pred voliteľným súhlasom. Vyžaduje dodatočné potvrdenie a presné informovanie návštevníka. Nie je to režim bez sieťových požiadaviek pred súhlasom.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte správanie zapojených značiek Google pred voliteľným súhlasom. Nie je to prepínač udeľujúci návštevníkovi analytický alebo marketingový súhlas. Heureka a Meta stále vyžadujú svoje kategórie.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS adresa zásad cookies",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Zadajte úplnú HTTPS adresu zásad cookies tohto obchodu, napríklad https://example.org/cookies. Banner na ňu odkazuje; text zásad za vás nevytvorí. Popíšte skutočných poskytovateľov, účely a úložiská.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Revízia zásad",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Zadajte kladné celé číslo. Zvýšte ho pri zmene poskytovateľov alebo účelov, aby sa staršie uložené rozhodnutia pri ďalšom načítaní odmietli a návštevník zvolil znovu. Samotná kozmetická zmena farieb novú revíziu nevyžaduje.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Voliteľné ID kontajnera GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Voliteľne zadajte ID kontajnera GTM-, nie Measurement ID G-. Pre priamu integráciu Google tag nechajte prázdne. Natívnu šablónu súhlasu a tagy v GTM nastavte samostatne; rovnaký kontajner nenačítavajte aj v téme.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Čakanie na súhlas (milisekundy, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Zadajte 0–2000 milisekúnd; predvolené 500. Google môže krátko počkať na obnovený súhlas pred meraním. Neodkladá zobrazenie bannera a nečaká neobmedzene na rozhodnutie návštevníka. Predvolenú hodnotu meňte iba na základe testovania.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Povoľujem meranie Google bez cookies pred voliteľným súhlasom v pokročilom režime.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Zaškrtnite iba pri vedomej voľbe Advanced a po posúdení jeho účinku. Bez potvrdenia modul uloženie Advanced odmietne. Je to potvrdenie administrátora, nie súhlas návštevníka.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Účely, dodávatelia, názvy cookies a doby uchovávania",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Pre každý jazyk obchodu popíšte skutočné účely, poskytovateľov, názvy cookies/úložísk a dobu uchovávania. Zadajte čitateľný obyčajný text, nie merací kód. Chýbajúci obsah používa predvolený jazyk obchodu; udržiavajte presné preklady.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Texty obchodu",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Jazyk",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Vyberte nainštalovaný jazyk obchodu, ktorého texty upravujete. Uloženie príslušného formulára zmení iba jeho texty pre zákazníka; výber jazyka text automaticky nepreloží.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Nadpis",
+            "type": "text",
+            "default": "Vaše voľby cookies",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Správa o súhlase",
+            "type": "textarea",
+            "default": "Nevyhnutné úložisko zabezpečuje chod obchodu. Voliteľné úložisko zostáva vypnuté do vašej voľby. Účely a dodávateľov nájdete v zásadách cookies. Súhlas môžete kedykoľvek odmietnuť, zmeniť alebo odvolať v pätičke.",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Tlačidlo: Prijať všetky",
+            "type": "text",
+            "default": "Prijať všetky",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Tlačidlo: Odmietnuť voliteľné",
+            "type": "text",
+            "default": "Odmietnuť voliteľné",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Tlačidlo: Uložiť voľby",
+            "type": "text",
+            "default": "Uložiť voľby",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Tlačidlo: Nastavenia cookies",
+            "type": "text",
+            "default": "Nastavenia cookies",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Tlačidlo: Odvolať súhlas",
+            "type": "text",
+            "default": "Odvolať súhlas",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategória: Nevyhnutné — vždy aktívne",
+            "type": "text",
+            "default": "Nevyhnutné — vždy aktívne",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategória: Predvoľby",
+            "type": "text",
+            "default": "Predvoľby",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategória: Analytika",
+            "type": "text",
+            "default": "Analytika",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategória: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Odkaz: Zásady cookies a dodávatelia",
+            "type": "text",
+            "default": "Zásady cookies a dodávatelia",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Tlačidlo: Zavrieť bez uloženia",
+            "type": "text",
+            "default": "Zavrieť bez uloženia",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Text atribúcie v pätičke",
+            "type": "text",
+            "default": "PrestaShop modul od",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategória: Odosielať údaje používateľov Googlu na reklamné účely",
+            "type": "text",
+            "default": "Odosielať údaje používateľov Googlu na reklamné účely",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategória: Personalizovaná reklama Google",
+            "type": "text",
+            "default": "Personalizovaná reklama Google",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Upozornenie na pokročilý režim",
+            "type": "textarea",
+            "default": "Google môže pred vašou voľbou vykonávať obmedzené meranie bez cookies. Voliteľné cookies zostávajú vypnuté do udelenia súhlasu.",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Správa o chybe zaznamenávania",
+            "type": "textarea",
+            "default": "Vaša voľba je uložená v tomto prehliadači, ale záznam súhlasu sa nepodarilo odoslať.",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Tlačidlo opakovania záznamu",
+            "type": "text",
+            "default": "Zopakovať odoslanie záznamu",
+            "meaning": "text",
+            "text": "Upravte znenie zobrazené pri danom popise alebo správe. Krátky text tlačidla má jasne pomenovať akciu; dlhší obyčajný text používajte na vysvetlenia. Prázdne pole použije predvolený preklad. Znenie nemení logiku súhlasu; povinný odkaz joobox.eu zostáva.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Obnoviť predvolené texty",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Obnoví pribalené texty vybraného obchodu a jazyka odstránením vlastných úprav. Ostatné jazyky a nastavenia Google nemení. Uloženie/obnova textov automaticky nezvýši revíziu zásad.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Vzhľad",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Farebná predvoľba",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Svetlá",
+                "meaning": "light",
+                "text": "Začnite svetlým pozadím a tmavým textom.",
+                "text_language": "sk"
+              },
+              {
+                "value": "dark",
+                "label": "Tmavá",
+                "meaning": "dark",
+                "text": "Začnite tmavým pozadím a svetlým textom.",
+                "text_language": "sk"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastná",
+                "meaning": "custom_palette",
+                "text": "Použite vlastné farby; overte kontrast v bežnom stave, pri prejdení myšou aj pri fokuse klávesnice.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte východiskovú farebnú paletu. Svetlá alebo Tmavá načíta príslušné farby do editora; Vlastná ponechá individuálne farby. Skontrolujte náhľad a zmeny uložte. Paleta nemení požiadavky na súhlas.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Umiestnenie bannera",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Dole",
+                "meaning": "bottom",
+                "text": "Umiestni banner dole.",
+                "text_language": "sk"
+              },
+              {
+                "value": "top",
+                "label": "Hore",
+                "meaning": "top",
+                "text": "Umiestni banner hore.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte zobrazenie bannera hore alebo dole vo viditeľnej časti stránky. Mení iba polohu; overte, že nezakrýva navigáciu alebo ovládanie pokladne.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Rozloženie bannera",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Celá šírka",
+                "meaning": "bar",
+                "text": "Použije banner cez dostupnú šírku.",
+                "text_language": "sk"
+              },
+              {
+                "value": "card",
+                "label": "Karta",
+                "meaning": "card",
+                "text": "Použije menšiu plávajúcu kartu.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte pás na celú šírku alebo menšiu kartu. Mení tvar bannera, nie dostupné voľby súhlasu. Otestujte dlhé preklady na mobile.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Rozostupy",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Štandardné",
+                "meaning": "standard",
+                "text": "Použije bežné odstupy.",
+                "text_language": "sk"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktné",
+                "meaning": "compact",
+                "text": "Použije menšie odstupy.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte štandardné odsadenie pre čitateľnosť alebo kompaktné pre menší banner. Texty aj ovládanie musia zostať pohodlne čitateľné a použiteľné.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Usporiadanie tlačidiel",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zalamovať",
+                "meaning": "wrap",
+                "text": "Zobrazí tlačidlá vedľa seba, ak je miesto; podľa potreby prejdú do ďalšieho riadka.",
+                "text_language": "sk"
+              },
+              {
+                "value": "stack",
+                "label": "Pod sebou",
+                "meaning": "stack",
+                "text": "Zobrazí tlačidlá pod sebou. Na mobile býva rozloženie čitateľnejšie.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte rozloženie akčných tlačidiel. Mobilné tlačidlá sú samostatná voľba pre úzku obrazovku. Prijatie aj odmietnutie musia zostať rovnako dostupné.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Tlačidlá na mobile",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zalamovať",
+                "meaning": "wrap",
+                "text": "Zobrazí tlačidlá vedľa seba, ak je miesto; podľa potreby prejdú do ďalšieho riadka.",
+                "text_language": "sk"
+              },
+              {
+                "value": "stack",
+                "label": "Pod sebou",
+                "meaning": "stack",
+                "text": "Zobrazí tlačidlá pod sebou. Na mobile býva rozloženie čitateľnejšie.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte rozloženie akčných tlačidiel. Mobilné tlačidlá sú samostatná voľba pre úzku obrazovku. Prijatie aj odmietnutie musia zostať rovnako dostupné.",
+            "text_language": "sk"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Zaoblenie rámu",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Nastavte zaoblenie rohov v pixeloch. 0 znamená hranaté rohy, vyššie hodnoty väčšie zaoblenie. Mení iba vzhľad.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Zaoblenie tlačidiel",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Nastavte zaoblenie rohov v pixeloch. 0 znamená hranaté rohy, vyššie hodnoty väčšie zaoblenie. Mení iba vzhľad.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Hrúbka rámu",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Nastavte hrúbku viditeľného rámu v pixeloch. 0 rám skryje; neodstraňuje indikátor fokusu klávesnice.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Krytie prekrytia",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Nastavte mieru stmavenia prekrytia stránky za dialógom preferencií v percentách. Vyššia hodnota viac zakryje stránku; neznižujte čitateľnosť textu dialógu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Vedľajší text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Nadpis",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Okraj",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialóg — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialóg — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialóg — Vedľajší text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialóg — Nadpis",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialóg — Okraj",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialóg — Prekrytie",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialóg — Nadpisy kategórií",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Odkazy a ovládacie prvky — Odkazy",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Odkazy a ovládacie prvky — Odkaz pri ukázaní kurzorom",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Odkazy a ovládacie prvky — Zameranie odkazu",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Odkazy a ovládacie prvky — Aktívny ovládací prvok",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Odkazy a ovládacie prvky — Neaktívny ovládací prvok",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Odkazy a ovládacie prvky — Okraj ovládacieho prvku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Odkazy a ovládacie prvky — Zameranie ovládacieho prvku",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Odkazy a ovládacie prvky — Zakázaný ovládací prvok",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Prijať všetky — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Prijať všetky — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Prijať všetky — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Prijať všetky — Pozadie pri prejdení",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Prijať všetky — Text pri prejdení",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Prijať všetky — Rám pri prejdení",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Prijať všetky — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Odmietnuť voliteľné — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Odmietnuť voliteľné — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Odmietnuť voliteľné — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Odmietnuť voliteľné — Pozadie pri prejdení",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Odmietnuť voliteľné — Text pri prejdení",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Odmietnuť voliteľné — Rám pri prejdení",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Odmietnuť voliteľné — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Uložiť voľby — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Uložiť voľby — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Uložiť voľby — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Uložiť voľby — Pozadie pri prejdení",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Uložiť voľby — Text pri prejdení",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Uložiť voľby — Rám pri prejdení",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Uložiť voľby — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Nastavenia cookies — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Nastavenia cookies — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Nastavenia cookies — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Nastavenia cookies — Pozadie pri prejdení",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Nastavenia cookies — Text pri prejdení",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Nastavenia cookies — Rám pri prejdení",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Nastavenia cookies — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Zavrieť bez uloženia — Pozadie",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Zavrieť bez uloženia — Hlavný text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Zavrieť bez uloženia — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Zavrieť bez uloženia — Pozadie pri prejdení",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Zavrieť bez uloženia — Text pri prejdení",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Zavrieť bez uloženia — Rám pri prejdení",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Zavrieť bez uloženia — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte farbu alebo zadajte #RRGGBB, napríklad #123047, pre pomenovanú časť a stav. Pozadie/text/rám menia príslušný povrch; Hover platí pod kurzorom, Focus označuje klávesnicové ovládanie. Skontrolujte všetky stavy a čitateľnosť; varovanie je odporúčanie, nie automatická oprava.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Obnoviť farbu",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Obnoví túto jednotlivú farbu podľa aktuálnej palety v editore. Upravené farby zverejníte uložením vzhľadu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Obnoviť predvolený vzhľad",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Po potvrdení obnoví všetky nastavenia vzhľadu tohto obchodu na predvolené hodnoty. Nahradí vlastné farby a geometriu, nie záznamy súhlasu, nastavenia zásad ani texty pre zákazníkov.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Veľkosť náhľadu",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "počítač",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+            "text_language": "sk"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Časť náhľadu",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              },
+              {
+                "value": "dialog",
+                "label": "dialóg",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+            "text_language": "sk"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stav náhľadu",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "bežný stav",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              },
+              {
+                "value": "hover",
+                "label": "ukázanie kurzorom",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              },
+              {
+                "value": "focus",
+                "label": "zameranie klávesnicou",
+                "meaning": "preview",
+                "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Ovládanie náhľadu iba simuluje veľkosť, časť alebo stav v editore. Neukladá preferenciu a nespúšťa meranie. Použite Počítač/Mobil, Banner/Dialóg a Bežný/Prejdenie myšou/Fokus klávesnice na kontrolu všetkých zobrazení.",
+            "text_language": "sk"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Súhlas",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Zaznamenávať rozhodnutia o súhlase",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Zapnuté: zaznamenáva nové výslovné rozhodnutia natívneho bannera pre vybraný obchod. Prvým uložením inicializujte denník. Vypnuté: nové záznamy sa neukladajú, neexpirované zostávajú. Staršie rozhodnutia nemožno spätne vytvoriť. Referencia prehliadača nie je overená totožnosť; odinštalovanie denník vymaže.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Doba uchovávania v dňoch",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Zadajte 30–730 dní; predvolené 180. Staršie dôkazy sa čistia pri aktivite modulu, nie zaručeným plánovačom na pozadí. Zvoľte obdobie podľa zdokumentovaných pravidiel obchodu a samostatne chráňte exporty.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Od (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Vyberte prvý a posledný dátum UTC na zahrnutie do exportu. Interval zahŕňa oba krajné dni a môže mať najviac 367 kalendárnych dní. Pri veľkom exporte použite menšie obdobie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Do (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Vyberte prvý a posledný dátum UTC na zahrnutie do exportu. Interval zahŕňa oba krajné dni a môže mať najviac 367 kalendárnych dní. Pri veľkom exporte použite menšie obdobie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Stiahnuť CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Stiahne záznamy iba vybraného obchodu a obdobia. CSV obsahuje referencie prehliadača, prípadné zákaznícke ID pri prijatí, rozhodnutia a snímky zásad; chráňte ho ako osobné údaje. Stiahnutie záznamy nevymaže. Rozhodnutia externých CMP sa tu neevidujú.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Zoznam modulov",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategória",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nepriradené",
+                "meaning": "unassigned",
+                "text": "Bez priradenej kategórie; pomocník nespustí neznámu/nepriradenú voliteľnú integráciu.",
+                "text_language": "sk"
+              },
+              {
+                "value": "necessary",
+                "label": "Nevyhnutné — vždy aktívne",
+                "meaning": "necessary",
+                "text": "Cez pomocníka vždy aktívne. Použite iba pre nevyhnutné funkcie obchodu, nikdy na obídenie analytického súhlasu. Samotný banner zostáva Nevyhnutný.",
+                "text_language": "sk"
+              },
+              {
+                "value": "preferences",
+                "label": "Predvoľby",
+                "meaning": "preferences",
+                "text": "Napojenú integráciu spustí až po povolení kategórie Preferencie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "analytics",
+                "label": "Analytika",
+                "meaning": "analytics",
+                "text": "Napojenú integráciu spustí až po analytickom súhlase. Neudeľuje tým marketingové povolenie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Napojenú integráciu spustí až po marketingovom súhlase. Google ad_user_data a ad_personalization zostávajú samostatnými voľbami návštevníka.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte kategóriu pre modul a uložte Zoznam modulov. Zaradenie riadi integrácie napojené na API súhlasu, nie ľubovoľné hooky. Zmena zvýši revíziu zásad a vyžiada nové rozhodnutia. GA4/Heureka si zachovávajú analytickú a Meta marketingovú podmienku aj po preradení.",
+            "text_language": "sk"
+          },
+          {
+            "name": "@module_board",
+            "label": "Zoznam modulov",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Vyhľadajte modul podľa názvu alebo identifikátora, vyberte jeho kartu a stlačte Priradiť sem pri kategórii. Odstrániť/Vrátiť do zoznamu zruší jeho priradenie; Uložiť zmeny potvrdí. Samotné hľadanie a presúvanie kariet nič neukladá.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operácie",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložiť",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložiť potvrdí aktuálny formulár pre vybraný obchod; samotné prepnutie alebo výber nič neukladá. V GA4 sa spolu ukladajú Meranie, Objednávky a Pokročilé; samostatné formuláre bannera sa ukladajú oddelene.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika opisuje uložené nastavenia a rozpoznané názvy duplicitných modulov, nie súhlas aktuálneho návštevníka ani dôkaz doručenia. Overte reálny obchod, sieť a účet poskytovateľa. Neprítomnosť rozpoznanej duplicity nie je dôkazom, že v téme, GTM alebo integrácii tretej strany neexistuje duplicita.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizácií",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Skontroluje údaje najnovšieho stabilného vydania na GitHube. Kód nesťahuje ani neinštaluje. Nainštalovaná verzia, najnovšia verzia a čas kontroly UTC sú odlišné údaje; nedostupné neznamená aktuálne. Inštalujte iba inštalačný ZIP vydania s jeho SHA256.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Nájdite rovnaký tab a názov voľby ako vo formulári nastavení. Pri každej voľbe je vysvetlený účinok, čo zadať a význam dostupných možností. Vyberte konkrétny obchod a zmeny potvrďte tlačidlom Uložiť v danej časti.",
+      "default": "Predvolené nastavenie",
+      "expected": "Čo zadať alebo zvoliť",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "empty": "Prázdne",
+      "action": "Akcia; neukladá vlastnú hodnotu",
+      "dynamic": "Podľa obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

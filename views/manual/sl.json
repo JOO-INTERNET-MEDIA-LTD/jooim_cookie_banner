@@ -80,5 +80,1474 @@
       "title": "Avtor in podpora",
       "text": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavitve",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Objavi signale Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Vključeno: izvorna pasica objavlja Googlove privzete privolitve in posodobitve. Izključeno: te ukaze mora upravljati druga namerno nastavljena integracija. Ohranite samo enega upravljavca; izklop Googlu ne daje dovoljenja in ne izključi odločitev pasice po kategorijah.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Prikrivanje oglasnih podatkov",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Vključeno: zahtevajte Googlovo zakrivanje oglaševalskih podatkov, ko je oglasna shramba zavrnjena. Priporočena privzeta nastavitev. Izključeno: ta dodatna Googlova zastavica ni zahtevana. Ne nadomesti privolitve in ne izbriše že poslanih podatkov.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Prenos podatkov prek URL-ja",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Vključeno: dovolite Google URL passthrough za prenos podatkov pripisovanja prek povezav po njegovih pravilih. Izključeno: tega vedenja ne zahtevajte. Pustite izključeno, razen če razumete posledice za URL-je in zasebnost ter ga potrebujete za nastavitev Google.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Vir privolitve",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Samodejno (izvorni Joobox ali preverjeni Cookiebot)",
+                "meaning": "auto",
+                "text": "Najprej uporabite obstoječi izvorni API JOObox, sicer nedvoumno zaznani Cookiebot. Izberite za običajno integrirano nastavitev; ne namesti nobenega upravljavca privolitev.",
+                "text_language": "sl"
+              },
+              {
+                "value": "joobox",
+                "label": "Privolitev za piškotke GDPR in Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Zahtevajte pasico piškotkov JOObox in njeno dejansko odločitev o privolitvi. Izberite, kadar ta pasica upravlja privolitve; če API ni dosegljiv, neobvezno sledenje ostane blokirano.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Uporabite ločeno nameščeni Cookiebot in njegove izrecne odločitve po kategorijah. JOObox ne prikaže druge izvorne pasice ali prevzame Googlovih ukazov privolitev Cookiebota. Cookiebot nastavite in preizkusite ločeno.",
+                "text_language": "sl"
+              },
+              {
+                "value": "custom",
+                "label": "Prilagojen vmesnik CMP",
+                "meaning": "custom",
+                "text": "Drugi CMP uporabite samo prek namerno izdelanega adapterja, ki objavlja njegove preverjene odločitve. Namenjeno je integratorju, ne samodejnemu zaznavanju poljubnega vtičnika piškotkov. Brez adapterja, ki objavlja odločitve, sledenje ostane blokirano.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite upravljavca privolitev, ki ga trgovina dejansko uporablja, in isti vir v sodelujočih modulih. Manjkajoč ali nasprotujoč vir ohrani neobvezno sledenje blokirano; ne izberite drugega vira samo za prisilno merjenje.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Način Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Osnovni (priporočeno)",
+                "meaning": "basic",
+                "text": "Sodelujoče Googlovo merjenje ostane blokirano do ustrezne odobritve. Priporočeno izhodišče, kadar zahtevate odsotnost neobveznega Googlovega merjenja pred privolitvijo.",
+                "text_language": "sl"
+              },
+              {
+                "value": "advanced",
+                "label": "Napredni (merjenje brez piškotkov)",
+                "meaning": "advanced",
+                "text": "Dovolite omejene Googlove zahteve brez piškotkov pred neobvezno privolitvijo. Potrebna sta dodatna potrditev in točno obvestilo obiskovalcu. To ni enako odsotnosti omrežnih zahtev pred privolitvijo.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite, kaj smejo sodelujoče Googlove oznake početi pred neobvezno privolitvijo. To ni stikalo, ki daje obiskovalčevo analitično ali trženjsko privolitev. Heureka in Meta še vedno zahtevata odobritve svojih kategorij.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS naslov pravilnika o piškotkih",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Vnesite celotni HTTPS URL pravilnika piškotkov trgovine, npr. https://example.org/cookies. Pasica povezuje nanj; to polje pravilnika ne napiše namesto vas. Opišite dejanske ponudnike, namene in shranjevanje.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Različica pravilnika",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Vnesite pozitivno celo število. Povečajte ga ob spremembi ponudnikov ali namenov, da se stare shranjene odločitve ob naslednjih nalaganjih strani zavrnejo in obiskovalci znova izberejo. Same kozmetične spremembe barv ne zahtevajo nove revizije.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Neobvezni ID vsebnika GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Neobvezno: vnesite ID vsebnika GTM-, ne ID merjenja G-. Pustite prazno za neposredno integracijo Googlove oznake. Izvorno predlogo privolitev in oznake nastavite v GTM ločeno; istega vsebnika ne nalagajte znova v temi.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Čakanje na privolitev (milisekunde, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Vnesite 0–2000 milisekund; privzeto 500. Google lahko pred merjenjem kratko počaka na obnovljeno privolitev. To ne zakasni pasice in ne čaka neskončno na obiskovalčevo izbiro. Ohranite privzeto vrednost, razen če preizkusi upravičijo spremembo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Dovoljujem merjenje Google brez piškotkov pred neobvezno privolitvijo v naprednem načinu.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Označite šele po namerni izbiri Napredno in pregledu učinka. Brez potrditve modul zavrne shranjevanje Napredno. To je potrditev skrbnika, ne privolitev obiskovalca.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Nameni, ponudniki, imena piškotkov in roki hrambe",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Za vsak jezik trgovine opišite dejanske namene, ponudnike, imena piškotkov in shramb ter trajanja. Uporabite berljivo navadno besedilo, ne sledilne kode. Manjkajoča vsebina uporabi privzeti jezik trgovine; vsak pomemben prevod naj ostane točen.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Besedila trgovine",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Jezik",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Izberite nameščeni jezik trgovine za urejanje. Shrani se spremeni le besedilo tega jezika v trgovini; izbira jezika ne prevaja samodejno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Naslov",
+            "type": "text",
+            "default": "Vaše izbire piškotkov",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Sporočilo o privolitvi",
+            "type": "textarea",
+            "default": "Nujno shranjevanje omogoča delovanje trgovine. Neobvezno ostane izklopljeno do vaše izbire. Nameni in ponudniki so navedeni v pravilniku o piškotkih. Privolitev lahko kadar koli zavrnete, spremenite ali prekličete v nogi strani.",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Gumb: Sprejmi vse",
+            "type": "text",
+            "default": "Sprejmi vse",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Gumb: Zavrni neobvezne",
+            "type": "text",
+            "default": "Zavrni neobvezne",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Gumb: Shrani izbire",
+            "type": "text",
+            "default": "Shrani izbire",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Gumb: Nastavitve piškotkov",
+            "type": "text",
+            "default": "Nastavitve piškotkov",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Gumb: Prekliči privolitev",
+            "type": "text",
+            "default": "Prekliči privolitev",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorija: Nujni — vedno aktivni",
+            "type": "text",
+            "default": "Nujni — vedno aktivni",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorija: Nastavitve",
+            "type": "text",
+            "default": "Nastavitve",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorija: Analitika",
+            "type": "text",
+            "default": "Analitika",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorija: Trženje",
+            "type": "text",
+            "default": "Trženje",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Povezava: Pravilnik o piškotkih in ponudniki",
+            "type": "text",
+            "default": "Pravilnik o piškotkih in ponudniki",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Gumb: Zapri brez shranjevanja",
+            "type": "text",
+            "default": "Zapri brez shranjevanja",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Besedilo avtorstva v nogi",
+            "type": "text",
+            "default": "Modul PrestaShop od",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorija: Pošiljanje uporabniških podatkov Googlu za oglaševanje",
+            "type": "text",
+            "default": "Pošiljanje uporabniških podatkov Googlu za oglaševanje",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorija: Googlovo prilagojeno oglaševanje",
+            "type": "text",
+            "default": "Googlovo prilagojeno oglaševanje",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Obvestilo o naprednem načinu",
+            "type": "textarea",
+            "default": "Google lahko pred vašo izbiro izvaja omejeno merjenje brez piškotkov. Neobvezni piškotki ostanejo izklopljeni do privolitve.",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Sporočilo o napaki beleženja",
+            "type": "textarea",
+            "default": "Vaša izbira je shranjena v tem brskalniku, vendar zapisa privolitve ni bilo mogoče poslati.",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Gumb za ponovitev beleženja",
+            "type": "text",
+            "default": "Ponovi pošiljanje zapisa",
+            "meaning": "text",
+            "text": "Uredite besedilo te oznake ali sporočila. Kratka oznaka gumba naj jasno opiše dejanje; daljše navadno besedilo uporabite samo za razlage. Prazno uporabi priložena privzeta jezikovna besedila. Sprememba besedila ne spreminja logike privolitev; obvezna povezava joobox.eu ostane.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Obnovi privzeta besedila",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Obnovite priložena besedila izbrane trgovine in jezika z odstranitvijo prilagoditev. Drugi jeziki in Googlove nastavitve ostanejo nespremenjeni. Shranjevanje ali obnova ne poveča samodejno revizije pravilnika.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Videz",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Barvna shema",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Svetla",
+                "meaning": "light",
+                "text": "Začnite s svetlimi ozadji in temnim besedilom.",
+                "text_language": "sl"
+              },
+              {
+                "value": "dark",
+                "label": "Temna",
+                "meaning": "dark",
+                "text": "Začnite s temnimi ozadji in svetlim besedilom.",
+                "text_language": "sl"
+              },
+              {
+                "value": "custom",
+                "label": "Po meri",
+                "meaning": "custom_palette",
+                "text": "Uporabite lastne barve; preverite kontrast običajnega stanja, stanja pod kazalcem in fokusa tipkovnice.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite začetno barvno paleto. Svetla ali Temna naloži njene barve v urejevalnik; Po meri ohrani posamezno izbrane barve. Preglejte predogled in shranite videz za uveljavitev sprememb. Nobena paleta ne spremeni zahtevane privolitve.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Položaj pasice",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Spodaj",
+                "meaning": "bottom",
+                "text": "Pasico postavite na dno.",
+                "text_language": "sl"
+              },
+              {
+                "value": "top",
+                "label": "Zgoraj",
+                "meaning": "top",
+                "text": "Pasico postavite na vrh.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite, ali je pasica na vrhu ali dnu vidnega polja. Spremeni se samo položaj; preverite, da ne skriva navigacije ali kontrol zaključka nakupa.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Postavitev pasice",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Celotna širina",
+                "meaning": "bar",
+                "text": "Uporabite pasico prek celotne razpoložljive širine.",
+                "text_language": "sl"
+              },
+              {
+                "value": "card",
+                "label": "Kartica",
+                "meaning": "card",
+                "text": "Uporabite kompaktno plavajočo kartico.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite vrstico polne širine ali manjšo kartico. Spremeni obliko pasice, ne možnosti privolitve. Dolge prevode preizkusite na mobilnih napravah.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Razmiki",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Običajni",
+                "meaning": "standard",
+                "text": "Uporabite običajne razmike.",
+                "text_language": "sl"
+              },
+              {
+                "value": "compact",
+                "label": "Strnjeni",
+                "meaning": "compact",
+                "text": "Uporabite manjše razmike.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite običajne notranje odmike za berljivost ali kompaktne za manjšo pasico. Besedilo in kontrole naj ostanejo prijetni za branje in uporabo.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Razporeditev gumbov",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Prelomi",
+                "meaning": "wrap",
+                "text": "Gumbe postavite drugega ob drugega, kjer prostor dopušča, in po potrebi prelomite v novo vrstico.",
+                "text_language": "sl"
+              },
+              {
+                "value": "stack",
+                "label": "Navpično",
+                "meaning": "stack",
+                "text": "Gumbe postavite drugega pod drugega. Pogosto je berljivejše na mobilnih napravah.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite razporeditev akcijskih gumbov. Mobilni gumbi so ločena izbira za ozke zaslone. Sprejem in zavrnitev naj bosta enako lahko opazna.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilni gumbi",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Prelomi",
+                "meaning": "wrap",
+                "text": "Gumbe postavite drugega ob drugega, kjer prostor dopušča, in po potrebi prelomite v novo vrstico.",
+                "text_language": "sl"
+              },
+              {
+                "value": "stack",
+                "label": "Navpično",
+                "meaning": "stack",
+                "text": "Gumbe postavite drugega pod drugega. Pogosto je berljivejše na mobilnih napravah.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite razporeditev akcijskih gumbov. Mobilni gumbi so ločena izbira za ozke zaslone. Sprejem in zavrnitev naj bosta enako lahko opazna.",
+            "text_language": "sl"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Polmer obrobe",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Nastavite zaobljenost vogalov v slikovnih pikah. 0 pomeni pravokotne vogale; večje vrednosti jih bolj zaoblijo. To je samo vizualna nastavitev.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Polmer gumbov",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Nastavite zaobljenost vogalov v slikovnih pikah. 0 pomeni pravokotne vogale; večje vrednosti jih bolj zaoblijo. To je samo vizualna nastavitev.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Debelina obrobe",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Nastavite debelino vidne obrobe v slikovnih pikah. 0 skrije obrobo; ne odstrani kazalnikov fokusa tipkovnice.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Prekrivnost prekrivanja",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Nastavite odstotek zatemnitve plasti strani za pogovornim oknom nastavitev. Višje vrednosti bolj zakrijejo stran; ne zmanjšajte berljivosti besedila okna.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Pasica — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Pasica — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Pasica — Dodatno besedilo",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Pasica — Naslov",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Pasica — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Pogovorno okno — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Pogovorno okno — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Pogovorno okno — Dodatno besedilo",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Pogovorno okno — Naslov",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Pogovorno okno — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Pogovorno okno — Prekrivanje",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Pogovorno okno — Naslovi kategorij",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Povezave in kontrole — Povezave",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Povezave in kontrole — Povezava pod kazalcem",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Povezave in kontrole — Fokus povezave",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Povezave in kontrole — Aktivna kontrola",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Povezave in kontrole — Neaktivna kontrola",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Povezave in kontrole — Obroba kontrole",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Povezave in kontrole — Fokus kontrole",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Povezave in kontrole — Onemogočena kontrola",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Sprejmi vse — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Sprejmi vse — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Sprejmi vse — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Sprejmi vse — Ozadje ob kazalcu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Sprejmi vse — Besedilo ob kazalcu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Sprejmi vse — Obroba ob kazalcu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Sprejmi vse — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Zavrni neobvezne — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Zavrni neobvezne — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Zavrni neobvezne — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Zavrni neobvezne — Ozadje ob kazalcu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Zavrni neobvezne — Besedilo ob kazalcu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Zavrni neobvezne — Obroba ob kazalcu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Zavrni neobvezne — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Shrani izbire — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Shrani izbire — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Shrani izbire — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Shrani izbire — Ozadje ob kazalcu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Shrani izbire — Besedilo ob kazalcu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Shrani izbire — Obroba ob kazalcu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Shrani izbire — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Nastavitve piškotkov — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Nastavitve piškotkov — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Nastavitve piškotkov — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Nastavitve piškotkov — Ozadje ob kazalcu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Nastavitve piškotkov — Besedilo ob kazalcu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Nastavitve piškotkov — Obroba ob kazalcu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Nastavitve piškotkov — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Zapri brez shranjevanja — Ozadje",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Zapri brez shranjevanja — Glavno besedilo",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Zapri brez shranjevanja — Obroba",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Zapri brez shranjevanja — Ozadje ob kazalcu",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Zapri brez shranjevanja — Besedilo ob kazalcu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Zapri brez shranjevanja — Obroba ob kazalcu",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Zapri brez shranjevanja — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izberite barvo ali vnesite #RRGGBB, npr. #123047, za imenovano komponento in stanje. Ozadje/besedilo/obroba vplivajo na te površine; Pod kazalcem velja pod kazalcem; Fokus označuje navigacijo s tipkovnico. Predoglejte vsa stanja in ohranite berljivo besedilo; opozorilo je nasvet, ne samodejni popravek.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Obnovi barvo",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "To posamezno barvo v urejevalniku obnovite na trenutno prednastavitev. Shranite videz za objavo urejenih barv.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Obnovi privzeti videz",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Po potrditvi obnovite vse nastavitve videza te trgovine na privzete. To zamenja prilagojene barve in geometrijo, ne zapisov privolitev, nastavitev pravilnika ali besedil trgovine.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Velikost predogleda",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "namizno",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              },
+              {
+                "value": "mobile",
+                "label": "mobilno",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+            "text_language": "sl"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Komponenta predogleda",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "pasica",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              },
+              {
+                "value": "dialog",
+                "label": "pogovorno okno",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+            "text_language": "sl"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stanje predogleda",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "običajno",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              },
+              {
+                "value": "hover",
+                "label": "pod kazalcem",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Kontrole predogleda samo simulirajo velikost, komponento ali stanje znotraj urejevalnika. Ne shranjujejo nastavitev in ne pošiljajo sledenja. Za pregled vseh pogledov uporabite Namizno/Mobilno, Pasica/Pogovorno okno in Običajno/Pod kazalcem/Fokus tipkovnice.",
+            "text_language": "sl"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Privolitev",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Beleži odločitve o privolitvi",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Vključeno: beležite nove izrecne odločitve izvorne pasice za izbrano trgovino. Enkrat shranite za inicializacijo dnevnika. Izključeno: ustavite novo beleženje, a ohranite zapise, ki niso potekli. Prejšnjih odločitev ni mogoče obnoviti. Referenca brskalnika ni preverjena osebna identiteta; odstranitev modula izbriše dnevnik.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Dnevi hrambe",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Vnesite 30–730 dni; privzeto 180. Starejši dokazi se odstranijo med dejavnostjo modula, ne po zagotovljenem urniku v ozadju. Izberite obdobje skladno z dokumentirano politiko hrambe trgovine in izvoze zaščitite ločeno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Od (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Izberite prvi in zadnji datum UTC za vključitev. Razpon vključuje oba in lahko zajema največ 367 koledarskih dni. Če bi bil izvoz velik, uporabite manjši razpon.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Do (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Izberite prvi in zadnji datum UTC za vključitev. Razpon vključuje oba in lahko zajema največ 367 koledarskih dni. Če bi bil izvoz velik, uporabite manjši razpon.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Prenesi CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Prenesite zapise samo za izbrano trgovino in časovni razpon. CSV vsebuje reference brskalnikov, ID stranke ob prejemu, kadar je ustrezno, odločitve in posnetke pravilnikov; obravnavajte ga kot osebne podatke. Prenos ne odstrani zapisov. Odločitve zunanjih CMP se tu ne beležijo.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Seznam modulov",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorija",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nedodeljeno",
+                "meaning": "unassigned",
+                "text": "Kategorija ni dodeljena; pomočnik kategorij ne zažene neznane ali nedodeljene neobvezne integracije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "necessary",
+                "label": "Nujni — vedno aktivni",
+                "meaning": "necessary",
+                "text": "Vedno aktivno prek pomočnika. Uporabljajte samo za strogo nujne funkcije trgovine, nikoli za obhod neobvezne analitične privolitve. Sama pasica ostane Nujno.",
+                "text_language": "sl"
+              },
+              {
+                "value": "preferences",
+                "label": "Nastavitve",
+                "meaning": "preferences",
+                "text": "Povezano integracijo zaženite šele po odobritvi kategorije Nastavitve.",
+                "text_language": "sl"
+              },
+              {
+                "value": "analytics",
+                "label": "Analitika",
+                "meaning": "analytics",
+                "text": "Povezano integracijo zaženite šele po analitični privolitvi. To ne daje trženjskega dovoljenja.",
+                "text_language": "sl"
+              },
+              {
+                "value": "marketing",
+                "label": "Trženje",
+                "meaning": "marketing",
+                "text": "Povezano integracijo zaženite šele po trženjski privolitvi. Google ad_user_data in ad_personalization ostajata ločeni obiskovalčevi izbiri.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite kategorijo za izbrani modul in shranite Seznam modulov. Dodelitev nadzoruje integracije, povezane z API privolitev, ne poljubnih kavljev modulov. Spremembe povečajo revizijo pravilnika in zahtevajo nove izbire. GA4/Heureka ohranita analitične zahteve, Meta trženjske tudi po prerazporeditvi.",
+            "text_language": "sl"
+          },
+          {
+            "name": "@module_board",
+            "label": "Seznam modulov",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Iščite po imenu ali identifikatorju modula, izberite njegovo kartico in Dodeli sem ob kategoriji. Odstrani/Vrni na seznam odstrani dodelitev; Shrani uveljavi spremembe. Samo iskanje in premikanje kartic ne shranita ničesar.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Shrani",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Shrani uveljavi trenutni obrazec za izbrano trgovino; sama sprememba stikala ali izbire ne shrani. V GA4 shranjevanje skupaj zajema Merjenje, Naročila in Napredno; ločeni obrazci pasice se shranjujejo neodvisno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika opisuje shranjeno konfiguracijo in prepoznana imena podvojenih modulov, ne privolitve trenutnega obiskovalca ali dokaza dostave. Preverite dejansko trgovino, omrežje in račun ponudnika. Odsotnost prepoznanega dvojnika ne dokazuje, da ni podvojitev v temi, GTM ali tretji strani.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Preverjanje posodobitev",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Preverite metapodatke zadnje stabilne izdaje na GitHubu. Kode ne prenese ali namesti. Nameščena različica, zadnja različica in čas preverjanja UTC so različne vrednosti; nedostopno ne pomeni posodobljeno. Namestite samo namestitveni ZIP izdaje z njegovim SHA256.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Poiščite isti zavihek in ime nastavitve kot v konfiguracijskem obrazcu. Vsak vnos razloži učinek, kaj vnesti in razpoložljive možnosti. Spremenite nastavitve ene trgovine, nato uporabite gumb Shrani v ustreznem razdelku.",
+      "default": "Privzeta vrednost",
+      "expected": "Kaj vnesti / izbrati",
+      "choices": "Razpoložljive možnosti",
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "empty": "Prazno",
+      "action": "Dejanje; brez shranjene vrednosti",
+      "dynamic": "Odvisno od trgovine / izbranega jezika"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

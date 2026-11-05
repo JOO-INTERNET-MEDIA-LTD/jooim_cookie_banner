@@ -1,0 +1,9 @@
+{
+  "files": [
+    "classes/ConsentAdministration.php",
+    "classes/ConsentAppearance.php",
+    "classes/JooboxAdminUi.php",
+    "jooim_cookie_banner.php"
+  ],
+  "sha256": "abe40597c428cf92ca8563747cbf4392e4cd86848e7a41e84d9b7a54ae38942a"
+}

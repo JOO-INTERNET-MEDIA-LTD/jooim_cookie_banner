@@ -80,5 +80,1474 @@
       "title": "Författare och support",
       "text": "Denna kostnadsfria GitHub-modul saknar individuell teknisk support. Installation, konfiguration, produktionstester, uppdateringar och felsökning är betalda Joobox PrestaShop Cloud-tjänster eller avtalas med JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Inställningar",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publicera Google Consent Mode v2-signaler",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "På: den inbyggda bannern publicerar Googles samtyckesstandarder och uppdateringar. Av: en annan avsiktligt konfigurerad integration måste ansvara för kommandona. Ha endast en ansvarig; avstängning ger inte Google tillstånd och inaktiverar inte bannerns kategoribeslut.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Döljning av annonsdata",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "På: begär maskering av Googles annonsdata när annonslagring nekas. Rekommenderat standardvärde. Av: denna extra Google-flagga begärs inte. Den ersätter inte samtycke och raderar inte redan skickade data.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Vidarebefordran av data via URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "På: tillåt Google URL passthrough att överföra attribueringsinformation via länkar enligt dess regler. Av: begär inte detta beteende. Låt vara avstängt om du inte förstår konsekvenserna för URL:er och integritet och behöver det för din Google-konfiguration.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Samtyckeskälla",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatiskt (inbyggd Joobox eller verifierad Cookiebot)",
+                "meaning": "auto",
+                "text": "Använd först befintligt inbyggt JOObox-API, annars en entydigt identifierad Cookiebot. Välj detta för standarduppsättningen med integrering; ingen av samtyckeshanterarna installeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-cookiesamtycke och Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Kräv JOObox-cookiebannern och dess faktiska samtyckesbeslut. Välj när den bannern hanterar samtycke; om dess API är otillgängligt förblir valfri spårning blockerad.",
+                "text_language": "sv"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Använd separat installerad Cookiebot och dess uttryckliga kategoribeslut. JOObox visar ingen andra inbyggd banner och tar inte över Cookiebots Google-samtyckeskommandon. Konfigurera och testa Cookiebot separat.",
+                "text_language": "sv"
+              },
+              {
+                "value": "custom",
+                "label": "Anpassad CMP-adapter",
+                "meaning": "custom",
+                "text": "Använd en annan CMP endast genom en avsiktligt implementerad adapter som publicerar dess verifierade beslut. Detta är avsett för en integratör, inte automatisk identifiering av valfritt cookieplugin. Utan en adapter som publicerar beslut förblir spårningen blockerad.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj den samtyckeshanterare som butiken faktiskt använder och samma källa i samverkande moduler. En saknad eller motstridig källa håller valfri spårning blockerad; välj inte en annan källa enbart för att tvinga fram mätning.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-läge",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Grundläggande (rekommenderat)",
+                "meaning": "basic",
+                "text": "Håll deltagande Google-mätning blockerad tills relevant tillstånd ges. Rekommenderad utgångspunkt när ingen valfri Google-mätning får ske före samtycke.",
+                "text_language": "sv"
+              },
+              {
+                "value": "advanced",
+                "label": "Avancerat (mätning utan cookies)",
+                "meaning": "advanced",
+                "text": "Tillåt begränsade Google-förfrågningar utan cookies före valfritt samtycke. Ytterligare bekräftelse och korrekt besökarinformation krävs. Detta innebär inte att inga nätverksförfrågningar sker före samtycke.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj vad deltagande Google-taggar får göra före valfritt samtycke. Detta är ingen omkopplare som ger analys- eller marknadsföringssamtycke åt besökaren. Heureka och Meta kräver fortfarande sina egna kategoritillstånd.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS-URL till cookiepolicyn",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Ange den fullständiga HTTPS-adressen till butikens cookiepolicy, exempelvis https://example.org/cookies. Bannern länkar dit; fältet skriver inte policyn åt dig. Beskriv faktiska leverantörer, ändamål och lagring.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Policyversion",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Ange ett positivt heltal. Öka det när leverantörer eller ändamål ändras, så att äldre sparade beslut avvisas vid senare sidladdningar och besökare väljer igen. Enbart kosmetiska färgändringar kräver inte en ny revision.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Valfritt GTM-container-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Valfritt: ange GTM-container-ID med GTM-, inte ett mätnings-ID med G-. Lämna tomt för direkt Google-taggintegrering. Konfigurera den inbyggda samtyckesmallen och taggarna i GTM separat; ladda inte samma container igen i temat.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Väntetid på samtycke (millisekunder, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Ange 0–2000 millisekunder; standard 500. Google kan vänta kort på återställt samtycke före mätning. Detta fördröjer inte bannern och väntar inte obegränsat på besökarens val. Behåll standardvärdet om tester inte ger anledning att ändra det.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Jag tillåter Google-mätning utan cookies före valfritt samtycke i avancerat läge.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Markera först efter att du avsiktligt har valt Avancerat och granskat effekten. Utan bekräftelse vägrar modulen spara Avancerat. Detta är administratörens bekräftelse, inte besökarens samtycke.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Ändamål, leverantörer, cookienamn och lagringstider",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Beskriv faktiska ändamål, leverantörer, cookie-/lagringsnamn och livslängder för varje butiksspråk. Använd läsbar klartext, inte spårningskod. Saknat innehåll använder butikens standardspråk; håll alla relevanta översättningar korrekta.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Butikstexter",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Språk",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Välj det installerade butiksspråk som du vill redigera. Endast det språkets butikstexter ändras när formuläret sparas; språkval översätter inte text automatiskt.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Rubrik",
+            "type": "text",
+            "default": "Dina cookieval",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Samtyckesmeddelande",
+            "type": "textarea",
+            "default": "Nödvändig lagring stöder butiken. Valfri lagring är avstängd tills du väljer. Läs om ändamål och leverantörer i cookiepolicyn. Du kan när som helst avvisa, ändra eller återkalla samtycke i sidfoten.",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Knapp: Acceptera alla",
+            "type": "text",
+            "default": "Acceptera alla",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Knapp: Avvisa valfria",
+            "type": "text",
+            "default": "Avvisa valfria",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Knapp: Spara val",
+            "type": "text",
+            "default": "Spara val",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Knapp: Cookieinställningar",
+            "type": "text",
+            "default": "Cookieinställningar",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Knapp: Återkalla samtycke",
+            "type": "text",
+            "default": "Återkalla samtycke",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategori: Nödvändiga — alltid aktiva",
+            "type": "text",
+            "default": "Nödvändiga — alltid aktiva",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategori: Inställningar",
+            "type": "text",
+            "default": "Inställningar",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategori: Statistik",
+            "type": "text",
+            "default": "Statistik",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategori: Marknadsföring",
+            "type": "text",
+            "default": "Marknadsföring",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Länk: Cookiepolicy och leverantörer",
+            "type": "text",
+            "default": "Cookiepolicy och leverantörer",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Knapp: Stäng utan att spara",
+            "type": "text",
+            "default": "Stäng utan att spara",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Tillskrivning i sidfoten",
+            "type": "text",
+            "default": "PrestaShop-modul från",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategori: Skicka användardata till Google för annonsering",
+            "type": "text",
+            "default": "Skicka användardata till Google för annonsering",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategori: Anpassad annonsering från Google",
+            "type": "text",
+            "default": "Anpassad annonsering från Google",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Meddelande om avancerat läge",
+            "type": "textarea",
+            "default": "Google kan utföra begränsad mätning utan cookies före ditt val. Valfria cookies förblir avstängda tills du samtycker.",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Felmeddelande vid registrering",
+            "type": "textarea",
+            "default": "Ditt val har sparats i den här webbläsaren, men samtyckesposten kunde inte skickas.",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Knapp för ny registrering",
+            "type": "text",
+            "default": "Försök registrera igen",
+            "meaning": "text",
+            "text": "Redigera texten som visas för denna etikett eller detta meddelande. En kort knapptext ska tydligt beskriva åtgärden; använd längre klartext endast för förklaringar. Tomt använder medföljande språkstandarder. Textändring ändrar inte samtyckeslogiken; den obligatoriska joobox.eu-länken behålls.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Återställ standardtexter",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Återställ medföljande texter för vald butik och valt språk genom att rensa dess anpassade textåsidosättningar. Andra språk och Google-inställningar ändras inte. Spara/återställ höjer inte policyrevisionen automatiskt.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Utseende",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Färgschema",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Ljust",
+                "meaning": "light",
+                "text": "Börja med ljusa bakgrunder och mörk text.",
+                "text_language": "sv"
+              },
+              {
+                "value": "dark",
+                "label": "Mörkt",
+                "meaning": "dark",
+                "text": "Börja med mörka bakgrunder och ljus text.",
+                "text_language": "sv"
+              },
+              {
+                "value": "custom",
+                "label": "Anpassat",
+                "meaning": "custom_palette",
+                "text": "Använd egna individuella färger; kontrollera kontrasten i normalt läge, under pekaren och vid tangentbordsfokus.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj en startpalett. Ljus eller Mörk laddar palettens färger i redigeraren; Anpassad behåller individuellt valda färger. Granska förhandsvisningen och spara utseendet för att tillämpa ändringar. Ingen palett ändrar vilket samtycke som krävs.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerplacering",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Nederst",
+                "meaning": "bottom",
+                "text": "Placera bannern nederst.",
+                "text_language": "sv"
+              },
+              {
+                "value": "top",
+                "label": "Överst",
+                "meaning": "top",
+                "text": "Placera bannern överst.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj om bannern placeras överst eller nederst i visningsområdet. Detta ändrar bara placeringen; kontrollera att navigering eller kassakontroller inte döljs.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bannerlayout",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Full bredd",
+                "meaning": "bar",
+                "text": "Använd en banner över den tillgängliga bredden.",
+                "text_language": "sv"
+              },
+              {
+                "value": "card",
+                "label": "Kort",
+                "meaning": "card",
+                "text": "Använd ett kompakt flytande kort.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj ett fält i full bredd eller ett mindre kort. Detta ändrar bannerns form, inte tillgängliga samtyckesval. Testa långa översättningar på mobil.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Avstånd",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Använd normala avstånd.",
+                "text_language": "sv"
+              },
+              {
+                "value": "compact",
+                "label": "Kompakt",
+                "meaning": "compact",
+                "text": "Använd mindre avstånd.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj standardavstånd för läsbarhet eller kompakta avstånd för en mindre banner. Håll text och kontroller bekväma att läsa och använda.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Knapplacering",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Radbryt",
+                "meaning": "wrap",
+                "text": "Placera knappar bredvid varandra där utrymmet tillåter och bryt till nästa rad vid behov.",
+                "text_language": "sv"
+              },
+              {
+                "value": "stack",
+                "label": "Stapla",
+                "meaning": "stack",
+                "text": "Placera knappar under varandra. Ofta mer lättläst på mobil.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj hur åtgärdsknapparna ordnas. Mobilknappar är ett separat val för smala skärmar. Gör godkännande och avvisande lika lätta att hitta.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilknappar",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Radbryt",
+                "meaning": "wrap",
+                "text": "Placera knappar bredvid varandra där utrymmet tillåter och bryt till nästa rad vid behov.",
+                "text_language": "sv"
+              },
+              {
+                "value": "stack",
+                "label": "Stapla",
+                "meaning": "stack",
+                "text": "Placera knappar under varandra. Ofta mer lättläst på mobil.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj hur åtgärdsknapparna ordnas. Mobilknappar är ett separat val för smala skärmar. Gör godkännande och avvisande lika lätta att hitta.",
+            "text_language": "sv"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Kantradie",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Ange hörnavrundning i pixlar. 0 ger raka hörn; högre värden rundar dem mer. Detta är endast en visuell inställning.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Knappradie",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Ange hörnavrundning i pixlar. 0 ger raka hörn; högre värden rundar dem mer. Detta är endast en visuell inställning.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Kantbredd",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Ange den synliga kantens tjocklek i pixlar. 0 döljer kanten, men tar inte bort indikatorer för tangentbordsfokus.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Överläggets opacitet",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Ange mörkheten hos sidöverlägget bakom inställningsdialogen i procent. Högre värden döljer mer av sidan; försämra inte dialogtextens läsbarhet.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Sekundärtext",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Rubrik",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialogruta — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialogruta — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialogruta — Sekundär text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialogruta — Rubrik",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialogruta — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialogruta — Överlägg",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialogruta — Kategorirubriker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Länkar och kontroller — Länkar",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Länkar och kontroller — Länk under pekaren",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Länkar och kontroller — Länkfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Länkar och kontroller — Aktiv kontroll",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Länkar och kontroller — Inaktiv kontroll",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Länkar och kontroller — Kontrollkant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Länkar och kontroller — Kontrollfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Länkar och kontroller — Inaktiverad kontroll",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Acceptera alla — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Acceptera alla — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Acceptera alla — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Acceptera alla — Bakgrund vid pekare",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Acceptera alla — Text vid pekare",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Acceptera alla — Kant vid pekare",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Acceptera alla — Tangentbordsfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Avvisa valfria — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Avvisa valfria — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Avvisa valfria — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Avvisa valfria — Bakgrund vid pekare",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Avvisa valfria — Text vid pekare",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Avvisa valfria — Kant vid pekare",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Avvisa valfria — Tangentbordsfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Spara val — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Spara val — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Spara val — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Spara val — Bakgrund vid pekare",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Spara val — Text vid pekare",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Spara val — Kant vid pekare",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Spara val — Tangentbordsfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Cookieinställningar — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Cookieinställningar — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Cookieinställningar — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Cookieinställningar — Bakgrund vid pekare",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Cookieinställningar — Text vid pekare",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Cookieinställningar — Kant vid pekare",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Cookieinställningar — Tangentbordsfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Stäng utan att spara — Bakgrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Stäng utan att spara — Huvudtext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Stäng utan att spara — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Stäng utan att spara — Bakgrund vid pekare",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Stäng utan att spara — Text vid pekare",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Stäng utan att spara — Kant vid pekare",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Stäng utan att spara — Tangentbordsfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Välj en färg eller ange #RRGGBB, exempelvis #123047, för angiven komponent och tillstånd. Bakgrund/text/kant påverkar dessa ytor; Hover gäller under pekaren; Fokus markerar tangentbordsnavigering. Förhandsgranska alla tillstånd och håll texten läsbar; en varning är rådgivande, inte automatisk korrigering.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Återställ färg",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Återställ denna enskilda färg till aktuell förinställning i redigeraren. Spara utseendet för att publicera de redigerade färgerna.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Återställ standardutseende",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Återställ efter bekräftelse alla utseendeinställningar för butiken till standardvärden. Detta ersätter anpassade färger och geometri, inte samtyckesposter, policyinställningar eller butikstexter.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Förhandsvisningens storlek",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "dator",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+            "text_language": "sv"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Förhandsvisad del",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              },
+              {
+                "value": "dialog",
+                "label": "dialog",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+            "text_language": "sv"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Förhandsvisat tillstånd",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              },
+              {
+                "value": "hover",
+                "label": "under pekaren",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Förhandsvisningskontroller simulerar endast storlek, komponent eller tillstånd i redigeraren. De sparar inga inställningar och skickar ingen spårning. Använd Dator/Mobil, Banner/Dialog och Normal/Hover/Tangentbordsfokus för att granska varje vy.",
+            "text_language": "sv"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Samtycke",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Registrera samtyckesbeslut",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "På: registrera nya uttryckliga beslut från den inbyggda bannern för vald butik. Spara en gång för att initiera journalen. Av: stoppa ny registrering men behåll poster som inte löpt ut. Tidigare beslut kan inte återskapas. En webbläsarreferens är inte en verifierad personlig identitet; avinstallation raderar journalen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Lagringsdagar",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Ange 30–730 dagar; standard 180. Äldre bevis tas bort vid modulaktivitet, inte enligt ett garanterat bakgrundsschema. Välj en period som passar butikens dokumenterade lagringspolicy och skydda exporter separat.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Från (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Välj första och sista UTC-datum att inkludera. Intervallet inkluderar båda datumen och får omfatta högst 367 kalenderdagar. Använd ett kortare intervall om exporten skulle bli stor.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Till (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Välj första och sista UTC-datum att inkludera. Intervallet inkluderar båda datumen och får omfatta högst 367 kalenderdagar. Använd ett kortare intervall om exporten skulle bli stor.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Hämta CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Hämta endast poster för vald butik och datumintervall. CSV innehåller webbläsarreferenser, kund-ID vid mottagandet när tillämpligt, beslut och policyögonblicksbilder; behandla det som personuppgifter. Hämtning tar inte bort poster. Externa CMP-beslut registreras inte här.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modullista",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategori",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Ej tilldelad",
+                "meaning": "unassigned",
+                "text": "Ingen kategori tilldelad; kategorihjälpen startar ingen okänd eller otilldelad valfri integration.",
+                "text_language": "sv"
+              },
+              {
+                "value": "necessary",
+                "label": "Nödvändiga — alltid aktiva",
+                "meaning": "necessary",
+                "text": "Alltid aktiv via hjälpen. Använd endast för strikt nödvändig butiksfunktion, aldrig för att kringgå valfritt analyssamtycke. Själva bannern förblir Nödvändig.",
+                "text_language": "sv"
+              },
+              {
+                "value": "preferences",
+                "label": "Inställningar",
+                "meaning": "preferences",
+                "text": "Starta ansluten integration först efter tillstånd för kategorin Inställningar.",
+                "text_language": "sv"
+              },
+              {
+                "value": "analytics",
+                "label": "Statistik",
+                "meaning": "analytics",
+                "text": "Starta ansluten integration först efter analyssamtycke. Detta ger inte marknadsföringstillstånd.",
+                "text_language": "sv"
+              },
+              {
+                "value": "marketing",
+                "label": "Marknadsföring",
+                "meaning": "marketing",
+                "text": "Starta ansluten integration först efter marknadsföringssamtycke. Google ad_user_data och ad_personalization förblir separata besökarval.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj en kategori för vald modul och spara sedan Modullista. Tilldelningen styr integrationer anslutna till samtyckes-API:t, inte godtyckliga modulhookar. Ändringar höjer policyrevisionen och kräver nya val. GA4/Heureka behåller analyskrav och Meta marknadsföringskrav även efter omtilldelning.",
+            "text_language": "sv"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modullista",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Sök efter modulnamn eller identifierare, välj dess kort och välj Tilldela här intill en kategori. Ta bort/Tillbaka till listan tar bort tilldelningen; Spara tillämpar ändringarna. Sökning och flyttning av kort sparar ingenting i sig.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Åtgärder",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spara",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spara tillämpar det aktuella formuläret på vald butik; enbart ändring av en omkopplare eller ett val sparar ingenting. I GA4 sparas Mätning, Beställningar och Avancerat tillsammans; bannerns separata formulär sparas oberoende.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostik",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beskriver sparad konfiguration och identifierade namn på dubblettmoduler, inte en aktuell besökares samtycke eller leveransbevis. Kontrollera den riktiga butiken, nätverket och leverantörskontot. Avsaknad av identifierad dubblett bevisar inte att ingen dubblett finns i tema, GTM eller tredjepartsintegration.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sök efter uppdateringar",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollera metadata för den senaste stabila GitHub-versionen. Ingen kod hämtas eller installeras. Installerad version, senaste version och kontrolltid i UTC är olika värden; otillgänglig betyder inte aktuell. Installera endast versionens installations-ZIP med dess SHA256.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Hitta samma flik och inställningsnamn som i konfigurationsformuläret. Varje post förklarar effekten, vad som ska anges och tillgängliga val. Ändra inställningarna för en butik och använd sedan avsnittets Spara-knapp.",
+      "default": "Standardvärde",
+      "expected": "Vad du ska ange / välja",
+      "choices": "Tillgängliga alternativ",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tomt",
+      "action": "Åtgärd; inget sparat värde",
+      "dynamic": "Beror på butiken / det valda språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,1474 @@
       "title": "Autors un atbalsts",
       "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Iestatījumi",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publicēt Google Consent Mode v2 signālus",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Ieslēgts: vietējais reklāmkarogs publicē Google piekrišanas noklusējumus un atjauninājumus. Izslēgts: šīs komandas jāpārvalda citai apzināti konfigurētai integrācijai. Saglabājiet tikai vienu atbildīgo; izslēgšana nedod Google atļauju un neatspējo reklāmkaroga kategoriju lēmumus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Reklāmas datu aizklāšana",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Ieslēgts: pieprasiet Google reklāmu datu aizklāšanu, kamēr reklāmu glabāšana ir liegta. Ieteicamais noklusējums. Izslēgts: šis papildu Google karogs netiek pieprasīts. Tas neaizstāj piekrišanu un nedzēš jau nosūtītus datus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Datu pārsūtīšana URL adresē",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Ieslēgts: atļaujiet Google URL passthrough nodot attiecinājuma informāciju caur saitēm saskaņā ar tā noteikumiem. Izslēgts: nepieprasiet šo uzvedību. Atstājiet izslēgtu, ja vien neizprotat URL/privātuma sekas un tas nav vajadzīgs Google konfigurācijai.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Piekrišanas avots",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automātiski (iebūvēts Joobox vai pārbaudīts Cookiebot)",
+                "meaning": "auto",
+                "text": "Vispirms izmantojiet esošo vietējo JOObox API, pretējā gadījumā nepārprotami noteiktu Cookiebot. Izvēlieties standarta integrētajai konfigurācijai; neviens piekrišanas pārvaldnieks netiek instalēts.",
+                "text_language": "lv"
+              },
+              {
+                "value": "joobox",
+                "label": "VDAR sīkdatņu piekrišana un Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Pieprasiet JOObox sīkdatņu reklāmkarogu un tā faktisko piekrišanas lēmumu. Izvēlieties, ja piekrišanu pārvalda šis reklāmkarogs; ja API nav pieejams, izvēles izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Izmantojiet atsevišķi instalētu Cookiebot un tā nepārprotamos kategoriju lēmumus. JOObox nerāda otru vietējo reklāmkarogu un nepārņem Cookiebot Google piekrišanas komandas. Konfigurējiet un pārbaudiet Cookiebot atsevišķi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "custom",
+                "label": "Pielāgots CMP adapteris",
+                "meaning": "custom",
+                "text": "Citu CMP izmantojiet tikai ar apzināti ieviestu adapteri, kas publicē tās pārbaudītos lēmumus. Tas paredzēts integratoram, nevis jebkura sīkdatņu spraudņa automātiskai noteikšanai. Bez adaptera, kas publicē lēmumus, izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Atlasiet šī veikala faktiski izmantoto piekrišanas pārvaldnieku un to pašu avotu sadarbības moduļos. Trūkstošs vai konfliktējošs avots saglabā izvēles izsekošanu bloķētu; neizvēlieties citu avotu tikai mērījumu piespiešanai.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google režīms",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Pamata (ieteicams)",
+                "meaning": "basic",
+                "text": "Saglabājiet iesaistītos Google mērījumus bloķētus līdz attiecīgajai atļaujai. Ieteicams sākumpunkts, ja pirms piekrišanas nav pieļaujami izvēles Google mērījumi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "advanced",
+                "label": "Papildu (mērīšana bez sīkdatnēm)",
+                "meaning": "advanced",
+                "text": "Atļaujiet ierobežotus Google pieprasījumus bez sīkdatnēm pirms izvēles piekrišanas. Vajadzīgs papildu apstiprinājums un precīzs apmeklētāja paziņojums. Tas nenozīmē tīkla pieprasījumu neesamību pirms piekrišanas.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties, ko iesaistītie Google tagi drīkst darīt pirms izvēles piekrišanas. Tas nav slēdzis, kas dod analītikas vai mārketinga piekrišanu apmeklētāja vietā. Heureka un Meta joprojām prasa savu kategoriju atļaujas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Sīkdatņu politikas HTTPS adrese",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Ievadiet veikala sīkdatņu politikas pilno HTTPS URL, piemēram, https://example.org/cookies. Reklāmkarogs uz to saistās; lauks neuzraksta politiku jūsu vietā. Aprakstiet faktiskos piegādātājus, nolūkus un glabāšanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Politikas versija",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Ievadiet pozitīvu veselu skaitli. Palieliniet, mainoties piegādātājiem vai nolūkiem, lai vecāki saglabātie lēmumi tiktu noraidīti nākamajās lapu ielādēs un apmeklētāji izvēlētos vēlreiz. Tikai kosmētiskas krāsu izmaiņas pašas par sevi neprasa jaunu redakciju.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Neobligāts GTM konteinera ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Pēc izvēles: ievadiet GTM- konteinera ID, nevis G- mērījuma ID. Atstājiet tukšu tiešai Google taga integrācijai. Vietējo piekrišanas veidni un tagus GTM konfigurējiet atsevišķi; neielādējiet to pašu konteineru atkārtoti motīvā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Piekrišanas gaidīšanas laiks (milisekundes, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Ievadiet 0–2000 milisekundes; noklusējums 500. Google pirms mērīšanas var īsi gaidīt atjaunotu piekrišanu. Tas neaizkavē reklāmkarogu un negaida apmeklētāja izvēli bezgalīgi. Saglabājiet noklusējumu, ja pārbaudes nerāda maiņas iemeslu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Atļauju Google mērījumus bez sīkdatnēm pirms neobligātas piekrišanas papildu režīmā.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Atzīmējiet tikai pēc apzinātas Papildu režīma izvēles un tā ietekmes pārskatīšanas. Bez apstiprinājuma modulis atsakās saglabāt Papildu režīmu. Tas ir administratora apliecinājums, nevis apmeklētāja piekrišana.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Nolūki, sniedzēji, sīkdatņu nosaukumi un glabāšanas termiņi",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Katrai veikala valodai aprakstiet faktiskos nolūkus, piegādātājus, sīkdatņu/glabāšanas nosaukumus un ilgumus. Izmantojiet lasāmu vienkāršu tekstu, nevis izsekošanas kodu. Trūkstošs saturs izmanto veikala noklusējuma valodu; uzturiet visus attiecīgos tulkojumus precīzus.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Veikala teksti",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Valoda",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Izvēlieties instalēto veikala valodu, ko rediģēt. Saglabājot veidlapu, mainās tikai šīs valodas veikala teksti; valodas izvēle tekstu automātiski netulko.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Virsraksts",
+            "type": "text",
+            "default": "Jūsu sīkdatņu izvēle",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Piekrišanas ziņojums",
+            "type": "textarea",
+            "default": "Nepieciešamā glabāšana nodrošina veikala darbību. Neobligātā paliek izslēgta līdz jūsu izvēlei. Mērķi un piegādātāji ir sīkdatņu politikā. Piekrišanu var noraidīt, mainīt vai atsaukt jebkurā laikā kājenē.",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Poga: Pieņemt visas",
+            "type": "text",
+            "default": "Pieņemt visas",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Poga: Noraidīt neobligātās",
+            "type": "text",
+            "default": "Noraidīt neobligātās",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Poga: Saglabāt izvēli",
+            "type": "text",
+            "default": "Saglabāt izvēli",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Poga: Sīkdatņu iestatījumi",
+            "type": "text",
+            "default": "Sīkdatņu iestatījumi",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Poga: Atsaukt piekrišanu",
+            "type": "text",
+            "default": "Atsaukt piekrišanu",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorija: Nepieciešamās — vienmēr aktīvas",
+            "type": "text",
+            "default": "Nepieciešamās — vienmēr aktīvas",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorija: Preferences",
+            "type": "text",
+            "default": "Preferences",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorija: Analītika",
+            "type": "text",
+            "default": "Analītika",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorija: Mārketings",
+            "type": "text",
+            "default": "Mārketings",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Saite: Sīkdatņu politika un piegādātāji",
+            "type": "text",
+            "default": "Sīkdatņu politika un piegādātāji",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Poga: Aizvērt nesaglabājot",
+            "type": "text",
+            "default": "Aizvērt nesaglabājot",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Kājenes autorības teksts",
+            "type": "text",
+            "default": "PrestaShop modulis no",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorija: Lietotāju datu nosūtīšana Google reklāmas nolūkiem",
+            "type": "text",
+            "default": "Lietotāju datu nosūtīšana Google reklāmas nolūkiem",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorija: Google personalizētā reklāma",
+            "type": "text",
+            "default": "Google personalizētā reklāma",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Papildu režīma paziņojums",
+            "type": "textarea",
+            "default": "Google var veikt ierobežotus mērījumus bez sīkdatnēm pirms jūsu izvēles. Neobligātās sīkdatnes paliek izslēgtas līdz piekrišanai.",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Reģistrēšanas kļūdas ziņojums",
+            "type": "textarea",
+            "default": "Jūsu izvēle ir saglabāta šajā pārlūkā, bet piekrišanas ierakstu neizdevās nosūtīt.",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Atkārtotas reģistrēšanas poga",
+            "type": "text",
+            "default": "Mēģināt reģistrēt vēlreiz",
+            "meaning": "text",
+            "text": "Rediģējiet šai etiķetei vai ziņojumam rādīto tekstu. Īsai pogas etiķetei skaidri jāapraksta darbība; garāku vienkāršu tekstu izmantojiet tikai skaidrojumiem. Tukšs izmanto iekļautos valodas noklusējumus. Teksta maiņa nemaina piekrišanas loģiku; obligātā joobox.eu saite paliek.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Atjaunot noklusējuma tekstus",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Atjaunojiet atlasītā veikala/valodas iekļautos tekstus, notīrot pielāgotās teksta pārrakstīšanas. Citas valodas un Google iestatījumi nemainās. Saglabāšana/atjaunošana automātiski nepalielina politikas redakciju.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Izskats",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Krāsu shēma",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Gaiša",
+                "meaning": "light",
+                "text": "Sāciet ar gaišiem foniem un tumšu tekstu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "dark",
+                "label": "Tumša",
+                "meaning": "dark",
+                "text": "Sāciet ar tumšiem foniem un gaišu tekstu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "custom",
+                "label": "Pielāgota",
+                "meaning": "custom_palette",
+                "text": "Izmantojiet savas individuālās krāsas; pārbaudiet kontrastu parastajā stāvoklī, zem rādītāja un tastatūras fokusā.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties sākuma krāsu paleti. Gaišs vai Tumšs ielādē tās krāsas redaktorā; Pielāgots saglabā individuāli izvēlētas krāsas. Pārskatiet priekšskatījumu un saglabājiet izskatu, lai piemērotu izmaiņas. Neviena palete nemaina nepieciešamo piekrišanu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Joslas novietojums",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Apakšā",
+                "meaning": "bottom",
+                "text": "Novietojiet reklāmkarogu apakšā.",
+                "text_language": "lv"
+              },
+              {
+                "value": "top",
+                "label": "Augšā",
+                "meaning": "top",
+                "text": "Novietojiet reklāmkarogu augšā.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties, vai reklāmkarogs atrodas skata augšā vai apakšā. Tas maina tikai novietojumu; pārbaudiet, vai netiek paslēpta navigācija vai norēķinu vadīklas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Joslas izkārtojums",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Pilns platums",
+                "meaning": "bar",
+                "text": "Izmantojiet reklāmkarogu visā pieejamajā platumā.",
+                "text_language": "lv"
+              },
+              {
+                "value": "card",
+                "label": "Kartīte",
+                "meaning": "card",
+                "text": "Izmantojiet kompaktu peldošu kartīti.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties pilna platuma joslu vai mazāku kartīti. Tas maina reklāmkaroga formu, nevis piekrišanas izvēles. Pārbaudiet garus tulkojumus mobilajās ierīcēs.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Atstarpes",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standarta",
+                "meaning": "standard",
+                "text": "Izmantojiet parastas atstarpes.",
+                "text_language": "lv"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktas",
+                "meaning": "compact",
+                "text": "Izmantojiet mazākas atstarpes.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties standarta atstarpes lasāmībai vai kompaktas mazākam reklāmkarogam. Uzturiet tekstu un vadīklas ērti lasāmas un lietojamas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Pogu izkārtojums",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Pārnest rindā",
+                "meaning": "wrap",
+                "text": "Novietojiet pogas blakus, kur pietiek vietas, vajadzības gadījumā pārnesot nākamajā rindā.",
+                "text_language": "lv"
+              },
+              {
+                "value": "stack",
+                "label": "Sakārtot vertikāli",
+                "meaning": "stack",
+                "text": "Novietojiet pogas citu zem citas. Mobilajās ierīcēs bieži vieglāk lasāms.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties darbību pogu izkārtojumu. Mobilās pogas ir atsevišķa izvēle šauriem ekrāniem. Piekrišanai un atteikumam jābūt vienādi viegli atrodamiem.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Pogas tālrunī",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Pārnest rindā",
+                "meaning": "wrap",
+                "text": "Novietojiet pogas blakus, kur pietiek vietas, vajadzības gadījumā pārnesot nākamajā rindā.",
+                "text_language": "lv"
+              },
+              {
+                "value": "stack",
+                "label": "Sakārtot vertikāli",
+                "meaning": "stack",
+                "text": "Novietojiet pogas citu zem citas. Mobilajās ierīcēs bieži vieglāk lasāms.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties darbību pogu izkārtojumu. Mobilās pogas ir atsevišķa izvēle šauriem ekrāniem. Piekrišanai un atteikumam jābūt vienādi viegli atrodamiem.",
+            "text_language": "lv"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Apmales rādiuss",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Iestatiet stūru noapaļojumu pikseļos. 0 nozīmē taisnus stūrus; lielākas vērtības noapaļo vairāk. Tas ir tikai vizuāls iestatījums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Pogu rādiuss",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Iestatiet stūru noapaļojumu pikseļos. 0 nozīmē taisnus stūrus; lielākas vērtības noapaļo vairāk. Tas ir tikai vizuāls iestatījums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Apmales biezums",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Iestatiet redzamās apmales biezumu pikseļos. 0 paslēpj apmali, bet nenoņem tastatūras fokusa indikatorus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Pārklājuma necaurspīdīgums",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Iestatiet lapas pārklājuma tumšumu aiz preferenču dialoga procentos. Lielākas vērtības aizsedz vairāk lapas; nesamaziniet dialoga teksta lasāmību.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Josla — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Josla — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Josla — Papildu teksts",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Josla — Virsraksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Josla — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialogs — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialogs — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialogs — Papildu teksts",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialogs — Virsraksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialogs — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialogs — Pārklājums",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialogs — Kategoriju virsraksti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Saites un vadīklas — Saites",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Saites un vadīklas — Saite zem rādītāja",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Saites un vadīklas — Saites fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Saites un vadīklas — Aktīva vadīkla",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Saites un vadīklas — Neaktīva vadīkla",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Saites un vadīklas — Vadīklas apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Saites un vadīklas — Vadīklas fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Saites un vadīklas — Atspējota vadīkla",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Pieņemt visas — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Pieņemt visas — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Pieņemt visas — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Pieņemt visas — Fons zem kursora",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Pieņemt visas — Teksts zem kursora",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Pieņemt visas — Apmale zem kursora",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Pieņemt visas — Tastatūras fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Noraidīt neobligātās — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Noraidīt neobligātās — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Noraidīt neobligātās — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Noraidīt neobligātās — Fons zem kursora",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Noraidīt neobligātās — Teksts zem kursora",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Noraidīt neobligātās — Apmale zem kursora",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Noraidīt neobligātās — Tastatūras fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Saglabāt izvēli — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Saglabāt izvēli — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Saglabāt izvēli — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Saglabāt izvēli — Fons zem kursora",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Saglabāt izvēli — Teksts zem kursora",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Saglabāt izvēli — Apmale zem kursora",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Saglabāt izvēli — Tastatūras fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Sīkdatņu iestatījumi — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Sīkdatņu iestatījumi — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Sīkdatņu iestatījumi — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Sīkdatņu iestatījumi — Fons zem kursora",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Sīkdatņu iestatījumi — Teksts zem kursora",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Sīkdatņu iestatījumi — Apmale zem kursora",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Sīkdatņu iestatījumi — Tastatūras fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Aizvērt nesaglabājot — Fons",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Aizvērt nesaglabājot — Pamatteksts",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Aizvērt nesaglabājot — Apmale",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Aizvērt nesaglabājot — Fons zem kursora",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Aizvērt nesaglabājot — Teksts zem kursora",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Aizvērt nesaglabājot — Apmale zem kursora",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Aizvērt nesaglabājot — Tastatūras fokuss",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Izvēlieties krāsu vai ievadiet #RRGGBB, piemēram, #123047, norādītajam komponentam un stāvoklim. Fons/teksts/apmale ietekmē šīs virsmas; Hover darbojas zem rādītāja; Fokuss norāda tastatūras navigāciju. Priekšskatiet visus stāvokļus un uzturiet tekstu lasāmu; brīdinājums ir ieteikums, nevis automātisks labojums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Atjaunot krāsu",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Atiestatiet šo atsevišķo krāsu uz redaktora pašreizējo priekšiestatījumu. Saglabājiet izskatu, lai publicētu rediģētās krāsas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Atjaunot noklusējuma izskatu",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Pēc apstiprinājuma atjaunojiet visus veikala izskata iestatījumus uz noklusējumiem. Tas aizstāj pielāgotās krāsas un ģeometriju, nevis piekrišanas ierakstus, politikas iestatījumus vai veikala tekstus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Priekšskatījuma izmērs",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "dators",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "mobile",
+                "label": "mobilais",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Priekšskatījuma komponents",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "reklāmkarogs",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "dialog",
+                "label": "dialogs",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Priekšskatījuma stāvoklis",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "parasts",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "hover",
+                "label": "zem rādītāja",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "focus",
+                "label": "fokuss",
+                "meaning": "preview",
+                "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Priekšskatījuma vadīklas tikai simulē izmēru, komponentu vai stāvokli redaktorā. Tās nesaglabā preferences un nesūta izsekošanu. Izmantojiet Dators/Mobilais, Reklāmkarogs/Dialogs un Parasts/Hover/Tastatūras fokuss, lai apskatītu katru skatu.",
+            "text_language": "lv"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Piekrišana",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Reģistrēt piekrišanas lēmumus",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Ieslēgts: reģistrējiet jaunus nepārprotamus vietējā reklāmkaroga lēmumus atlasītajam veikalam. Saglabājiet vienreiz žurnāla inicializācijai. Izslēgts: pārtrauciet jaunu reģistrāciju, bet saglabājiet nebeigušos ierakstus. Agrākus lēmumus nevar rekonstruēt. Pārlūka atsauce nav pārbaudīta personas identitāte; atinstalēšana dzēš žurnālu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Glabāšanas dienas",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Ievadiet 30–730 dienas; noklusējums 180. Vecāki pierādījumi tiek noņemti moduļa darbības laikā, nevis garantētā fona grafikā. Izvēlieties veikala dokumentētajai glabāšanas politikai atbilstošu periodu un aizsargājiet eksportus atsevišķi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "No (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Atlasiet pirmo un pēdējo iekļaujamo UTC datumu. Intervāls ietver abus datumus un var aptvert līdz 367 kalendārajām dienām. Lielam eksportam izmantojiet mazāku intervālu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Līdz (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Atlasiet pirmo un pēdējo iekļaujamo UTC datumu. Intervāls ietver abus datumus un var aptvert līdz 367 kalendārajām dienām. Lielam eksportam izmantojiet mazāku intervālu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Lejupielādēt CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Lejupielādējiet ierakstus tikai atlasītajam veikalam/datumu intervālam. CSV satur pārlūku atsauces, attiecīgā gadījumā klienta ID saņemšanas brīdī, lēmumus un politikas momentuzņēmumus; uzskatiet tos par personas datiem. Lejupielāde ierakstus nenoņem. Ārēju CMP lēmumi šeit netiek reģistrēti.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Moduļu saraksts",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorija",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nav piešķirts",
+                "meaning": "unassigned",
+                "text": "Nav piešķirtas kategorijas; kategoriju palīgs nesāk nezināmu vai nepiešķirtu izvēles integrāciju.",
+                "text_language": "lv"
+              },
+              {
+                "value": "necessary",
+                "label": "Nepieciešamās — vienmēr aktīvas",
+                "meaning": "necessary",
+                "text": "Vienmēr aktīvs ar palīgu. Izmantojiet tikai stingri nepieciešamai veikala funkcionalitātei, nekad izvēles analītikas piekrišanas apiešanai. Pats reklāmkarogs paliek Nepieciešams.",
+                "text_language": "lv"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferences",
+                "meaning": "preferences",
+                "text": "Sāciet pieslēgto integrāciju tikai pēc Preferenču kategorijas atļaujas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "analytics",
+                "label": "Analītika",
+                "meaning": "analytics",
+                "text": "Sāciet pieslēgto integrāciju tikai pēc analītikas piekrišanas. Tas nepiešķir mārketinga atļauju.",
+                "text_language": "lv"
+              },
+              {
+                "value": "marketing",
+                "label": "Mārketings",
+                "meaning": "marketing",
+                "text": "Sāciet pieslēgto integrāciju tikai pēc mārketinga piekrišanas. Google ad_user_data un ad_personalization paliek atsevišķas apmeklētāja izvēles.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties atlasītā moduļa kategoriju un pēc tam saglabājiet Moduļu sarakstu. Piešķīrums vada integrācijas, kas pieslēgtas piekrišanas API, nevis patvaļīgus moduļu āķus. Izmaiņas palielina politikas redakciju un prasa jaunas izvēles. GA4/Heureka saglabā analītikas prasības un Meta mārketinga prasības arī pēc pārpiešķiršanas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "@module_board",
+            "label": "Moduļu saraksts",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Meklējiet pēc moduļa nosaukuma vai identifikatora, atlasiet tā kartīti un izvēlieties Piešķirt šeit pie kategorijas. Noņemt/Atgriezt sarakstā atceļ piešķīrumu; Saglabāt piemēro izmaiņas. Meklēšana un kartīšu pārvietošana vien neko nesaglabā.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Saglabāt piemēro pašreizējo veidlapu atlasītajam veikalam; tikai slēdža vai izvēles maiņa nesaglabā. GA4 saglabāšana kopā aptver Mērījumus, Pasūtījumus un Papildu; reklāmkaroga atsevišķās veidlapas tiek saglabātas neatkarīgi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika apraksta saglabāto konfigurāciju un atpazītus dublikātmoduļu nosaukumus, nevis pašreizējā apmeklētāja piekrišanu vai piegādes pierādījumu. Pārbaudiet īsto veikalu, tīklu un piegādātāja kontu. Atpazīta dublikāta trūkums nepierāda, ka motīvā, GTM vai trešās puses integrācijā nav dublikāta.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
