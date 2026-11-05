@@ -80,5 +80,1474 @@
       "title": "Autor ja tugi",
       "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Seaded",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Avalda Google Consent Mode v2 signaalid",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Sees: natiivne bänner avaldab Google'i nõusoleku vaikeväärtused ja uuendused. Väljas: nende käskude eest peab vastutama muu teadlikult seadistatud integratsioon. Hoidke ainult üks vastutaja; väljalülitamine ei anna Google'ile luba ega keela bänneri kategooriaotsuseid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Reklaamiandmete varjamine",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Sees: taotlege Google'i reklaamiandmete varjamist, kui reklaamisalvestus on keelatud. Soovitatav vaikeväärtus. Väljas: seda lisalippu Google'ilt ei taotleta. See ei asenda nõusolekut ega kustuta juba saadetud andmeid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Andmete edastamine URL-is",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Sees: lubage Google URL passthrough'l edastada omistamisandmeid linkide kaudu selle reeglite alusel. Väljas: seda käitumist ei taotleta. Jätke välja, kui te ei mõista URL-ide/privaatsuse mõju ega vaja seda Google'i seadistuses.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Nõusoleku allikas",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaatne (Joobox või kontrollitud Cookiebot)",
+                "meaning": "auto",
+                "text": "Kasutage esmalt olemasolevat JOOboxi natiivset API-t, muul juhul üheselt tuvastatud Cookiebotit. Valige see tavapärase integreeritud seadistuse jaoks; kumbagi nõusolekuhaldurit ei paigaldata.",
+                "text_language": "et"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-i küpsisenõusolek ja Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Nõudke JOOboxi küpsisebännerit ja selle tegelikku nõusolekuotsust. Valige, kui nõusolekut haldab see bänner; kui API pole saadaval, jääb valikuline jälgimine blokeerituks.",
+                "text_language": "et"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Kasutage eraldi paigaldatud Cookiebotit ja selle selgesõnalisi kategooriaotsuseid. JOObox ei kuva teist natiivset bännerit ega võta üle Cookieboti Google'i nõusolekukäske. Seadistage ja katsetage Cookiebotit eraldi.",
+                "text_language": "et"
+              },
+              {
+                "value": "custom",
+                "label": "Kohandatud CMP-adapter",
+                "meaning": "custom",
+                "text": "Kasutage muud CMP-d ainult teadlikult rakendatud adapteri kaudu, mis avaldab selle kontrollitud otsused. See on mõeldud integraatorile, mitte suvalise küpsiseplugina automaattuvastuseks. Ilma otsuseid avaldava adapterita jääb jälgimine blokeerituks.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige poe tegelikult kasutatav nõusolekuhaldur ja sama allikas koostööd tegevates moodulites. Puuduv või vastuoluline allikas hoiab valikulise jälgimise blokeerituna; ärge valige teist allikat ainult mõõtmise sundimiseks.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google’i režiim",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Põhirežiim (soovitatav)",
+                "meaning": "basic",
+                "text": "Hoidke osalev Google'i mõõtmine blokeerituna kuni asjakohase loani. Soovitatav lähtekoht, kui enne nõusolekut ei tohi toimuda valikulist Google'i mõõtmist.",
+                "text_language": "et"
+              },
+              {
+                "value": "advanced",
+                "label": "Täpsem (mõõtmine küpsisteta)",
+                "meaning": "advanced",
+                "text": "Lubage piiratud küpsisteta Google'i päringud enne valikulist nõusolekut. Vaja on lisakinnitust ja täpset külastajateavitust. See ei tähenda võrgupäringute puudumist enne nõusolekut.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige, mida osalevad Google'i märgendid võivad teha enne valikulist nõusolekut. See lüliti ei anna külastaja eest analüütika- ega turundusnõusolekut. Heureka ja Meta vajavad endiselt oma kategoorialube.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_policy",
+            "label": "Küpsiste poliitika HTTPS-aadress",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Sisestage poe küpsisepoliitika täielik HTTPS-URL, näiteks https://example.org/cookies. Bänner viitab sellele; väli ei kirjuta poliitikat teie eest. Kirjeldage tegelikke pakkujaid, eesmärke ja salvestust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Poliitika versioon",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Sisestage positiivne täisarv. Suurendage seda pakkujate või eesmärkide muutumisel, et vanemad salvestatud otsused lükataks järgmistel lehelaadimistel tagasi ja külastajad valiksid uuesti. Pelgalt kosmeetilised värvimuudatused ei nõua uut redaktsiooni.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Valikuline GTM-konteineri ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Valikuline: sisestage GTM- konteineri ID, mitte G- mõõtmis-ID. Otsese Google'i märgendi integratsiooni jaoks jätke tühjaks. Seadistage natiivne nõusolekumall ja märgendid GTM-is eraldi; ärge laadige sama konteinerit uuesti teemas.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Nõusoleku ooteaeg (millisekundit, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Sisestage 0–2000 millisekundit; vaikeväärtus 500. Google võib enne mõõtmist korraks oodata taastatud nõusolekut. See ei viivita bännerit ega oota külastaja valikut lõputult. Jätke vaikeväärtus, kui katsetamine ei näita muutmisvajadust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Luban Google’i küpsisteta mõõtmise enne valikulist nõusolekut täpsemas režiimis.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Märkige alles pärast Täpsema režiimi teadlikku valimist ja mõju läbivaatamist. Kinnituseta keeldub moodul Täpsemat režiimi salvestamast. See on administraatori kinnitus, mitte külastaja nõusolek.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Eesmärgid, pakkujad, küpsiste nimed ja säilitamisajad",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Kirjeldage igas poe keeles tegelikke eesmärke, pakkujaid, küpsiste/salvestuste nimesid ja eluigasid. Kasutage loetavat lihtteksti, mitte jälgimiskoodi. Puuduva sisu korral kasutatakse poe vaikekeelt; hoidke kõik asjakohased tõlked täpsed.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Poe tekstid",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Keel",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Valige paigaldatud poe keel, mida soovite muuta. Vormi salvestamisel muutuvad ainult selle keele poe tekstid; keele valimine ei tõlgi teksti automaatselt.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Pealkiri",
+            "type": "text",
+            "default": "Teie küpsisevalikud",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Nõusolekuteade",
+            "type": "textarea",
+            "default": "Vajalik salvestamine toetab poodi. Valikuline salvestamine on kuni teie valikuni välja lülitatud. Eesmärgid ja pakkujad on küpsisepoliitikas. Saate nõusolekust keelduda, seda muuta või tagasi võtta igal ajal jaluses.",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Nupp: Nõustu kõigiga",
+            "type": "text",
+            "default": "Nõustu kõigiga",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Nupp: Keeldu valikulistest",
+            "type": "text",
+            "default": "Keeldu valikulistest",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Nupp: Salvesta valikud",
+            "type": "text",
+            "default": "Salvesta valikud",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Nupp: Küpsiste seaded",
+            "type": "text",
+            "default": "Küpsiste seaded",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Nupp: Võta nõusolek tagasi",
+            "type": "text",
+            "default": "Võta nõusolek tagasi",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategooria: Vajalikud — alati aktiivsed",
+            "type": "text",
+            "default": "Vajalikud — alati aktiivsed",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategooria: Eelistused",
+            "type": "text",
+            "default": "Eelistused",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategooria: Analüütika",
+            "type": "text",
+            "default": "Analüütika",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategooria: Turundus",
+            "type": "text",
+            "default": "Turundus",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Küpsisepoliitika ja pakkujad",
+            "type": "text",
+            "default": "Küpsisepoliitika ja pakkujad",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Nupp: Sulge salvestamata",
+            "type": "text",
+            "default": "Sulge salvestamata",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Jaluse autoritekst",
+            "type": "text",
+            "default": "PrestaShopi mooduli autor",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategooria: Kasutajaandmete saatmine Google’ile reklaami jaoks",
+            "type": "text",
+            "default": "Kasutajaandmete saatmine Google’ile reklaami jaoks",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategooria: Google’i isikupärastatud reklaam",
+            "type": "text",
+            "default": "Google’i isikupärastatud reklaam",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Täpsema režiimi teade",
+            "type": "textarea",
+            "default": "Google võib enne teie valikut teha piiratud mõõtmist ilma küpsisteta. Valikulised küpsised on kuni nõusolekuni välja lülitatud.",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Salvestamise veateade",
+            "type": "textarea",
+            "default": "Teie valik on selles brauseris salvestatud, kuid nõusoleku kirjet ei saanud saata.",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Uuesti salvestamise nupp",
+            "type": "text",
+            "default": "Proovi uuesti salvestada",
+            "meaning": "text",
+            "text": "Muutke selle sildi või teate kuvatavat teksti. Lühike nupusilt peaks tegevust selgelt kirjeldama; pikemat lihtteksti kasutage ainult selgitusteks. Tühi kasutab kaasasolevaid keele vaikeväärtusi. Sõnastuse muutmine ei muuda nõusolekuloogikat; kohustuslik joobox.eu link jääb alles.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Taasta vaiketekstid",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Taastage valitud poe/keele kaasasolevad tekstid, eemaldades kohandatud tekstiülekirjutused. Teised keeled ja Google'i seaded ei muutu. Salvestamine/taastamine ei suurenda poliitika redaktsiooni automaatselt.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Välimus",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Värviskeem",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Hele",
+                "meaning": "light",
+                "text": "Alustage heledate taustade ja tumeda tekstiga.",
+                "text_language": "et"
+              },
+              {
+                "value": "dark",
+                "label": "Tume",
+                "meaning": "dark",
+                "text": "Alustage tumedate taustade ja heleda tekstiga.",
+                "text_language": "et"
+              },
+              {
+                "value": "custom",
+                "label": "Kohandatud",
+                "meaning": "custom_palette",
+                "text": "Kasutage oma värve; kontrollige kontrasti tavaolekus, kursori all ja klaviatuurifookuses.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige algne värvipalett. Hele või Tume laadib paleti värvid redaktorisse; Kohandatud säilitab eraldi valitud värvid. Vaadake eelvaadet ja salvestage välimus muudatuste rakendamiseks. Ükski palett ei muuda nõutavat nõusolekut.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bänneri asukoht",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "All",
+                "meaning": "bottom",
+                "text": "Paigutage bänner alla.",
+                "text_language": "et"
+              },
+              {
+                "value": "top",
+                "label": "Ülal",
+                "meaning": "top",
+                "text": "Paigutage bänner üles.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige, kas bänner asub vaateala üla- või alaservas. Muutub ainult paigutus; kontrollige, et navigeerimine või kassajuhtelemendid ei oleks peidetud.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bänneri paigutus",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Täislaius",
+                "meaning": "bar",
+                "text": "Kasutage kogu saadaoleva laiusega bännerit.",
+                "text_language": "et"
+              },
+              {
+                "value": "card",
+                "label": "Kaart",
+                "meaning": "card",
+                "text": "Kasutage kompaktset hõljuvat kaarti.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige täislaiusega riba või väiksem kaart. Muutub bänneri kuju, mitte nõusolekuvalikud. Katsetage pikki tõlkeid mobiilis.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Vahed",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Tavaline",
+                "meaning": "standard",
+                "text": "Kasutage tavalisi vahesid.",
+                "text_language": "et"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktne",
+                "meaning": "compact",
+                "text": "Kasutage väiksemaid vahesid.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige loetavuseks standardsed vahed või väiksema bänneri jaoks kompaktsed vahed. Hoidke tekst ja juhtelemendid mugavalt loetavad ja kasutatavad.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Nuppude paigutus",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Reamurdmine",
+                "meaning": "wrap",
+                "text": "Paigutage nupud kõrvuti, kui ruumi on, vajadusel järgmisele reale murdes.",
+                "text_language": "et"
+              },
+              {
+                "value": "stack",
+                "label": "Virnastatud",
+                "meaning": "stack",
+                "text": "Paigutage nupud üksteise alla. Sageli mobiilis paremini loetav.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige tegevusnuppude paigutus. Mobiilinupud on eraldi valik kitsastele ekraanidele. Hoidke nõustumine ja keeldumine võrdselt leitavad.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobiilinupud",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Reamurdmine",
+                "meaning": "wrap",
+                "text": "Paigutage nupud kõrvuti, kui ruumi on, vajadusel järgmisele reale murdes.",
+                "text_language": "et"
+              },
+              {
+                "value": "stack",
+                "label": "Virnastatud",
+                "meaning": "stack",
+                "text": "Paigutage nupud üksteise alla. Sageli mobiilis paremini loetav.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige tegevusnuppude paigutus. Mobiilinupud on eraldi valik kitsastele ekraanidele. Hoidke nõustumine ja keeldumine võrdselt leitavad.",
+            "text_language": "et"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Äärise raadius",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Määrake nurkade ümardus pikslites. 0 tähendab kandilisi nurki; suuremad väärtused ümardavad rohkem. See on ainult visuaalne seade.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Nuppude raadius",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Määrake nurkade ümardus pikslites. 0 tähendab kandilisi nurki; suuremad väärtused ümardavad rohkem. See on ainult visuaalne seade.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Äärise laius",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Määrake nähtava äärise paksus pikslites. 0 peidab äärise, kuid ei eemalda klaviatuurifookuse indikaatoreid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Ülekatte läbipaistmatus",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Määrake eelistuste dialoogi taga oleva lehekatte tumedus protsentides. Suuremad väärtused varjavad rohkem lehte; ärge vähendage dialoogiteksti loetavust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Bänner — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Bänner — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Bänner — Teisene tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Bänner — Pealkiri",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Bänner — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialoog — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialoog — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialoog — Teisene tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialoog — Pealkiri",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialoog — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialoog — Ülekate",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialoog — Kategooriate pealkirjad",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Lingid ja juhtelemendid — Lingid",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Lingid ja juhtelemendid — Link kursori all",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Lingid ja juhtelemendid — Lingi fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Lingid ja juhtelemendid — Aktiivne juhtelement",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Lingid ja juhtelemendid — Mitteaktiivne juhtelement",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Lingid ja juhtelemendid — Juhtelemendi ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Lingid ja juhtelemendid — Juhtelemendi fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Lingid ja juhtelemendid — Keelatud juhtelement",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Nõustu kõigiga — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Nõustu kõigiga — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Nõustu kõigiga — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Nõustu kõigiga — Taust osutamisel",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Nõustu kõigiga — Tekst osutamisel",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Nõustu kõigiga — Ääris osutamisel",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Nõustu kõigiga — Klaviatuuri fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Keeldu valikulistest — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Keeldu valikulistest — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Keeldu valikulistest — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Keeldu valikulistest — Taust osutamisel",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Keeldu valikulistest — Tekst osutamisel",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Keeldu valikulistest — Ääris osutamisel",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Keeldu valikulistest — Klaviatuuri fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Salvesta valikud — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Salvesta valikud — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Salvesta valikud — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Salvesta valikud — Taust osutamisel",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Salvesta valikud — Tekst osutamisel",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Salvesta valikud — Ääris osutamisel",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Salvesta valikud — Klaviatuuri fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Küpsiste seaded — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Küpsiste seaded — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Küpsiste seaded — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Küpsiste seaded — Taust osutamisel",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Küpsiste seaded — Tekst osutamisel",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Küpsiste seaded — Ääris osutamisel",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Küpsiste seaded — Klaviatuuri fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Sulge salvestamata — Taust",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Sulge salvestamata — Põhitekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Sulge salvestamata — Ääris",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Sulge salvestamata — Taust osutamisel",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Sulge salvestamata — Tekst osutamisel",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Sulge salvestamata — Ääris osutamisel",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Sulge salvestamata — Klaviatuuri fookus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Valige värv või sisestage #RRGGBB, näiteks #123047, nimetatud komponendi ja oleku jaoks. Taust/tekst/ääris mõjutavad neid pindu; Hover kehtib kursori all; Fookus näitab klaviatuuriga navigeerimist. Vaadake kõiki olekuid ja hoidke tekst loetav; hoiatus on nõuanne, mitte automaatparandus.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Taasta värv",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Lähtestage see üksik värv redaktori praegusele eelseadele. Salvestage välimus muudetud värvide avaldamiseks.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Taasta vaikevälimus",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Taastage kinnitamise järel kõik poe välimusseaded vaikeväärtustele. See asendab kohandatud värvid ja geomeetria, mitte nõusolekukirjed, poliitikaseaded või poe tekstid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Eelvaate suurus",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "arvuti",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              },
+              {
+                "value": "mobile",
+                "label": "mobiil",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+            "text_language": "et"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Eelvaate osa",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "bänner",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              },
+              {
+                "value": "dialog",
+                "label": "dialoog",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+            "text_language": "et"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Eelvaate olek",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "tavaline",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              },
+              {
+                "value": "hover",
+                "label": "kursori all",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              },
+              {
+                "value": "focus",
+                "label": "fookus",
+                "meaning": "preview",
+                "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Eelvaate juhtelemendid ainult simuleerivad redaktoris suurust, komponenti või olekut. Need ei salvesta eelistust ega saada jälgimisandmeid. Kasutage iga vaate kontrollimiseks Arvuti/Mobiil, Bänner/Dialoog ja Tavaline/Hover/Klaviatuurifookus.",
+            "text_language": "et"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Nõusolek",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Salvesta nõusolekuotsused",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Sees: registreerige valitud poe uued selgesõnalised natiivse bänneri otsused. Päeviku algatamiseks salvestage üks kord. Väljas: lõpetage uus registreerimine, kuid säilitage aegumata kirjed. Varasemaid otsuseid ei saa taastada. Brauseriviide ei ole kontrollitud isikuidentiteet; eemaldamine kustutab päeviku.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Säilitamispäevad",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Sisestage 30–730 päeva; vaikeväärtus 180. Vanemad tõendid eemaldatakse mooduli tegevuse ajal, mitte garanteeritud taustagraafikuga. Valige poe dokumenteeritud säilituspoliitikaga sobiv aeg ja kaitske ekspordifaile eraldi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Alates (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Valige esimene ja viimane kaasatav UTC-kuupäev. Vahemik sisaldab mõlemat kuupäeva ja võib hõlmata kuni 367 kalendripäeva. Suure ekspordi korral kasutage väiksemat vahemikku.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Kuni (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Valige esimene ja viimane kaasatav UTC-kuupäev. Vahemik sisaldab mõlemat kuupäeva ja võib hõlmata kuni 367 kalendripäeva. Suure ekspordi korral kasutage väiksemat vahemikku.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Laadi CSV alla",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Laadige kirjed alla ainult valitud poe ja kuupäevavahemiku jaoks. CSV sisaldab brauseriviiteid, vajadusel kliendi ID-d vastuvõtuhetkel, otsuseid ja poliitika hetktõmmiseid; käsitlege seda isikuandmetena. Allalaadimine ei eemalda kirjeid. Väliste CMP-de otsuseid siin ei registreerita.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Mooduliloend",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategooria",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Määramata",
+                "meaning": "unassigned",
+                "text": "Kategooriat pole määratud; kategooriaabiline ei käivita tundmatut või määramata valikulist integratsiooni.",
+                "text_language": "et"
+              },
+              {
+                "value": "necessary",
+                "label": "Vajalikud — alati aktiivsed",
+                "meaning": "necessary",
+                "text": "Abilise kaudu alati aktiivne. Kasutage ainult rangelt vajalikuks poefunktsiooniks, mitte kunagi valikulise analüütikanõusoleku vältimiseks. Bänner ise jääb Vajalikuks.",
+                "text_language": "et"
+              },
+              {
+                "value": "preferences",
+                "label": "Eelistused",
+                "meaning": "preferences",
+                "text": "Käivitage ühendatud integratsioon alles pärast Eelistuste kategooria lubamist.",
+                "text_language": "et"
+              },
+              {
+                "value": "analytics",
+                "label": "Analüütika",
+                "meaning": "analytics",
+                "text": "Käivitage ühendatud integratsioon alles pärast analüütikanõusolekut. See ei anna turundusluba.",
+                "text_language": "et"
+              },
+              {
+                "value": "marketing",
+                "label": "Turundus",
+                "meaning": "marketing",
+                "text": "Käivitage ühendatud integratsioon alles pärast turundusnõusolekut. Google ad_user_data ja ad_personalization jäävad eraldi külastajavalikuteks.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige valitud moodulile kategooria ja salvestage seejärel Mooduliloend. Määrang juhib nõusoleku API-ga ühendatud integratsioone, mitte suvalisi moodulihaake. Muudatused tõstavad poliitika redaktsiooni ja nõuavad uusi valikuid. GA4/Heureka säilitavad analüütikanõuded ja Meta turundusnõuded ka pärast ümbermääramist.",
+            "text_language": "et"
+          },
+          {
+            "name": "@module_board",
+            "label": "Mooduliloend",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Otsige mooduli nime või tunnuse järgi, valige kaart ja seejärel kategooria kõrval Määra siia. Eemalda/Tagasi loendisse eemaldab määrangu; Salvesta rakendab muudatused. Otsimine ja kaartide liigutamine üksi ei salvesta midagi.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvesta rakendab praeguse vormi valitud poele; pelgalt lüliti või valiku muutmine ei salvesta. GA4 puhul salvestatakse Mõõtmine, Tellimused ja Täpsemalt koos; bänneri eraldi vormid salvestatakse sõltumatult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika kirjeldab salvestatud seadistust ja tuvastatud duplikaatmoodulite nimesid, mitte jooksva külastaja nõusolekut ega kohaletoimetamise tõendit. Kontrollige tegelikku poodi, võrku ja pakkuja kontot. Tuvastatud duplikaadi puudumine ei tõesta, et teemas, GTM-is või kolmanda osapoole integratsioonis pole duplikaati.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

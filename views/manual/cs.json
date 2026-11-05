@@ -80,5 +80,1474 @@
       "title": "Autor a podpora",
       "text": "Bezplatný modul nemá individuální technickou podporu. Instalace, konfigurace, produkční testy, aktualizace a řešení problémů jsou placené služby Joobox PrestaShop Cloud nebo služby výslovně dohodnuté s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavení",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Odesílat signály Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Zapnuto: nativní banner zveřejňuje výchozí hodnoty a aktualizace souhlasu Google. Vypnuto: tyto příkazy musí spravovat jiná záměrně nakonfigurovaná integrace. Zachovejte jediného správce; vypnutí nedává Googlu oprávnění ani nevypíná rozhodnutí banneru podle kategorií.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Skrytí reklamních údajů",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Zapnuto: požádejte Google o redakci reklamních dat při odmítnutém reklamním úložišti. Doporučená výchozí hodnota. Vypnuto: tento dodatečný příznak Google se nevyžaduje. Nenahrazuje souhlas ani nemaže již odeslaná data.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Přenos údajů přes URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Zapnuto: povolte Google URL passthrough pro předávání atribučních informací přes odkazy podle jeho pravidel. Vypnuto: toto chování nevyžadujte. Ponechte vypnuté, pokud nerozumíte dopadům na URL a soukromí a nepotřebujete je pro své nastavení Google.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Zdroj souhlasu",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaticky (nativní Joobox nebo ověřený Cookiebot)",
+                "meaning": "auto",
+                "text": "Nejprve použijte existující nativní API JOObox, jinak jednoznačně rozpoznaný Cookiebot. Vyberte pro standardní integrované nastavení; tato možnost neinstaluje ani jednoho správce souhlasu.",
+                "text_language": "cs"
+              },
+              {
+                "value": "joobox",
+                "label": "Souhlas s cookies podle GDPR a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vyžadujte cookie banner JOObox a jeho skutečné rozhodnutí o souhlasu. Vyberte, když souhlas spravuje tento banner; není-li jeho API dostupné, volitelné sledování zůstane zablokované.",
+                "text_language": "cs"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Použijte samostatně nainstalovaný Cookiebot a jeho výslovná rozhodnutí podle kategorií. JOObox nezobrazuje druhý nativní banner ani nepřebírá příkazy souhlasu Google od Cookiebotu. Cookiebot nastavte a otestujte samostatně.",
+                "text_language": "cs"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastní adaptér CMP",
+                "meaning": "custom",
+                "text": "Jinou CMP použijte pouze přes záměrně implementovaný adaptér, který zveřejňuje její ověřená rozhodnutí. Je to možnost pro integrátora, nikoli automatická detekce libovolného cookie pluginu. Bez adaptéru zveřejňujícího rozhodnutí zůstane sledování zablokované.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte správce souhlasu, kterého tento obchod skutečně používá, a stejný zdroj ve spolupracujících modulech. Chybějící nebo rozporný zdroj ponechá volitelné sledování zablokované; nevybírejte jiný zdroj jen kvůli vynucení měření.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Režim Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Základní (doporučený)",
+                "meaning": "basic",
+                "text": "Ponechte zapojené měření Google zablokované do příslušného povolení. Doporučený výchozí bod, pokud před souhlasem nechcete žádné volitelné měření Google.",
+                "text_language": "cs"
+              },
+              {
+                "value": "advanced",
+                "label": "Pokročilý (měření bez cookies)",
+                "meaning": "advanced",
+                "text": "Povolte omezené požadavky Google bez cookies před volitelným souhlasem. Je nutné další potvrzení a přesné informování návštěvníka. Není to totéž jako žádné síťové požadavky před souhlasem.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte, co mohou zapojené značky Google dělat před volitelným souhlasem. Není to přepínač udělující analytický nebo marketingový souhlas návštěvníka. Heureka a Meta stále vyžadují vlastní povolení příslušných kategorií.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS adresa zásad cookies",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Zadejte úplnou HTTPS URL cookie zásad tohoto obchodu, například https://example.org/cookies. Banner na ně odkazuje; pole zásady nenapíše za vás. Popište skutečné dodavatele, účely a úložiště.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Revize zásad",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Zadejte kladné celé číslo. Zvyšte je při změně dodavatelů nebo účelů, aby se starší uložená rozhodnutí při pozdějším načtení stránek odmítla a návštěvníci vybrali znovu. Samotné kosmetické změny barev nevyžadují novou revizi.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Volitelné ID kontejneru GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Volitelné: zadejte ID kontejneru GTM-, nikoli ID měření G-. Pro přímou integraci značky Google ponechte prázdné. Nativní šablonu souhlasu a značky v GTM nastavte samostatně; stejný kontejner znovu nenačítejte v šabloně obchodu.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Čekání na souhlas (milisekundy, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Zadejte 0–2000 milisekund; výchozí hodnota je 500. Google může před měřením krátce počkat na obnovený souhlas. Nezpožďuje to banner ani nečeká neomezeně na volbu návštěvníka. Ponechte výchozí hodnotu, pokud testy neukážou důvod ke změně.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Povoluji měření Google bez cookies před volitelným souhlasem v pokročilém režimu.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Zaškrtněte pouze po záměrném výběru Pokročilého režimu a posouzení jeho účinku. Bez potvrzení modul odmítne Pokročilý režim uložit. Jde o potvrzení administrátora, nikoli souhlas návštěvníka.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Účely, dodavatelé, názvy cookies a doby uchování",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Pro každý jazyk obchodu popište skutečné účely, dodavatele, názvy cookies a úložišť a doby jejich trvání. Používejte čitelný prostý text, nikoli sledovací kód. Chybějící obsah použije výchozí jazyk obchodu; udržujte každý relevantní překlad přesný.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Texty obchodu",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Jazyk",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Vyberte nainstalovaný jazyk obchodu, který chcete upravit. Při uložení formuláře se změní pouze texty tohoto jazyka ve výloze; výběr jazyka text automaticky nepřekládá.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Nadpis",
+            "type": "text",
+            "default": "Vaše volby cookies",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Zpráva o souhlasu",
+            "type": "textarea",
+            "default": "Nezbytné úložiště zajišťuje chod obchodu. Volitelné úložiště zůstává vypnuté do vaší volby. Účely a dodavatele najdete v zásadách cookies. Souhlas můžete kdykoli odmítnout, změnit nebo odvolat v zápatí.",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Tlačítko: Přijmout vše",
+            "type": "text",
+            "default": "Přijmout vše",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Tlačítko: Odmítnout volitelné",
+            "type": "text",
+            "default": "Odmítnout volitelné",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Tlačítko: Uložit volby",
+            "type": "text",
+            "default": "Uložit volby",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Tlačítko: Nastavení cookies",
+            "type": "text",
+            "default": "Nastavení cookies",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Tlačítko: Odvolat souhlas",
+            "type": "text",
+            "default": "Odvolat souhlas",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorie: Nezbytné — vždy aktivní",
+            "type": "text",
+            "default": "Nezbytné — vždy aktivní",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorie: Předvolby",
+            "type": "text",
+            "default": "Předvolby",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorie: Analytika",
+            "type": "text",
+            "default": "Analytika",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Odkaz: Zásady cookies a dodavatelé",
+            "type": "text",
+            "default": "Zásady cookies a dodavatelé",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Tlačítko: Zavřít bez uložení",
+            "type": "text",
+            "default": "Zavřít bez uložení",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Text atribuce v zápatí",
+            "type": "text",
+            "default": "Modul PrestaShop od",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorie: Odesílat údaje uživatelů Googlu pro reklamu",
+            "type": "text",
+            "default": "Odesílat údaje uživatelů Googlu pro reklamu",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorie: Personalizovaná reklama Google",
+            "type": "text",
+            "default": "Personalizovaná reklama Google",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Upozornění na pokročilý režim",
+            "type": "textarea",
+            "default": "Google může před vaší volbou provádět omezené měření bez cookies. Volitelné cookies zůstávají vypnuté do udělení souhlasu.",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Zpráva o chybě záznamu",
+            "type": "textarea",
+            "default": "Vaše volba je uložená v tomto prohlížeči, ale záznam souhlasu se nepodařilo odeslat.",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Tlačítko opakování záznamu",
+            "type": "text",
+            "default": "Zopakovat odeslání záznamu",
+            "meaning": "text",
+            "text": "Upravte text zobrazený pro tento popisek nebo zprávu. Krátký popisek tlačítka má jasně popisovat jeho akci; delší prostý text používejte pouze pro vysvětlení. Prázdné použije přibalené výchozí texty jazyka. Změna textu nemění logiku souhlasu; povinný odkaz joobox.eu zůstává.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Obnovit výchozí texty",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Obnovte přibalené texty vybraného obchodu a jazyka odstraněním jejich vlastních přepsání. Ostatní jazyky a nastavení Google zůstanou beze změny. Uložení ani obnovení automaticky nezvýší revizi zásad.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Vzhled",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Barevná předvolba",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Světlá",
+                "meaning": "light",
+                "text": "Začněte se světlými pozadími a tmavým textem.",
+                "text_language": "cs"
+              },
+              {
+                "value": "dark",
+                "label": "Tmavá",
+                "meaning": "dark",
+                "text": "Začněte s tmavými pozadími a světlým textem.",
+                "text_language": "cs"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastní",
+                "meaning": "custom_palette",
+                "text": "Použijte vlastní jednotlivé barvy; zkontrolujte kontrast v běžném stavu, při najetí a při fokusu klávesnice.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte počáteční barevnou paletu. Světlá nebo Tmavá načte barvy dané palety do editoru; Vlastní zachová jednotlivě vybrané barvy. Zkontrolujte náhled a uložte vzhled pro použití změn. Žádná paleta nemění požadovaný souhlas.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Umístění banneru",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Dole",
+                "meaning": "bottom",
+                "text": "Umístěte banner dolů.",
+                "text_language": "cs"
+              },
+              {
+                "value": "top",
+                "label": "Nahoře",
+                "meaning": "top",
+                "text": "Umístěte banner nahoru.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte umístění banneru nahoře nebo dole ve viditelné oblasti okna. Mění se pouze poloha; zkontrolujte, zda nezakrývá navigaci nebo ovládání dokončení nákupu.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Rozložení banneru",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Celá šířka",
+                "meaning": "bar",
+                "text": "Použijte banner přes dostupnou šířku.",
+                "text_language": "cs"
+              },
+              {
+                "value": "card",
+                "label": "Karta",
+                "meaning": "card",
+                "text": "Použijte kompaktní plovoucí kartu.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte lištu přes celou šířku nebo menší kartu. Mění to tvar banneru, nikoli dostupné volby souhlasu. Dlouhé překlady otestujte na mobilu.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Rozestupy",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standardní",
+                "meaning": "standard",
+                "text": "Použijte běžné rozestupy.",
+                "text_language": "cs"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktní",
+                "meaning": "compact",
+                "text": "Použijte menší rozestupy.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte standardní vnitřní odsazení pro čitelnost nebo kompaktní pro menší banner. Text a ovládání musí zůstat pohodlné ke čtení a používání.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Uspořádání tlačítek",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zalamovat",
+                "meaning": "wrap",
+                "text": "Umístěte tlačítka vedle sebe, kde to prostor dovolí, a podle potřeby je zalomte na další řádek.",
+                "text_language": "cs"
+              },
+              {
+                "value": "stack",
+                "label": "Pod sebou",
+                "meaning": "stack",
+                "text": "Umístěte tlačítka pod sebe. Na mobilu je to často čitelnější.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte uspořádání akčních tlačítek. Mobilní tlačítka jsou samostatná volba pro úzké obrazovky. Přijetí i odmítnutí musí být stejně snadno dohledatelné.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Tlačítka na mobilu",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Zalamovat",
+                "meaning": "wrap",
+                "text": "Umístěte tlačítka vedle sebe, kde to prostor dovolí, a podle potřeby je zalomte na další řádek.",
+                "text_language": "cs"
+              },
+              {
+                "value": "stack",
+                "label": "Pod sebou",
+                "meaning": "stack",
+                "text": "Umístěte tlačítka pod sebe. Na mobilu je to často čitelnější.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte uspořádání akčních tlačítek. Mobilní tlačítka jsou samostatná volba pro úzké obrazovky. Přijetí i odmítnutí musí být stejně snadno dohledatelné.",
+            "text_language": "cs"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Zaoblení rámu",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Nastavte zaoblení rohů v pixelech. 0 znamená hranaté rohy; vyšší hodnoty je více zaoblí. Jde pouze o vizuální nastavení.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Zaoblení tlačítek",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Nastavte zaoblení rohů v pixelech. 0 znamená hranaté rohy; vyšší hodnoty je více zaoblí. Jde pouze o vizuální nastavení.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Tloušťka rámu",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Nastavte tloušťku viditelného okraje v pixelech. 0 okraj skryje; neodstraní indikátory fokusu klávesnice.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Krytí překrytí",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Nastavte v procentech ztmavení překryvu stránky za dialogem předvoleb. Vyšší hodnoty více zakryjí stránku; nesnižujte čitelnost textu dialogu.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Vedlejší text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Nadpis",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Okraj",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Vedlejší text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Nadpis",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Okraj",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Překrytí",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Nadpisy kategorií",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Odkazy a ovládací prvky — Odkazy",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Odkazy a ovládací prvky — Odkaz při najetí kurzorem",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Odkazy a ovládací prvky — Zaměření odkazu",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Odkazy a ovládací prvky — Aktivní ovládací prvek",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Odkazy a ovládací prvky — Neaktivní ovládací prvek",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Odkazy a ovládací prvky — Okraj ovládacího prvku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Odkazy a ovládací prvky — Zaměření ovládacího prvku",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Odkazy a ovládací prvky — Zakázaný ovládací prvek",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Přijmout vše — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Přijmout vše — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Přijmout vše — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Přijmout vše — Pozadí při přejetí",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Přijmout vše — Text při přejetí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Přijmout vše — Rám při přejetí",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Přijmout vše — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Odmítnout volitelné — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Odmítnout volitelné — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Odmítnout volitelné — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Odmítnout volitelné — Pozadí při přejetí",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Odmítnout volitelné — Text při přejetí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Odmítnout volitelné — Rám při přejetí",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Odmítnout volitelné — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Uložit volby — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Uložit volby — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Uložit volby — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Uložit volby — Pozadí při přejetí",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Uložit volby — Text při přejetí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Uložit volby — Rám při přejetí",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Uložit volby — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Nastavení cookies — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Nastavení cookies — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Nastavení cookies — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Nastavení cookies — Pozadí při přejetí",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Nastavení cookies — Text při přejetí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Nastavení cookies — Rám při přejetí",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Nastavení cookies — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Zavřít bez uložení — Pozadí",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Zavřít bez uložení — Hlavní text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Zavřít bez uložení — Rám",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Zavřít bez uložení — Pozadí při přejetí",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Zavřít bez uložení — Text při přejetí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Zavřít bez uložení — Rám při přejetí",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Zavřít bez uložení — Fokus klávesnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Vyberte barvu nebo zadejte #RRGGBB, například #123047, pro pojmenovanou komponentu a stav. Pozadí/text/okraj ovlivňují příslušné plochy; Najetí platí pod ukazatelem; Fokus označuje navigaci klávesnicí. Prohlédněte všechny stavy a zachovejte čitelnost textu; varování je doporučení, nikoli automatická oprava.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Obnovit barvu",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Obnovte tuto jednotlivou barvu podle aktuální předvolby v editoru. Upravené barvy zveřejníte uložením vzhledu.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Obnovit výchozí vzhled",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Po potvrzení obnovte všechna nastavení vzhledu tohoto obchodu na výchozí hodnoty. Nahradí to vlastní barvy a geometrii, nikoli záznamy souhlasu, nastavení zásad nebo texty ve výloze.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Velikost náhledu",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "počítač",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+            "text_language": "cs"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Část náhledu",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              },
+              {
+                "value": "dialog",
+                "label": "dialog",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+            "text_language": "cs"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stav náhledu",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "běžný stav",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              },
+              {
+                "value": "hover",
+                "label": "najetí kurzorem",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              },
+              {
+                "value": "focus",
+                "label": "zaměření klávesnicí",
+                "meaning": "preview",
+                "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Ovládání náhledu pouze simuluje velikost, komponentu nebo stav v editoru. Neukládá předvolbu ani neodesílá sledování. Použijte Počítač/Mobil, Banner/Dialog a Běžný/Najetí/Fokus klávesnice k prohlédnutí všech zobrazení.",
+            "text_language": "cs"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Souhlas",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Zaznamenávat rozhodnutí o souhlasu",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Zapnuto: zaznamenávejte nová výslovná rozhodnutí nativního banneru pro vybraný obchod. Jednou uložte, aby se žurnál inicializoval. Vypnuto: zastavte nové záznamy, ale zachovejte neexpirované. Dřívější rozhodnutí nelze rekonstruovat. Reference prohlížeče není ověřená osobní identita; odinstalace smaže žurnál.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Doba uchovávání ve dnech",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Zadejte 30–730 dní; výchozí hodnota je 180. Starší důkazy se odstraňují při činnosti modulu, nikoli podle zaručeného plánu na pozadí. Zvolte dobu odpovídající dokumentovaným zásadám uchovávání obchodu a exporty chraňte samostatně.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Od (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Vyberte první a poslední UTC datum k zahrnutí. Interval zahrnuje oba krajní dny a může pokrývat nejvýše 367 kalendářních dní. Pokud by export byl velký, použijte menší interval.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Do (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Vyberte první a poslední UTC datum k zahrnutí. Interval zahrnuje oba krajní dny a může pokrývat nejvýše 367 kalendářních dní. Pokud by export byl velký, použijte menší interval.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Stáhnout CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Stáhněte záznamy pouze pro vybraný obchod a časový interval. CSV obsahuje reference prohlížečů, ID zákazníka při přijetí, pokud je relevantní, rozhodnutí a snímky zásad; zacházejte s ním jako s osobními údaji. Stažení neodstraní záznamy. Rozhodnutí externích CMP se zde nezaznamenávají.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Seznam modulů",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nepřiřazeno",
+                "meaning": "unassigned",
+                "text": "Není přiřazena kategorie; pomocník kategorií nespustí neznámou nebo nepřiřazenou volitelnou integraci.",
+                "text_language": "cs"
+              },
+              {
+                "value": "necessary",
+                "label": "Nezbytné — vždy aktivní",
+                "meaning": "necessary",
+                "text": "Vždy aktivní přes pomocníka. Používejte pouze pro nezbytně nutné funkce obchodu, nikdy k obcházení volitelného analytického souhlasu. Samotný banner zůstává Nezbytný.",
+                "text_language": "cs"
+              },
+              {
+                "value": "preferences",
+                "label": "Předvolby",
+                "meaning": "preferences",
+                "text": "Připojenou integraci spusťte teprve po povolení kategorie Předvolby.",
+                "text_language": "cs"
+              },
+              {
+                "value": "analytics",
+                "label": "Analytika",
+                "meaning": "analytics",
+                "text": "Připojenou integraci spusťte teprve po analytickém souhlasu. Neuděluje to marketingové oprávnění.",
+                "text_language": "cs"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Připojenou integraci spusťte teprve po marketingovém souhlasu. Google ad_user_data a ad_personalization zůstávají samostatnými volbami návštěvníka.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte kategorii pro zvolený modul a pak uložte Seznam modulů. Přiřazení řídí integrace připojené k API souhlasu, nikoli libovolné hooky modulů. Změny zvyšují revizi zásad a vyžadují nové volby. GA4/Heureka zachovají analytické požadavky a Meta marketingové i po změně přiřazení.",
+            "text_language": "cs"
+          },
+          {
+            "name": "@module_board",
+            "label": "Seznam modulů",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Vyhledejte modul podle názvu nebo identifikátoru, vyberte jeho kartu a zvolte Přiřadit sem u kategorie. Odebrat/Vrátit do seznamu přiřazení zruší; Uložit změny použije. Samotné hledání ani přesouvání karet nic neukládá.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operace",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložit",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložit použije aktuální formulář pro vybraný obchod; samotné přepnutí přepínače nebo změna výběru nic neuloží. V GA4 se společně ukládají Měření, Objednávky a Pokročilé; oddělené formuláře banneru se ukládají samostatně.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika popisuje uloženou konfiguraci a rozpoznané názvy duplicitních modulů, nikoli souhlas aktuálního návštěvníka nebo důkaz doručení. Ověřte skutečnou výlohu, síť a účet dodavatele. Nepřítomnost rozpoznané duplicity nedokazuje, že neexistuje duplicita v šabloně, GTM nebo u třetí strany.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizací",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Zkontrolujte metadata nejnovějšího stabilního vydání na GitHubu. Kód se nestahuje ani neinstaluje. Nainstalovaná verze, nejnovější verze a čas kontroly UTC jsou různé hodnoty; nedostupné není totéž co aktuální. Instalujte pouze instalační ZIP vydání s jeho SHA256.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Najděte stejnou záložku a název nastavení jako v konfiguračním formuláři. Každá položka vysvětluje její účinek, co zadat a dostupné možnosti. Změňte nastavení jednoho obchodu a pak použijte tlačítko Uložit v příslušné části.",
+      "default": "Výchozí hodnota",
+      "expected": "Co zadat / zvolit",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "empty": "Prázdné",
+      "action": "Akce; neukládá vlastní hodnotu",
+      "dynamic": "Podle obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

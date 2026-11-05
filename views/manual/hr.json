@@ -80,5 +80,1474 @@
       "title": "Autor i podrška",
       "text": "Besplatni GitHub modul nema pojedinačnu tehničku podršku. Instalacija, postavke, produkcijski testovi, ažuriranja i rješavanje problema plaćene su usluge Joobox PrestaShop Cloud ili dogovorene s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Postavke",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Objavi signale Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Uključeno: izvorni natpis objavljuje zadane vrijednosti i ažuriranja Googleove privole. Isključeno: druga namjerno konfigurirana integracija mora upravljati tim naredbama. Zadržite samo jednog upravitelja; isključivanje ne daje Googleu dopuštenje niti isključuje odluke natpisa po kategorijama.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Prikrivanje oglasnih podataka",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Uključeno: zatražite Googleovo uklanjanje oglasnih podataka dok je pohrana oglasa odbijena. Preporučena zadana vrijednost. Isključeno: ova se dodatna Googleova zastavica ne traži. Ne zamjenjuje privolu niti briše već poslane podatke.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Prijenos podataka putem URL-a",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Uključeno: dopustite Google URL passthroughu prijenos podataka o atribuciji putem poveznica prema njegovim pravilima. Isključeno: ne traži to ponašanje. Ostavite isključeno osim ako razumijete posljedice za URL-ove i privatnost te ga trebate za svoju Googleovu postavu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Izvor privole",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatski (izvorni Joobox ili provjereni Cookiebot)",
+                "meaning": "auto",
+                "text": "Prvo upotrijebite postojeći izvorni API JOOboxa, inače nedvojbeno otkriven Cookiebot. Odaberite za standardnu integriranu postavu; ne instalira nijednog upravitelja privole.",
+                "text_language": "hr"
+              },
+              {
+                "value": "joobox",
+                "label": "Privola za kolačiće prema GDPR-u i Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Zahtijevajte JOOboxov natpis za kolačiće i njegovu stvarnu odluku o privoli. Odaberite kad taj natpis upravlja privolom; ako mu API nije dostupan, neobavezno praćenje ostaje blokirano.",
+                "text_language": "hr"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Upotrebljavajte zasebno instaliran Cookiebot i njegove izričite odluke po kategorijama. JOObox ne prikazuje drugi izvorni natpis niti preuzima Cookiebotove Googleove naredbe za privolu. Cookiebot zasebno konfigurirajte i testirajte.",
+                "text_language": "hr"
+              },
+              {
+                "value": "custom",
+                "label": "Prilagođeni CMP adapter",
+                "meaning": "custom",
+                "text": "Drugi CMP upotrebljavajte samo putem namjerno implementiranog adaptera koji objavljuje njegove provjerene odluke. Ovo je za integratora, a ne automatsko otkrivanje bilo kojeg dodatka za kolačiće. Bez adaptera koji objavljuje odluke praćenje ostaje blokirano.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite upravitelja privole koji trgovina stvarno upotrebljava i isti izvor u suradnim modulima. Nedostajući ili proturječan izvor zadržava neobavezno praćenje blokiranim; ne birajte drugi izvor samo radi prisiljavanja mjerenja.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google način",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Osnovni (preporučeno)",
+                "meaning": "basic",
+                "text": "Zadržite uključeno Googleovo mjerenje blokiranim do odgovarajućeg odobrenja. Preporučeno polazište ako ne želite neobavezno Googleovo mjerenje prije privole.",
+                "text_language": "hr"
+              },
+              {
+                "value": "advanced",
+                "label": "Napredni (mjerenje bez kolačića)",
+                "meaning": "advanced",
+                "text": "Dopustite ograničene Googleove zahtjeve bez kolačića prije neobavezne privole. Potrebni su dodatna potvrda i točna obavijest posjetitelju. To nije isto što i odsutnost mrežnih zahtjeva prije privole.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite što uključene Googleove oznake smiju raditi prije neobavezne privole. Ovo nije prekidač koji daje posjetiteljevu privolu za analitiku ili marketing. Heureka i Meta i dalje trebaju odobrenja svojih kategorija.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS adresa pravila o kolačićima",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Unesite puni HTTPS URL politike kolačića trgovine, primjerice https://example.org/cookies. Natpis povezuje na nju; ovo polje ne piše politiku umjesto vas. Opišite stvarne dobavljače, svrhe i pohranu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Verzija pravila",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Unesite pozitivan cijeli broj. Povećajte ga kad se promijene dobavljači ili svrhe kako bi se stare spremljene odluke odbile pri kasnijem učitavanju stranica i posjetitelji ponovno birali. Same kozmetičke promjene boja ne zahtijevaju novu reviziju.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Neobavezni ID GTM spremnika",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Neobavezno: unesite ID spremnika GTM-, ne ID mjerenja G-. Ostavite prazno za izravnu integraciju Googleove oznake. Zasebno konfigurirajte predložak izvorne privole i oznake u GTM-u; ne učitavajte isti spremnik ponovno u temi.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Čekanje privole (milisekunde, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Unesite 0–2000 milisekundi; zadano 500. Google može kratko pričekati obnovljenu privolu prije mjerenja. To ne odgađa natpis niti beskonačno čeka posjetiteljev izbor. Ostavite zadanu vrijednost osim ako testiranje opravdava promjenu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Dopuštam Google mjerenje bez kolačića prije neobavezne privole u naprednom načinu.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Označite tek nakon namjernog odabira Napredno i pregleda učinka. Bez potvrde modul odbija spremiti Napredno. To je administratorova potvrda, a ne posjetiteljeva privola.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Svrhe, pružatelji, nazivi kolačića i rokovi pohrane",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Za svaki jezik trgovine opišite stvarne svrhe, dobavljače, nazive kolačića i pohrana te trajanja. Upotrebljavajte čitljiv običan tekst, ne kod za praćenje. Nedostajući sadržaj koristi zadani jezik trgovine; održavajte svaki relevantni prijevod točnim.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Tekstovi trgovine",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Jezik",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Odaberite instalirani jezik trgovine koji želite urediti. Spremanje obrasca mijenja samo tekstove tog jezika u trgovini; odabir jezika ne prevodi tekst automatski.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Naslov",
+            "type": "text",
+            "default": "Vaš odabir kolačića",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Poruka o privoli",
+            "type": "textarea",
+            "default": "Nužna pohrana omogućuje rad trgovine. Neobavezna ostaje isključena do vašeg odabira. Svrhe i dobavljači navedeni su u pravilima kolačića. Privolu možete odbiti, promijeniti ili povući u bilo kojem trenutku u podnožju.",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Gumb: Prihvati sve",
+            "type": "text",
+            "default": "Prihvati sve",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Gumb: Odbij neobavezne",
+            "type": "text",
+            "default": "Odbij neobavezne",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Gumb: Spremi odabir",
+            "type": "text",
+            "default": "Spremi odabir",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Gumb: Postavke kolačića",
+            "type": "text",
+            "default": "Postavke kolačića",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Gumb: Povuci privolu",
+            "type": "text",
+            "default": "Povuci privolu",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorija: Nužni — uvijek aktivni",
+            "type": "text",
+            "default": "Nužni — uvijek aktivni",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorija: Postavke",
+            "type": "text",
+            "default": "Postavke",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorija: Analitika",
+            "type": "text",
+            "default": "Analitika",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorija: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Poveznica: Pravila kolačića i dobavljači",
+            "type": "text",
+            "default": "Pravila kolačića i dobavljači",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Gumb: Zatvori bez spremanja",
+            "type": "text",
+            "default": "Zatvori bez spremanja",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Tekst autorstva u podnožju",
+            "type": "text",
+            "default": "PrestaShop modul tvrtke",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorija: Slanje korisničkih podataka Googleu za oglašavanje",
+            "type": "text",
+            "default": "Slanje korisničkih podataka Googleu za oglašavanje",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorija: Personalizirano oglašavanje Googlea",
+            "type": "text",
+            "default": "Personalizirano oglašavanje Googlea",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Obavijest o naprednom načinu",
+            "type": "textarea",
+            "default": "Google može provoditi ograničeno mjerenje bez kolačića prije vašeg odabira. Neobavezni kolačići ostaju isključeni do privole.",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Poruka pogreške zapisa",
+            "type": "textarea",
+            "default": "Vaš je odabir spremljen u ovom pregledniku, ali zapis privole nije mogao biti poslan.",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Gumb za ponovni zapis",
+            "type": "text",
+            "default": "Ponovi slanje zapisa",
+            "meaning": "text",
+            "text": "Uredite tekst prikazan za ovu oznaku ili poruku. Kratka oznaka gumba treba jasno opisivati radnju; dulji običan tekst upotrebljavajte samo za objašnjenja. Prazno koristi uključene zadane tekstove jezika. Promjena teksta ne mijenja logiku privole; obavezna poveznica joobox.eu ostaje.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Vrati zadane tekstove",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Vratite uključene tekstove odabrane trgovine i jezika brisanjem njihovih prilagodbi. Ostali jezici i Googleove postavke ostaju nepromijenjeni. Spremanje ili vraćanje ne povećava automatski reviziju politike.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Izgled",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Shema boja",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Svijetla",
+                "meaning": "light",
+                "text": "Počnite sa svijetlim pozadinama i tamnim tekstom.",
+                "text_language": "hr"
+              },
+              {
+                "value": "dark",
+                "label": "Tamna",
+                "meaning": "dark",
+                "text": "Počnite s tamnim pozadinama i svijetlim tekstom.",
+                "text_language": "hr"
+              },
+              {
+                "value": "custom",
+                "label": "Prilagođena",
+                "meaning": "custom_palette",
+                "text": "Upotrebljavajte vlastite boje; provjerite kontrast u normalnom stanju, pri prelasku pokazivača i pri fokusu tipkovnice.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite početnu paletu boja. Svijetla ili Tamna učitava boje te palete u uređivač; Prilagođeno zadržava pojedinačno odabrane boje. Pregledajte pretpregled i spremite izgled za primjenu promjena. Nijedna paleta ne mijenja potrebnu privolu.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Položaj trake",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Dolje",
+                "meaning": "bottom",
+                "text": "Postavite natpis na dno.",
+                "text_language": "hr"
+              },
+              {
+                "value": "top",
+                "label": "Gore",
+                "meaning": "top",
+                "text": "Postavite natpis na vrh.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite je li natpis na vrhu ili dnu prozora. To mijenja samo položaj; provjerite da ne skriva navigaciju ili kontrole naplate.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Raspored trake",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Puna širina",
+                "meaning": "bar",
+                "text": "Upotrebljavajte natpis preko dostupne širine.",
+                "text_language": "hr"
+              },
+              {
+                "value": "card",
+                "label": "Kartica",
+                "meaning": "card",
+                "text": "Upotrebljavajte kompaktnu plutajuću karticu.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite traku pune širine ili manju karticu. To mijenja oblik natpisa, ne dostupne izbore privole. Testirajte duge prijevode na mobilnim uređajima.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Razmaci",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standardni",
+                "meaning": "standard",
+                "text": "Upotrebljavajte uobičajeni razmak.",
+                "text_language": "hr"
+              },
+              {
+                "value": "compact",
+                "label": "Kompaktni",
+                "meaning": "compact",
+                "text": "Upotrebljavajte manji razmak.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite standardni unutarnji razmak radi čitljivosti ili kompaktni za manji natpis. Tekst i kontrole trebaju biti ugodni za čitanje i uporabu.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Raspored gumba",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Prelomi",
+                "meaning": "wrap",
+                "text": "Postavite gumbe jedan uz drugi gdje ima mjesta, uz prijelom u novi red prema potrebi.",
+                "text_language": "hr"
+              },
+              {
+                "value": "stack",
+                "label": "Složi okomito",
+                "meaning": "stack",
+                "text": "Postavite gumbe jedan ispod drugoga. Često je čitljivije na mobilnim uređajima.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite raspored akcijskih gumba. Mobilni gumbi zaseban je izbor za uske zaslone. Prihvaćanje i odbijanje trebaju biti jednako lako uočljivi.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilni gumbi",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Prelomi",
+                "meaning": "wrap",
+                "text": "Postavite gumbe jedan uz drugi gdje ima mjesta, uz prijelom u novi red prema potrebi.",
+                "text_language": "hr"
+              },
+              {
+                "value": "stack",
+                "label": "Složi okomito",
+                "meaning": "stack",
+                "text": "Postavite gumbe jedan ispod drugoga. Često je čitljivije na mobilnim uređajima.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite raspored akcijskih gumba. Mobilni gumbi zaseban je izbor za uske zaslone. Prihvaćanje i odbijanje trebaju biti jednako lako uočljivi.",
+            "text_language": "hr"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Polumjer obruba",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Postavite zaobljenje kutova u pikselima. 0 znači pravokutne kutove; veće vrijednosti ih više zaobljuju. Ovo je isključivo vizualna postavka.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Polumjer gumba",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Postavite zaobljenje kutova u pikselima. 0 znači pravokutne kutove; veće vrijednosti ih više zaobljuju. Ovo je isključivo vizualna postavka.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Debljina obruba",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Postavite vidljivu debljinu obruba u pikselima. 0 skriva obrub; ne uklanja pokazatelje fokusa tipkovnice.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Neprozirnost prekrivanja",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Postavite u postocima zatamnjenje sloja stranice iza dijaloga postavki. Veće vrijednosti više zaklanjaju stranicu; nemojte smanjivati čitljivost teksta dijaloga.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Traka — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Traka — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Traka — Sporedni tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Traka — Naslov",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Traka — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dijalog — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dijalog — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dijalog — Sporedni tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dijalog — Naslov",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dijalog — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dijalog — Prekrivanje",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dijalog — Naslovi kategorija",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Poveznice i kontrole — Poveznice",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Poveznice i kontrole — Poveznica pri prelasku pokazivača",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Poveznice i kontrole — Fokus poveznice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Poveznice i kontrole — Aktivna kontrola",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Poveznice i kontrole — Neaktivna kontrola",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Poveznice i kontrole — Obrub kontrole",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Poveznice i kontrole — Fokus kontrole",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Poveznice i kontrole — Onemogućena kontrola",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Prihvati sve — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Prihvati sve — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Prihvati sve — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Prihvati sve — Pozadina pri prelasku",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Prihvati sve — Tekst pri prelasku",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Prihvati sve — Obrub pri prelasku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Prihvati sve — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Odbij neobavezne — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Odbij neobavezne — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Odbij neobavezne — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Odbij neobavezne — Pozadina pri prelasku",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Odbij neobavezne — Tekst pri prelasku",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Odbij neobavezne — Obrub pri prelasku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Odbij neobavezne — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Spremi odabir — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Spremi odabir — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Spremi odabir — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Spremi odabir — Pozadina pri prelasku",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Spremi odabir — Tekst pri prelasku",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Spremi odabir — Obrub pri prelasku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Spremi odabir — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Postavke kolačića — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Postavke kolačića — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Postavke kolačića — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Postavke kolačića — Pozadina pri prelasku",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Postavke kolačića — Tekst pri prelasku",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Postavke kolačića — Obrub pri prelasku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Postavke kolačića — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Zatvori bez spremanja — Pozadina",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Zatvori bez spremanja — Glavni tekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Zatvori bez spremanja — Obrub",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Zatvori bez spremanja — Pozadina pri prelasku",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Zatvori bez spremanja — Tekst pri prelasku",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Zatvori bez spremanja — Obrub pri prelasku",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Zatvori bez spremanja — Fokus tipkovnice",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Odaberite boju ili unesite #RRGGBB, primjerice #123047, za navedenu komponentu i stanje. Pozadina/tekst/obrub utječu na te površine; Prelazak pokazivača vrijedi pod pokazivačem; Fokus označava navigaciju tipkovnicom. Pregledajte sva stanja i zadržite čitljiv tekst; upozorenje je savjet, ne automatski ispravak.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Vrati boju",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Vratite ovu pojedinačnu boju na trenutačnu unaprijed zadanu paletu u uređivaču. Spremite izgled za objavu uređenih boja.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Vrati zadani izgled",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Nakon potvrde vratite sve postavke izgleda trgovine na zadane. To zamjenjuje prilagođene boje i geometriju, ne zapise privole, postavke politike ni tekstove trgovine.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Veličina pregleda",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "stolno",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              },
+              {
+                "value": "mobile",
+                "label": "mobilno",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+            "text_language": "hr"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Komponenta pregleda",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "natpis",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              },
+              {
+                "value": "dialog",
+                "label": "dijalog",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+            "text_language": "hr"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stanje pregleda",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normalno",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              },
+              {
+                "value": "hover",
+                "label": "prelazak pokazivača",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Kontrole pretpregleda samo simuliraju veličinu, komponentu ili stanje u uređivaču. Ne spremaju postavku ni šalju praćenje. Upotrijebite Stolno/Mobilno, Natpis/Dijalog i Normalno/Prelazak pokazivača/Fokus tipkovnice za pregled svih prikaza.",
+            "text_language": "hr"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Privola",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Bilježi odluke o privoli",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Uključeno: bilježite nove izričite odluke izvornog natpisa za odabranu trgovinu. Jednom spremite kako biste inicijalizirali dnevnik. Isključeno: zaustavite novo bilježenje, ali sačuvajte neistekle zapise. Ranije odluke ne mogu se rekonstruirati. Referenca preglednika nije provjeren osobni identitet; deinstalacija briše dnevnik.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Dani čuvanja",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Unesite 30–730 dana; zadano 180. Stariji dokazi uklanjaju se tijekom aktivnosti modula, ne prema zajamčenom pozadinskom rasporedu. Odaberite razdoblje prema dokumentiranoj politici zadržavanja trgovine i zasebno zaštitite izvoze.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Od (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Odaberite prvi i posljednji UTC datum za uključivanje. Raspon uključuje oba datuma i može obuhvaćati najviše 367 kalendarskih dana. Za velik izvoz upotrijebite manji raspon.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Do (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Odaberite prvi i posljednji UTC datum za uključivanje. Raspon uključuje oba datuma i može obuhvaćati najviše 367 kalendarskih dana. Za velik izvoz upotrijebite manji raspon.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Preuzmi CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Preuzmite zapise samo za odabranu trgovinu i datumski raspon. CSV sadrži reference preglednika, ID kupca pri primitku kad je primjenjivo, odluke i snimke politika; postupajte s njime kao s osobnim podacima. Preuzimanje ne uklanja zapise. Odluke vanjskih CMP-ova ovdje se ne bilježe.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Popis modula",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorija",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nedodijeljeno",
+                "meaning": "unassigned",
+                "text": "Kategorija nije dodijeljena; pomoćnik kategorija ne pokreće nepoznatu ili nedodijeljenu neobaveznu integraciju.",
+                "text_language": "hr"
+              },
+              {
+                "value": "necessary",
+                "label": "Nužni — uvijek aktivni",
+                "meaning": "necessary",
+                "text": "Uvijek aktivno putem pomoćnika. Koristite samo za strogo nužne funkcije trgovine, nikada za zaobilaženje neobavezne privole za analitiku. Sam natpis ostaje Nužno.",
+                "text_language": "hr"
+              },
+              {
+                "value": "preferences",
+                "label": "Postavke",
+                "meaning": "preferences",
+                "text": "Pokrenite povezanu integraciju tek nakon odobrenja kategorije Postavke.",
+                "text_language": "hr"
+              },
+              {
+                "value": "analytics",
+                "label": "Analitika",
+                "meaning": "analytics",
+                "text": "Pokrenite povezanu integraciju tek nakon privole za analitiku. To ne daje dopuštenje za marketing.",
+                "text_language": "hr"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Pokrenite povezanu integraciju tek nakon marketinške privole. Google ad_user_data i ad_personalization ostaju zasebni posjetiteljevi izbori.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite kategoriju za odabrani modul, zatim spremite Popis modula. Dodjela upravlja integracijama povezanima s API-jem privole, ne proizvoljnim kukama modula. Promjene povećavaju reviziju politike i zahtijevaju nove izbore. GA4/Heureka zadržavaju zahtjeve analitike, a Meta marketinga i nakon preraspodjele.",
+            "text_language": "hr"
+          },
+          {
+            "name": "@module_board",
+            "label": "Popis modula",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Pretražite prema nazivu ili identifikatoru modula, odaberite njegovu karticu i Dodijeli ovdje uz kategoriju. Ukloni/Povratak na popis uklanja dodjelu; Spremi primjenjuje promjene. Samo pretraživanje i premještanje kartica ne sprema ništa.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spremi",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spremi primjenjuje trenutačni obrazac na odabranu trgovinu; sama promjena prekidača ili odabira ne sprema. U GA4 spremanje zajedno obuhvaća Mjerenje, Narudžbe i Napredno; zasebni obrasci natpisa spremaju se neovisno.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Dijagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Dijagnostika opisuje spremljenu konfiguraciju i prepoznate nazive dupliciranih modula, ne privolu trenutačnog posjetitelja ni dokaz isporuke. Provjerite stvarnu trgovinu, mrežu i račun dobavljača. Izostanak prepoznatog duplikata ne dokazuje da nema duplikata u temi, GTM-u ili trećoj strani.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Provjera ažuriranja",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Provjerite metapodatke najnovijeg stabilnog izdanja na GitHubu. Ne preuzima niti instalira kod. Instalirana verzija, najnovija verzija i vrijeme provjere u UTC-u različite su vrijednosti; nedostupno nije isto što i ažurno. Instalirajte samo instalacijski ZIP izdanja s njegovim SHA256.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Pronađite istu karticu i naziv postavke kao u konfiguracijskom obrascu. Svaka stavka objašnjava učinak, što unijeti i dostupne mogućnosti. Promijenite postavke za jednu trgovinu pa upotrijebite gumb Spremi u tom odjeljku.",
+      "default": "Zadana vrijednost",
+      "expected": "Što unijeti / odabrati",
+      "choices": "Dostupne mogućnosti",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "empty": "Prazno",
+      "action": "Radnja; bez spremljene vrijednosti",
+      "dynamic": "Ovisi o trgovini / odabranom jeziku"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

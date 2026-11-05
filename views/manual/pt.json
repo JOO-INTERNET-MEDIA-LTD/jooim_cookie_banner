@@ -80,5 +80,1474 @@
       "title": "Autor e apoio",
       "text": "Este módulo GitHub gratuito não inclui apoio técnico individual. Instalação, configuração, testes produtivos, atualizações e resolução de problemas são serviços pagos Joobox PrestaShop Cloud ou acordados com JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Definições",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publicar sinais Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Ativado: o banner nativo publica predefinições e atualizações do consentimento Google. Desativado: outra integração configurada deliberadamente tem de assumir estes comandos. Mantenha apenas um responsável; desativar não concede autorização à Google nem desativa as decisões por categoria do banner.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Ocultação de dados publicitários",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Ativado: solicite à Google a ocultação de dados publicitários enquanto o armazenamento publicitário estiver recusado. Predefinição recomendada. Desativado: este sinalizador adicional da Google não é solicitado. Não substitui o consentimento nem elimina dados já enviados.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Transmissão de dados por URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Ativado: permita que o Google URL passthrough transmita informações de atribuição através de ligações segundo as suas regras. Desativado: não solicite esse comportamento. Mantenha desativado, salvo se compreender as implicações para os URLs e a privacidade e precisar desta opção na configuração Google.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Origem do consentimento",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automático (Joobox nativo ou Cookiebot verificado)",
+                "meaning": "auto",
+                "text": "Utilize primeiro a API nativa JOObox existente ou, em alternativa, um Cookiebot detetado sem ambiguidades. Escolha para a configuração integrada habitual; não instala nenhum dos dois gestores de consentimento.",
+                "text_language": "pt"
+              },
+              {
+                "value": "joobox",
+                "label": "Consentimento de cookies RGPD e Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Exija o banner de cookies JOObox e a respetiva decisão real de consentimento. Escolha quando esse banner gere o consentimento; se a API estiver indisponível, o rastreio opcional permanece bloqueado.",
+                "text_language": "pt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Utilize o Cookiebot instalado separadamente e as respetivas decisões explícitas por categoria. O JOObox não apresenta um segundo banner nativo nem assume os comandos de consentimento Google do Cookiebot. Configure e teste o Cookiebot separadamente.",
+                "text_language": "pt"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptador CMP personalizado",
+                "meaning": "custom",
+                "text": "Utilize outra CMP apenas através de um adaptador implementado deliberadamente que publique as respetivas decisões verificadas. Destina-se a um integrador, não à deteção automática de qualquer plugin de cookies. Sem um adaptador a publicar decisões, o rastreio permanece bloqueado.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Selecione o gestor de consentimento efetivamente utilizado pela loja e a mesma origem nos módulos que cooperam. Uma origem em falta ou em conflito mantém o rastreio opcional bloqueado; não escolha outra origem apenas para forçar a medição.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Modo Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Básico (recomendado)",
+                "meaning": "basic",
+                "text": "Mantenha a medição Google participante bloqueada até à autorização correspondente. Ponto de partida recomendado quando não pretende medição Google opcional antes do consentimento.",
+                "text_language": "pt"
+              },
+              {
+                "value": "advanced",
+                "label": "Avançado (medição sem cookies)",
+                "meaning": "advanced",
+                "text": "Permita pedidos Google limitados sem cookies antes do consentimento opcional. É necessária uma confirmação adicional e um aviso preciso ao visitante. Não equivale à ausência de pedidos de rede antes do consentimento.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha o que as etiquetas Google participantes podem fazer antes do consentimento opcional. Este interruptor não concede consentimento analítico ou de marketing em nome do visitante. Heureka e Meta continuam a exigir as respetivas autorizações por categoria.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_policy",
+            "label": "URL HTTPS da política de cookies",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Introduza o URL HTTPS completo da política de cookies desta loja, por exemplo https://example.org/cookies. O banner liga a essa página; este campo não escreve a política por si. Descreva os fornecedores, finalidades e armazenamentos reais.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Revisão da política",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Introduza um número inteiro positivo. Aumente-o quando mudarem fornecedores ou finalidades, para rejeitar decisões antigas guardadas nos carregamentos posteriores e pedir nova escolha aos visitantes. Alterações meramente estéticas de cor não exigem, por si só, uma nova revisão.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "ID de contentor GTM opcional",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Opcional: introduza o ID de contentor GTM-, não um ID de medição G-. Deixe vazio para integração direta da etiqueta Google. Configure separadamente o modelo de consentimento nativo e as etiquetas no GTM; não volte a carregar o mesmo contentor no tema.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Espera pelo consentimento (milissegundos, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Introduza 0–2000 milissegundos; predefinição 500. A Google pode aguardar brevemente pelo consentimento restaurado antes da medição. Não atrasa o banner nem espera indefinidamente pela escolha de um visitante. Mantenha a predefinição salvo motivo identificado nos testes.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Autorizo a medição Google sem cookies antes do consentimento opcional no modo avançado.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Assinale apenas depois de escolher deliberadamente Avançado e rever o seu efeito. Sem confirmação, o módulo rejeita guardar Avançado. É o reconhecimento do administrador, não o consentimento do visitante.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Finalidades, fornecedores, nomes de cookies e prazos de conservação",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Para cada idioma da loja, descreva as finalidades, fornecedores, nomes de cookies/armazenamento e durações reais. Utilize texto simples legível, não código de rastreio. Conteúdo em falta recorre ao idioma predefinido da loja; mantenha todas as traduções relevantes corretas.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Textos da loja",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Idioma",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Escolha o idioma instalado da loja que pretende editar. Ao guardar o formulário, apenas os textos desse idioma na loja são alterados; escolher um idioma não traduz texto automaticamente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Título",
+            "type": "text",
+            "default": "As suas escolhas de cookies",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Mensagem de consentimento",
+            "type": "textarea",
+            "default": "O armazenamento necessário permite o funcionamento da loja. O opcional fica desativado até à sua escolha. Consulte finalidades e fornecedores na política de cookies. Pode recusar, alterar ou retirar o consentimento a qualquer momento no rodapé.",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Botão: Aceitar todos",
+            "type": "text",
+            "default": "Aceitar todos",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Botão: Rejeitar opcionais",
+            "type": "text",
+            "default": "Rejeitar opcionais",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Botão: Guardar escolhas",
+            "type": "text",
+            "default": "Guardar escolhas",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Botão: Definições de cookies",
+            "type": "text",
+            "default": "Definições de cookies",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Botão: Retirar consentimento",
+            "type": "text",
+            "default": "Retirar consentimento",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Categoria: Necessários — sempre ativos",
+            "type": "text",
+            "default": "Necessários — sempre ativos",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Categoria: Preferências",
+            "type": "text",
+            "default": "Preferências",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Categoria: Análise",
+            "type": "text",
+            "default": "Análise",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Categoria: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Ligação: Política de cookies e fornecedores",
+            "type": "text",
+            "default": "Política de cookies e fornecedores",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Botão: Fechar sem guardar",
+            "type": "text",
+            "default": "Fechar sem guardar",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Texto de atribuição do rodapé",
+            "type": "text",
+            "default": "Módulo PrestaShop por",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Categoria: Enviar dados do utilizador à Google para publicidade",
+            "type": "text",
+            "default": "Enviar dados do utilizador à Google para publicidade",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Categoria: Publicidade personalizada da Google",
+            "type": "text",
+            "default": "Publicidade personalizada da Google",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Aviso do modo avançado",
+            "type": "textarea",
+            "default": "A Google pode efetuar medições limitadas sem cookies antes da sua escolha. Os cookies opcionais permanecem desativados sem consentimento.",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Mensagem de erro do registo",
+            "type": "textarea",
+            "default": "A sua escolha está guardada neste navegador, mas não foi possível enviar o registo do consentimento.",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Botão para repetir o registo",
+            "type": "text",
+            "default": "Repetir o registo",
+            "meaning": "text",
+            "text": "Edite o texto apresentado nesta etiqueta ou mensagem. Uma etiqueta curta de botão deve descrever claramente a ação; utilize texto simples mais longo apenas para explicações. Vazio utiliza as predefinições de idioma incluídas. Alterar o texto não altera a lógica do consentimento; a ligação obrigatória joobox.eu permanece.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Restaurar textos predefinidos",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Restaure os textos incluídos para a loja/idioma selecionados, limpando as substituições personalizadas. Os restantes idiomas e definições Google mantêm-se inalterados. Guardar/restaurar não aumenta automaticamente a revisão da política.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Aspeto",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Paleta predefinida",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Clara",
+                "meaning": "light",
+                "text": "Comece com fundos claros e texto escuro.",
+                "text_language": "pt"
+              },
+              {
+                "value": "dark",
+                "label": "Escura",
+                "meaning": "dark",
+                "text": "Comece com fundos escuros e texto claro.",
+                "text_language": "pt"
+              },
+              {
+                "value": "custom",
+                "label": "Personalizada",
+                "meaning": "custom_palette",
+                "text": "Utilize cores individuais próprias; verifique o contraste nos estados normal, sob o ponteiro e com foco do teclado.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha uma paleta de cores inicial. Claro ou Escuro carrega as cores dessa paleta no editor; Personalizado mantém cores escolhidas individualmente. Reveja a pré-visualização e guarde o aspeto para aplicar alterações. Nenhuma paleta altera o consentimento necessário.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Posição do banner",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Em baixo",
+                "meaning": "bottom",
+                "text": "Coloque o banner no fundo.",
+                "text_language": "pt"
+              },
+              {
+                "value": "top",
+                "label": "Em cima",
+                "meaning": "top",
+                "text": "Coloque o banner no topo.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha se o banner fica no topo ou no fundo da área visível. Altera apenas a posição; verifique se não oculta navegação ou controlos da finalização da compra.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Disposição do banner",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Largura total",
+                "meaning": "bar",
+                "text": "Utilize um banner em toda a largura disponível.",
+                "text_language": "pt"
+              },
+              {
+                "value": "card",
+                "label": "Cartão",
+                "meaning": "card",
+                "text": "Utilize um cartão flutuante compacto.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha uma barra de largura total ou um cartão mais pequeno. Altera a forma do banner, não as opções de consentimento disponíveis. Teste traduções longas em dispositivos móveis.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Espaçamento",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Padrão",
+                "meaning": "standard",
+                "text": "Utilize espaçamento normal.",
+                "text_language": "pt"
+              },
+              {
+                "value": "compact",
+                "label": "Compacto",
+                "meaning": "compact",
+                "text": "Utilize espaçamento menor.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha espaçamento padrão para legibilidade ou compacto para um banner mais pequeno. Mantenha texto e controlos confortáveis de ler e utilizar.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Disposição dos botões",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Quebrar linha",
+                "meaning": "wrap",
+                "text": "Coloque os botões lado a lado quando houver espaço, passando para outra linha quando necessário.",
+                "text_language": "pt"
+              },
+              {
+                "value": "stack",
+                "label": "Empilhar",
+                "meaning": "stack",
+                "text": "Coloque os botões uns por baixo dos outros. É frequentemente mais legível em dispositivos móveis.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha como organizar os botões de ação. Botões móveis é uma escolha separada para ecrãs estreitos. Mantenha aceitar e recusar igualmente fáceis de encontrar.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Botões no telemóvel",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Quebrar linha",
+                "meaning": "wrap",
+                "text": "Coloque os botões lado a lado quando houver espaço, passando para outra linha quando necessário.",
+                "text_language": "pt"
+              },
+              {
+                "value": "stack",
+                "label": "Empilhar",
+                "meaning": "stack",
+                "text": "Coloque os botões uns por baixo dos outros. É frequentemente mais legível em dispositivos móveis.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha como organizar os botões de ação. Botões móveis é uma escolha separada para ecrãs estreitos. Mantenha aceitar e recusar igualmente fáceis de encontrar.",
+            "text_language": "pt"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Raio do contorno",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Defina o arredondamento dos cantos em píxeis. 0 significa cantos retos; valores maiores arredondam mais. É uma definição apenas visual.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Raio dos botões",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Defina o arredondamento dos cantos em píxeis. 0 significa cantos retos; valores maiores arredondam mais. É uma definição apenas visual.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Espessura do contorno",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Defina a espessura visível do contorno em píxeis. 0 oculta o contorno, mas não remove indicadores de foco do teclado.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Opacidade da sobreposição",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Defina em percentagem o escurecimento da sobreposição da página atrás do diálogo de preferências. Valores maiores ocultam mais a página; não reduza a legibilidade do texto do diálogo.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Texto secundário",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Título",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Diálogo — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Diálogo — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Diálogo — Texto secundário",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Diálogo — Título",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Diálogo — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Diálogo — Sobreposição",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Diálogo — Títulos das categorias",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Ligações e controlos — Ligações",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Ligações e controlos — Ligação sob o ponteiro",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Ligações e controlos — Foco da ligação",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Ligações e controlos — Controlo ativo",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Ligações e controlos — Controlo inativo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Ligações e controlos — Contorno do controlo",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Ligações e controlos — Foco do controlo",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Ligações e controlos — Controlo desativado",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Aceitar todos — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Aceitar todos — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Aceitar todos — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Aceitar todos — Fundo ao passar o rato",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Aceitar todos — Texto ao passar o rato",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Aceitar todos — Contorno ao passar o rato",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Aceitar todos — Foco do teclado",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Rejeitar opcionais — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Rejeitar opcionais — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Rejeitar opcionais — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Rejeitar opcionais — Fundo ao passar o rato",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Rejeitar opcionais — Texto ao passar o rato",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Rejeitar opcionais — Contorno ao passar o rato",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Rejeitar opcionais — Foco do teclado",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Guardar escolhas — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Guardar escolhas — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Guardar escolhas — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Guardar escolhas — Fundo ao passar o rato",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Guardar escolhas — Texto ao passar o rato",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Guardar escolhas — Contorno ao passar o rato",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Guardar escolhas — Foco do teclado",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Definições de cookies — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Definições de cookies — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Definições de cookies — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Definições de cookies — Fundo ao passar o rato",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Definições de cookies — Texto ao passar o rato",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Definições de cookies — Contorno ao passar o rato",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Definições de cookies — Foco do teclado",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Fechar sem guardar — Fundo",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Fechar sem guardar — Texto principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Fechar sem guardar — Contorno",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Fechar sem guardar — Fundo ao passar o rato",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Fechar sem guardar — Texto ao passar o rato",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Fechar sem guardar — Contorno ao passar o rato",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Fechar sem guardar — Foco do teclado",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Escolha uma cor ou introduza #RRGGBB, por exemplo #123047, para o componente e estado indicados. Fundo/texto/contorno afetam essas superfícies; Hover aplica-se sob o ponteiro; Foco identifica a navegação por teclado. Pré-visualize todos os estados e mantenha o texto legível; um aviso é consultivo, não uma correção automática.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Restaurar cor",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Reponha esta cor individual para a predefinição atual no editor. Guarde o aspeto para publicar as cores editadas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Restaurar aspeto predefinido",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Após confirmação, restaure todas as definições de aspeto desta loja para os valores predefinidos. Substitui cores e geometria personalizadas, não registos de consentimento, definições da política ou textos da loja.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Tamanho da pré-visualização",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "computador",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              },
+              {
+                "value": "mobile",
+                "label": "móvel",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+            "text_language": "pt"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Componente da pré-visualização",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              },
+              {
+                "value": "dialog",
+                "label": "diálogo",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+            "text_language": "pt"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Estado da pré-visualização",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              },
+              {
+                "value": "hover",
+                "label": "sob o ponteiro",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              },
+              {
+                "value": "focus",
+                "label": "foco",
+                "meaning": "preview",
+                "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Os controlos de pré-visualização apenas simulam tamanho, componente ou estado dentro do editor. Não guardam preferências nem enviam rastreio. Utilize Computador/Móvel, Banner/Diálogo e Normal/Hover/Foco do teclado para inspecionar cada vista.",
+            "text_language": "pt"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Consentimento",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Registar decisões de consentimento",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Ativado: registe novas decisões explícitas do banner nativo para a loja selecionada. Guarde uma vez para inicializar o diário. Desativado: pare novas gravações, mas mantenha registos não expirados. Decisões anteriores não podem ser reconstruídas. Uma referência do navegador não é uma identidade pessoal verificada; desinstalar elimina o diário.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Dias de conservação",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Introduza 30–730 dias; predefinição 180. As provas mais antigas são removidas durante a atividade do módulo, não por uma tarefa de fundo garantida. Escolha um período adequado à política documentada de retenção da loja e proteja as exportações separadamente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "De (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selecione a primeira e a última data UTC a incluir. O intervalo é inclusivo e pode abranger no máximo 367 dias de calendário. Utilize um intervalo menor se a exportação for grande.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Até (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selecione a primeira e a última data UTC a incluir. O intervalo é inclusivo e pode abranger no máximo 367 dias de calendário. Utilize um intervalo menor se a exportação for grande.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Transferir CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Transfira registos apenas para a loja e intervalo de datas selecionados. O CSV contém referências do navegador, ID do cliente à receção quando aplicável, decisões e instantâneos da política; trate-o como dados pessoais. Transferir não remove registos. Decisões de CMP externas não são registadas aqui.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Lista de módulos",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Categoria",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Não atribuído",
+                "meaning": "unassigned",
+                "text": "Sem categoria atribuída; o auxiliar de categorias não inicia uma integração opcional desconhecida ou não atribuída.",
+                "text_language": "pt"
+              },
+              {
+                "value": "necessary",
+                "label": "Necessários — sempre ativos",
+                "meaning": "necessary",
+                "text": "Sempre ativo através do auxiliar. Utilize apenas para funcionalidade estritamente necessária da loja, nunca para contornar consentimento analítico opcional. O próprio banner permanece Necessário.",
+                "text_language": "pt"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferências",
+                "meaning": "preferences",
+                "text": "Inicie a integração ligada apenas após autorização da categoria Preferências.",
+                "text_language": "pt"
+              },
+              {
+                "value": "analytics",
+                "label": "Análise",
+                "meaning": "analytics",
+                "text": "Inicie a integração ligada apenas após consentimento analítico. Não concede autorização de marketing.",
+                "text_language": "pt"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Inicie a integração ligada apenas após consentimento de marketing. Google ad_user_data e ad_personalization continuam a ser escolhas separadas do visitante.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha uma categoria para o módulo selecionado e guarde depois Lista de módulos. A atribuição controla integrações ligadas à API de consentimento, não hooks arbitrários dos módulos. As alterações aumentam a revisão da política e exigem novas escolhas. GA4/Heureka mantêm os requisitos analíticos e Meta os de marketing, mesmo após reatribuição.",
+            "text_language": "pt"
+          },
+          {
+            "name": "@module_board",
+            "label": "Lista de módulos",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Pesquise por nome ou identificador do módulo, selecione o cartão e escolha Atribuir aqui junto de uma categoria. Remover/Voltar à lista anula a atribuição; Guardar aplica as alterações. Pesquisar e mover cartões, por si só, não guarda nada.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operações",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar aplica o formulário atual à loja selecionada; alterar apenas um interruptor ou seleção não guarda. No GA4, o mesmo salvamento abrange Medição, Encomendas e Avançado; os formulários separados do banner são guardados de forma independente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóstico",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Os diagnósticos descrevem a configuração guardada e nomes reconhecidos de módulos duplicados, não o consentimento de um visitante atual nem prova de entrega. Verifique a loja real, a rede e a conta do fornecedor. A ausência de duplicado reconhecido não prova que não existe duplicado no tema, GTM ou integração de terceiros.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificar atualizações",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Consulte os metadados da versão estável mais recente no GitHub. Não transfere nem instala código. A versão instalada, a versão mais recente e a hora UTC da verificação são valores distintos; indisponível não significa atualizado. Instale apenas o ZIP de instalação da versão com o respetivo SHA256.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Procure o mesmo separador e nome de definição que aparecem no formulário de configuração. Cada entrada explica o efeito, o que introduzir e as opções disponíveis. Altere as definições de uma loja e utilize depois o botão Guardar dessa secção.",
+      "default": "Valor predefinido",
+      "expected": "O que introduzir / escolher",
+      "choices": "Opções disponíveis",
+      "on": "Ativado",
+      "off": "Desativado",
+      "empty": "Vazio",
+      "action": "Ação; sem valor guardado",
+      "dynamic": "Depende da loja / do idioma selecionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

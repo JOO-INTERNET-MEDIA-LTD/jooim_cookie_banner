@@ -80,5 +80,1474 @@
       "title": "Auteur en ondersteuning",
       "text": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Instellingen",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Google Consent Mode v2-signalen publiceren",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Aan: de native banner publiceert standaardwaarden en updates voor Google-toestemming. Uit: een andere bewust geconfigureerde integratie moet deze opdrachten beheren. Houd slechts één verantwoordelijke; uitschakelen geeft Google geen toestemming en schakelt de categoriebeslissingen van de banner niet uit.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Afschermen van advertentiegegevens",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Aan: vraag Google om advertentiegegevens te redigeren terwijl advertentieopslag is geweigerd. Aanbevolen standaard. Uit: deze extra Google-vlag wordt niet aangevraagd. Dit vervangt geen toestemming en verwijdert geen reeds verzonden gegevens.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Gegevens doorgeven via URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Aan: sta Google URL passthrough toe om attributiegegevens volgens zijn regels via links door te geven. Uit: vraag dit gedrag niet aan. Laat uitgeschakeld tenzij u de gevolgen voor URL's en privacy begrijpt en dit nodig hebt voor uw Google-configuratie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Toestemmingsbron",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (native Joobox of gecontroleerde Cookiebot)",
+                "meaning": "auto",
+                "text": "Gebruik eerst de bestaande native JOObox-API, anders een ondubbelzinnig gedetecteerde Cookiebot. Kies dit voor de standaard geïntegreerde opzet; geen van beide toestemmingsbeheerders wordt hierdoor geïnstalleerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "joobox",
+                "label": "AVG-cookietoestemming en Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vereis de JOObox-cookiebanner en diens daadwerkelijke toestemmingsbeslissing. Kies dit wanneer die banner toestemming beheert; als de API niet beschikbaar is, blijft optionele tracking geblokkeerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Gebruik de afzonderlijk geïnstalleerde Cookiebot en diens uitdrukkelijke categoriebeslissingen. JOObox toont geen tweede native banner en neemt de Google-toestemmingsopdrachten van Cookiebot niet over. Configureer en test Cookiebot afzonderlijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "custom",
+                "label": "Eigen CMP-adapter",
+                "meaning": "custom",
+                "text": "Gebruik een andere CMP uitsluitend via een bewust geïmplementeerde adapter die diens geverifieerde beslissingen publiceert. Dit is bedoeld voor een integrator, niet als automatische detectie van willekeurige cookieplugins. Zonder adapter die beslissingen publiceert, blijft tracking geblokkeerd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Selecteer de toestemmingsbeheerder die deze winkel daadwerkelijk gebruikt en kies dezelfde bron in samenwerkende modules. Een ontbrekende of tegenstrijdige bron houdt optionele tracking geblokkeerd; kies geen andere bron alleen om meting af te dwingen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-modus",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Basis (aanbevolen)",
+                "meaning": "basic",
+                "text": "Houd deelnemende Google-metingen geblokkeerd tot de betreffende toestemming. Aanbevolen uitgangspunt wanneer u vóór toestemming geen optionele Google-metingen wilt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "advanced",
+                "label": "Geavanceerd (meting zonder cookies)",
+                "meaning": "advanced",
+                "text": "Sta beperkte Google-verzoeken zonder cookies toe vóór optionele toestemming. Extra bevestiging en een nauwkeurige bezoekersmelding zijn vereist. Dit is niet hetzelfde als geen netwerkverzoeken vóór toestemming.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies wat deelnemende Google-tags vóór optionele toestemming mogen doen. Deze schakelaar verleent geen analyse- of marketingtoestemming namens de bezoeker. Heureka en Meta vereisen nog steeds hun eigen categorietoestemmingen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS-URL van het cookiebeleid",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Voer de volledige HTTPS-URL van het cookiebeleid van deze winkel in, bijvoorbeeld https://example.org/cookies. De banner verwijst ernaar; dit veld schrijft het beleid niet voor u. Beschrijf de daadwerkelijke leveranciers, doeleinden en opslag.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Beleidsversie",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Voer een positief geheel getal in. Verhoog dit wanneer leveranciers of doeleinden veranderen, zodat oudere opgeslagen beslissingen bij latere paginaladingen worden geweigerd en bezoekers opnieuw kiezen. Alleen cosmetische kleurwijzigingen vereisen geen nieuwe revisie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Optionele GTM-container-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Optioneel: voer de container-ID met GTM- in, geen meet-ID met G-. Laat leeg voor directe Google-tag-integratie. Configureer de native toestemmingstemplate en tags in GTM afzonderlijk; laad dezelfde container niet opnieuw in het thema.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Wachttijd voor toestemming (milliseconden, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Voer 0–2000 milliseconden in; standaard 500. Google kan vóór meting kort wachten op herstelde toestemming. Dit vertraagt de banner niet en wacht niet onbeperkt op een bezoekerskeuze. Behoud de standaard tenzij testen aanleiding geven tot wijziging.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Ik sta Google-metingen zonder cookies toe vóór optionele toestemming in de geavanceerde modus.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Vink dit pas aan nadat u bewust Geavanceerd hebt gekozen en het effect hebt beoordeeld. Zonder bevestiging weigert de module Geavanceerd op te slaan. Dit is de erkenning van de beheerder, geen toestemming van de bezoeker.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Doelen, aanbieders, cookienamen en bewaartermijnen",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Beschrijf voor elke winkeltaal de daadwerkelijke doeleinden, leveranciers, cookie-/opslagnamen en levensduren. Gebruik leesbare platte tekst, geen trackingcode. Ontbrekende inhoud valt terug op de standaardtaal van de winkel; houd elke relevante vertaling nauwkeurig.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Winkelteksten",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Taal",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Kies de geïnstalleerde winkeltaal die u wilt bewerken. Alleen de winkelteksten van die taal veranderen wanneer het formulier wordt opgeslagen; een taal kiezen vertaalt tekst niet automatisch.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Kop",
+            "type": "text",
+            "default": "Uw cookiekeuzes",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Toestemmingsbericht",
+            "type": "textarea",
+            "default": "Noodzakelijke opslag ondersteunt de winkel. Optionele opslag blijft uit tot uw keuze. Bekijk doelen en aanbieders in het cookiebeleid. U kunt toestemming altijd weigeren, wijzigen of intrekken via de voettekst.",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Knop: Alles accepteren",
+            "type": "text",
+            "default": "Alles accepteren",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Knop: Optionele weigeren",
+            "type": "text",
+            "default": "Optionele weigeren",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Knop: Keuzes opslaan",
+            "type": "text",
+            "default": "Keuzes opslaan",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Knop: Cookie-instellingen",
+            "type": "text",
+            "default": "Cookie-instellingen",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Knop: Toestemming intrekken",
+            "type": "text",
+            "default": "Toestemming intrekken",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Categorie: Noodzakelijk — altijd actief",
+            "type": "text",
+            "default": "Noodzakelijk — altijd actief",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Categorie: Voorkeuren",
+            "type": "text",
+            "default": "Voorkeuren",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Categorie: Statistieken",
+            "type": "text",
+            "default": "Statistieken",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Categorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Cookiebeleid en aanbieders",
+            "type": "text",
+            "default": "Cookiebeleid en aanbieders",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Knop: Sluiten zonder opslaan",
+            "type": "text",
+            "default": "Sluiten zonder opslaan",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Attributietekst in de voettekst",
+            "type": "text",
+            "default": "PrestaShop-module van",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Categorie: Gebruikersgegevens voor advertenties naar Google sturen",
+            "type": "text",
+            "default": "Gebruikersgegevens voor advertenties naar Google sturen",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Categorie: Gepersonaliseerde advertenties van Google",
+            "type": "text",
+            "default": "Gepersonaliseerde advertenties van Google",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Melding geavanceerde modus",
+            "type": "textarea",
+            "default": "Google kan vóór uw keuze beperkte metingen zonder cookies uitvoeren. Optionele cookies blijven uit totdat u toestemming geeft.",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Foutmelding voor registratie",
+            "type": "textarea",
+            "default": "Je keuze is in deze browser opgeslagen, maar het toestemmingsbewijs kon niet worden verzonden.",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Knop om registratie te herhalen",
+            "type": "text",
+            "default": "Registratie opnieuw proberen",
+            "meaning": "text",
+            "text": "Bewerk de getoonde tekst voor dit label of bericht. Een kort knoplabel moet de actie duidelijk beschrijven; gebruik langere platte tekst alleen voor uitleg. Leeg gebruikt de meegeleverde taalstandaarden. Tekst wijzigen verandert de toestemmingslogica niet; de verplichte joobox.eu-link blijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Standaardteksten herstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Herstel de meegeleverde teksten van de geselecteerde winkel/taal door de aangepaste tekstoverschrijvingen te wissen. Andere talen en Google-instellingen blijven ongewijzigd. Opslaan/herstellen verhoogt de beleidsrevisie niet automatisch.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Uiterlijk",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Kleurenschema",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Licht",
+                "meaning": "light",
+                "text": "Begin met lichte achtergronden en donkere tekst.",
+                "text_language": "nl"
+              },
+              {
+                "value": "dark",
+                "label": "Donker",
+                "meaning": "dark",
+                "text": "Begin met donkere achtergronden en lichte tekst.",
+                "text_language": "nl"
+              },
+              {
+                "value": "custom",
+                "label": "Aangepast",
+                "meaning": "custom_palette",
+                "text": "Gebruik uw eigen afzonderlijke kleuren; controleer contrast in normale toestand, bij aanwijzen en bij toetsenbordfocus.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies een beginkleurenpalet. Licht of Donker laadt de kleuren van dat palet in de editor; Aangepast behoudt individueel gekozen kleuren. Bekijk het voorbeeld en sla het uiterlijk op om wijzigingen toe te passen. Geen enkel palet verandert welke toestemming vereist is.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerpositie",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Onder",
+                "meaning": "bottom",
+                "text": "Plaats de banner onderaan.",
+                "text_language": "nl"
+              },
+              {
+                "value": "top",
+                "label": "Boven",
+                "meaning": "top",
+                "text": "Plaats de banner bovenaan.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies of de banner bovenaan of onderaan het zichtbare venster staat. Dit wijzigt alleen de plaatsing; controleer dat navigatie of afrekenbediening niet wordt verborgen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bannerindeling",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Volledige breedte",
+                "meaning": "bar",
+                "text": "Gebruik een banner over de beschikbare breedte.",
+                "text_language": "nl"
+              },
+              {
+                "value": "card",
+                "label": "Kaart",
+                "meaning": "card",
+                "text": "Gebruik een compacte zwevende kaart.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies een balk over de volledige breedte of een kleinere kaart. Dit wijzigt de bannervorm, niet de beschikbare toestemmingskeuzes. Test lange vertalingen op mobiel.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Afstand",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standaard",
+                "meaning": "standard",
+                "text": "Gebruik normale afstanden.",
+                "text_language": "nl"
+              },
+              {
+                "value": "compact",
+                "label": "Compact",
+                "meaning": "compact",
+                "text": "Gebruik kleinere afstanden.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies standaard binnenruimte voor leesbaarheid of compacte afstanden voor een kleinere banner. Houd tekst en bedieningselementen prettig leesbaar en bruikbaar.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Knopindeling",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Terugloop",
+                "meaning": "wrap",
+                "text": "Plaats knoppen naast elkaar waar ruimte is en laat ze indien nodig doorlopen op een volgende rij.",
+                "text_language": "nl"
+              },
+              {
+                "value": "stack",
+                "label": "Onder elkaar",
+                "meaning": "stack",
+                "text": "Plaats knoppen onder elkaar. Vaak gemakkelijker leesbaar op mobiel.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies hoe actieknoppen worden gerangschikt. Mobiele knoppen is een afzonderlijke keuze voor smalle schermen. Houd accepteren en weigeren even goed vindbaar.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobiele knoppen",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Terugloop",
+                "meaning": "wrap",
+                "text": "Plaats knoppen naast elkaar waar ruimte is en laat ze indien nodig doorlopen op een volgende rij.",
+                "text_language": "nl"
+              },
+              {
+                "value": "stack",
+                "label": "Onder elkaar",
+                "meaning": "stack",
+                "text": "Plaats knoppen onder elkaar. Vaak gemakkelijker leesbaar op mobiel.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies hoe actieknoppen worden gerangschikt. Mobiele knoppen is een afzonderlijke keuze voor smalle schermen. Houd accepteren en weigeren even goed vindbaar.",
+            "text_language": "nl"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Randafronding",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Stel hoekafronding in pixels in. 0 betekent rechte hoeken; grotere waarden ronden sterker af. Dit is uitsluitend een visuele instelling.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Knopafronding",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Stel hoekafronding in pixels in. 0 betekent rechte hoeken; grotere waarden ronden sterker af. Dit is uitsluitend een visuele instelling.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Randdikte",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Stel de zichtbare randdikte in pixels in. 0 verbergt de rand, maar verwijdert geen toetsenbordfocusindicatoren.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Dekking van overlay",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Stel de donkerte van de pagina-overlay achter het voorkeurendialoogvenster in procenten in. Hogere waarden bedekken meer van de pagina; maak de dialoogtekst niet minder leesbaar.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Secundaire tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Kop",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialoogvenster — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialoogvenster — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialoogvenster — Secundaire tekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialoogvenster — Kop",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialoogvenster — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialoog — Overlay",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialoogvenster — Categoriekoppen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Links en bediening — Links",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Links en bediening — Link bij aanwijzen",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Links en bediening — Linkfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Links en bediening — Actief bedieningselement",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Links en bediening — Inactief bedieningselement",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Links en bediening — Rand van bedieningselement",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Links en bediening — Focus van bedieningselement",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Links en bediening — Uitgeschakeld bedieningselement",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Alles accepteren — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Alles accepteren — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Alles accepteren — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Alles accepteren — Achtergrond bij aanwijzen",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Alles accepteren — Tekst bij aanwijzen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Alles accepteren — Rand bij aanwijzen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Alles accepteren — Toetsenbordfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Optionele weigeren — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Optionele weigeren — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Optionele weigeren — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Optionele weigeren — Achtergrond bij aanwijzen",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Optionele weigeren — Tekst bij aanwijzen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Optionele weigeren — Rand bij aanwijzen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Optionele weigeren — Toetsenbordfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Keuzes opslaan — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Keuzes opslaan — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Keuzes opslaan — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Keuzes opslaan — Achtergrond bij aanwijzen",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Keuzes opslaan — Tekst bij aanwijzen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Keuzes opslaan — Rand bij aanwijzen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Keuzes opslaan — Toetsenbordfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Cookie-instellingen — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Cookie-instellingen — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Cookie-instellingen — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Cookie-instellingen — Achtergrond bij aanwijzen",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Cookie-instellingen — Tekst bij aanwijzen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Cookie-instellingen — Rand bij aanwijzen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Cookie-instellingen — Toetsenbordfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Sluiten zonder opslaan — Achtergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Sluiten zonder opslaan — Hoofdtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Sluiten zonder opslaan — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Sluiten zonder opslaan — Achtergrond bij aanwijzen",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Sluiten zonder opslaan — Tekst bij aanwijzen",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Sluiten zonder opslaan — Rand bij aanwijzen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Sluiten zonder opslaan — Toetsenbordfocus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Kies een kleur of voer #RRGGBB in, bijvoorbeeld #123047, voor de genoemde component en toestand. Achtergrond/tekst/rand beïnvloeden die oppervlakken; Hover geldt onder de aanwijzer; Focus markeert toetsenbordnavigatie. Bekijk alle toestanden en houd tekst leesbaar; een waarschuwing is advies, geen automatische correctie.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Kleur herstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Herstel deze afzonderlijke kleur naar de huidige voorinstelling in de editor. Sla het uiterlijk op om de bewerkte kleuren te publiceren.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Standaardweergave herstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Herstel na bevestiging alle uiterlijkinstellingen van deze winkel naar de standaardwaarden. Dit vervangt aangepaste kleuren en geometrie, niet toestemmingsregistraties, beleidsinstellingen of winkelteksten.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Voorbeeldgrootte",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "desktop",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              },
+              {
+                "value": "mobile",
+                "label": "mobiel",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+            "text_language": "nl"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Voorbeeldonderdeel",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              },
+              {
+                "value": "dialog",
+                "label": "dialoog",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+            "text_language": "nl"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Voorbeeldstatus",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normaal",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              },
+              {
+                "value": "hover",
+                "label": "aanwijzen",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              },
+              {
+                "value": "focus",
+                "label": "focus",
+                "meaning": "preview",
+                "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Voorbeeldbediening simuleert alleen een formaat, component of toestand in de editor. Ze slaat geen voorkeur op en verzendt geen tracking. Gebruik Desktop/Mobiel, Banner/Dialoog en Normaal/Hover/Toetsenbordfocus om elke weergave te bekijken.",
+            "text_language": "nl"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Toestemming",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Toestemmingsbeslissingen vastleggen",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Aan: registreer nieuwe uitdrukkelijke beslissingen van de native banner voor de geselecteerde winkel. Sla eenmaal op om het journaal te initialiseren. Uit: stop nieuwe registratie maar bewaar niet-verlopen records. Eerdere beslissingen kunnen niet worden gereconstrueerd. Een browserreferentie is geen geverifieerde persoonlijke identiteit; verwijderen van de module wist het journaal.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Bewaartermijn in dagen",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Voer 30–730 dagen in; standaard 180. Oudere bewijzen worden verwijderd tijdens moduleactiviteit, niet volgens een gegarandeerd achtergrondschema. Kies een periode passend bij het gedocumenteerde bewaarbeleid van de winkel en bescherm exports afzonderlijk.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Van (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selecteer de eerste en laatste op te nemen UTC-datum. Het interval is inclusief beide datums en mag maximaal 367 kalenderdagen beslaan. Gebruik een kleiner interval als de export groot zou zijn.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Tot (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selecteer de eerste en laatste op te nemen UTC-datum. Het interval is inclusief beide datums en mag maximaal 367 kalenderdagen beslaan. Gebruik een kleiner interval als de export groot zou zijn.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "CSV downloaden",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Download uitsluitend records voor de geselecteerde winkel en datumperiode. CSV bevat browserreferenties, eventueel klant-ID bij ontvangst, beslissingen en beleidsmomentopnamen; behandel dit als persoonsgegevens. Downloaden verwijdert geen records. Externe CMP-beslissingen worden hier niet geregistreerd.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modulelijst",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Categorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Niet toegewezen",
+                "meaning": "unassigned",
+                "text": "Geen categorie toegewezen; de categoriehelper start geen onbekende of niet-toegewezen optionele integratie.",
+                "text_language": "nl"
+              },
+              {
+                "value": "necessary",
+                "label": "Noodzakelijk — altijd actief",
+                "meaning": "necessary",
+                "text": "Altijd actief via de helper. Gebruik uitsluitend voor strikt noodzakelijke winkelfunctionaliteit, nooit om optionele analysetoestemming te omzeilen. De banner zelf blijft Noodzakelijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "preferences",
+                "label": "Voorkeuren",
+                "meaning": "preferences",
+                "text": "Start de aangesloten integratie pas nadat toestemming voor de categorie Voorkeuren is gegeven.",
+                "text_language": "nl"
+              },
+              {
+                "value": "analytics",
+                "label": "Statistieken",
+                "meaning": "analytics",
+                "text": "Start de aangesloten integratie pas na analysetoestemming. Dit verleent geen marketingtoestemming.",
+                "text_language": "nl"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Start de aangesloten integratie pas na marketingtoestemming. Google ad_user_data en ad_personalization blijven afzonderlijke bezoekerskeuzes.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies een categorie voor de geselecteerde module en sla daarna de Modulelijst op. Toewijzing stuurt integraties die op de toestemmings-API zijn aangesloten, niet willekeurige modulehooks. Wijzigingen verhogen de beleidsrevisie en vereisen nieuwe keuzes. GA4/Heureka blijven analysetoestemming en Meta marketingtoestemming vereisen, ook na herindeling.",
+            "text_language": "nl"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modulelijst",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Zoek op modulenaam of identificatie, selecteer de kaart en kies Hier toewijzen naast een categorie. Verwijderen/Terug naar lijst heft de toewijzing op; Opslaan past de wijzigingen toe. Alleen zoeken en kaarten verplaatsen slaat niets op.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan past het huidige formulier toe op de geselecteerde winkel; alleen een schakelaar of selectie wijzigen slaat niets op. In GA4 omvat opslaan Meting, Bestellingen en Geavanceerd samen; de afzonderlijke bannerformulieren worden onafhankelijk opgeslagen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostiek",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostiek beschrijft opgeslagen configuratie en herkende namen van dubbele modules, niet toestemming van een actuele bezoeker of bewijs van aflevering. Controleer de echte winkel, het netwerk en het leveranciersaccount. Het ontbreken van een herkend duplicaat bewijst niet dat er geen duplicaat in thema, GTM of een derde partij bestaat.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Controleren op updates",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

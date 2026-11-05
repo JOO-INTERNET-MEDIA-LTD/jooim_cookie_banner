@@ -6,6 +6,10 @@ import re
 import sys
 import zipfile
 root = Path(__file__).resolve().parents[1]
+# Static configuration explanations must match the reviewed sources.
+import subprocess
+subprocess.run(['python3', str(root/'tools/manual/build.py')], check=True)
+subprocess.run(['php', str(root/'tools/manual/test.php')], check=True)
 version = re.search(r"\$this->version = '([0-9.]+)'", (root/'jooim_cookie_banner.php').read_text()).group(1)
 files = [root/name for name in ['jooim_cookie_banner.php','index.php','README.md','LICENSE','config.xml','logo.png']]
 for directory in ['classes', 'controllers', 'views', 'translations', 'gtm', 'upgrade']:

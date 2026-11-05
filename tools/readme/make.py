@@ -28,11 +28,19 @@ def render(data,lang):
  else:lines+=['```text','?hgtid=test',"heureka('authenticate', CONVERSION_KEY)",'HTTP 201 / HTTP 401','ITEM_ID','```','']
  lines+=['[English](README.md#technical-reference)','']
  return '\n'.join(lines)
-def manual_payload(data,lang):
+def overview_manual_payload(data,lang):
  entry=data[lang];common=entry['common'];specific=entry['modules'][MODULE]
  return {'language':lang,'title':entry['manual'],'settings':entry['settings'],
          'scope':common['scope'],'examples':{'jooim_cookie_banner':"window.JooboxConsent.getState('analytics');\nwindow.JooboxConsent.open();\nwindow.JooboxConsent.withdraw();",'jooim_ga4_v2':'window.jooboxGa4.diagnostics();','jooim_heureka_conversion':"?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID"}[MODULE],'sections':[{'id':key,'title':entry['headings'][i],
          'text':specific.get(key,common.get(key,''))} for i,key in enumerate(SECTIONS)]}
+def manual_payload(data,lang):
+ import importlib.util
+ spec=importlib.util.spec_from_file_location('setting_manual',ROOT/'tools/manual/build.py')
+ builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+ result=overview_manual_payload(data,lang)
+ result['configuration']=builder.payload(ROOT,MODULE,lang)
+ return result
+
 def main():
  data=json.loads(DATA.read_text());check='--check' in sys.argv
  for lang in data:

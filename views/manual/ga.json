@@ -80,5 +80,1474 @@
       "title": "Údar agus tacaíocht",
       "text": "Níl tacaíocht theicniúil aonair sa mhodúl GitHub saor in aisce seo. Is seirbhísí íoctha Joobox PrestaShop Cloud iad suiteáil, cumraíocht, tástáil táirgthe, nuashonruithe agus fabhtcheartú, nó aontaítear iad le JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Socruithe",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Comharthaí Google Consent Mode v2 a fhoilsiú",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Ar siúl: foilsíonn an mheirge dhúchasach réamhshocruithe agus nuashonruithe toilithe Google. As: caithfidh comhtháthú eile atá cumraithe d'aon ghnó a bheith i gceannas ar na horduithe seo. Coinnigh úinéir amháin; ní thugann múchadh seo cead do Google ná ní dhíchumasaíonn sé cinntí catagóire na meirge.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Sonraí fógraíochta a cheilt",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Ar siúl: iarr folú sonraí fógraíochta Google agus stóráil fógraíochta diúltaithe. Seo an réamhshocrú molta. As: ní iarrtar an bhratach bhreise Google seo. Ní thagann sí in ionad toilithe ná ní scriosann sí sonraí a seoladh cheana.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Sonraí a chur ar aghaidh tríd an URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Ar siúl: lig do URL passthrough Google faisnéis sannacháin a chur trí naisc faoina rialacha. As: ná hiarr an t-iompar sin. Fág as é mura dtuigeann tú na himpleachtaí URL/príobháideachais agus mura bhfuil gá leis do do chumraíocht Google.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Foinse toilithe",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Uathoibríoch (Joobox dúchasach nó Cookiebot fíoraithe)",
+                "meaning": "auto",
+                "text": "Úsáid API dúchasach JOObox atá ann ar dtús, nó Cookiebot a braitheadh go soiléir mura bhfuil sé ann. Roghnaigh é seo don ghnáthchumraíocht chomhtháite; ní shuiteálann sé ceachtar bainisteoir toilithe.",
+                "text_language": "ga"
+              },
+              {
+                "value": "joobox",
+                "label": "Toiliú fianán GDPR agus Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Éiligh meirge fianán JOObox agus a cinneadh toilithe iarbhír. Roghnaigh é seo nuair a bhainistíonn an mheirge sin toiliú; mura bhfuil a API ar fáil, fanann rianú roghnach blocáilte.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Úsáid Cookiebot atá suiteáilte ar leithligh agus a chinntí sainráite catagóire. Ní thaispeánann JOObox an dara meirge dhúchasach ná ní ghlacann sé ceannas ar orduithe toilithe Google de chuid Cookiebot. Cumraigh agus tástáil Cookiebot ar leithligh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "custom",
+                "label": "Cuibheoir CMP saincheaptha",
+                "meaning": "custom",
+                "text": "Úsáid CMP eile trí oiriúnóir a cuireadh i bhfeidhm d'aon ghnó agus a fhoilsíonn a chinntí fíoraithe amháin. Rogha do chomhtháthaitheoir í seo, ní braite uathoibríoch ar aon bhreiseán fianán. Gan oiriúnóir a fhoilsíonn cinntí, fanann rianú blocáilte.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an bainisteoir toilithe a úsáideann an siopa i ndáiríre agus roghnaigh an fhoinse chéanna sna modúil chomhoibritheacha. Coinníonn foinse atá ar iarraidh nó ag teacht salach ar fhoinse eile rianú roghnach blocáilte; ná roghnaigh foinse eile chun tomhas a bhrú ar aghaidh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Mód Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Bunúsach (molta)",
+                "meaning": "basic",
+                "text": "Coinnigh tomhas Google rannpháirteach blocáilte go dtí an cead ábhartha. Pointe tosaigh molta nuair nach dteastaíonn aon tomhas roghnach Google roimh thoiliú uait.",
+                "text_language": "ga"
+              },
+              {
+                "value": "advanced",
+                "label": "Ardleibhéal (tomhas gan fianáin)",
+                "meaning": "advanced",
+                "text": "Ceadaigh iarratais theoranta Google gan fhianáin roimh thoiliú roghnach. Teastaíonn deimhniú breise agus fógra cruinn don chuairteoir. Ní hionann é seo agus gan aon iarratas líonra a dhéanamh roimh thoiliú.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh cad is féidir leis na clibeanna Google rannpháirteacha a dhéanamh roimh thoiliú roghnach. Ní lasc é seo a thugann toiliú anailísíochta nó margaíochta don chuairteoir. Teastaíonn ceadanna a gcatagóirí féin ó Heureka agus Meta fós.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_policy",
+            "label": "URL HTTPS an pholasaí fianán",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Iontráil URL iomlán HTTPS bheartas fianán an tsiopa, mar shampla https://example.org/cookies. Nascann an mheirge leis; ní scríobhann an réimse seo an beartas duit. Déan cur síos ar na soláthraithe, cuspóirí agus stóráil iarbhír.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Leagan an pholasaí",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Iontráil slánuimhir dheimhneach. Méadaigh í nuair a athraíonn soláthraithe nó cuspóirí ionas go ndiúltófar do sheanchinntí sábháilte ar luchtuithe leathanaigh ina dhiaidh sin agus go roghnóidh cuairteoirí arís. Ní éilíonn athruithe maisiúla dathanna amháin leasú nua.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "ID roghnach coimeádáin GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Roghnach: iontráil ID coimeádáin GTM-, ní ID Tomhais G-. Fág folamh é do chomhtháthú díreach Google tag. Cumraigh an teimpléad toilithe dúchasaigh agus na clibeanna in GTM ar leithligh; ná luchtaigh an coimeádán céanna arís sa téama.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Am feithimh don toiliú (milleasoicindí, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Iontráil 0–2000 milleasoicind; 500 an réamhshocrú. Is féidir le Google fanacht go gairid le toiliú athchóirithe roimh thomhas. Ní chuireann sé seo moill ar an meirge ná ní fhanann sé gan teorainn le rogha cuairteora. Fág an réamhshocrú mura léiríonn tástáil cúis lena athrú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Ceadaím tomhas Google gan fianáin roimh thoiliú roghnach sa mhód ardleibhéil.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Cuir tic leis seo ach amháin tar éis duit Ardrogha a roghnú d'aon ghnó agus a héifeacht a athbhreithniú. Gan deimhniú, diúltaíonn an modúl sábháil na hArdrogha. Admháil an riarthóra í seo, ní toiliú an chuairteora.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Cuspóirí, soláthraithe, ainmneacha fianán agus tréimhsí coinneála",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "I gcás gach teanga siopa, déan cur síos ar na cuspóirí, soláthraithe, ainmneacha fianán/stórála agus saolréanna iarbhír. Úsáid gnáth-théacs inléite, ní cód rianaithe. Úsáidtear teanga réamhshocraithe an tsiopa má tá ábhar ar iarraidh; coinnigh gach aistriúchán ábhartha cruinn.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Téacsanna an tsiopa",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Teanga",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Roghnaigh an teanga siopa suiteáilte is mian leat a chur in eagar. Ní athraítear ach foclaíocht éadan an tsiopa sa teanga sin nuair a shábháiltear a foirm; ní aistríonn roghnú teanga téacs go huathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Ceannteideal",
+            "type": "text",
+            "default": "Do roghanna fianán",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Teachtaireacht toilithe",
+            "type": "textarea",
+            "default": "Tacaíonn an stóráil riachtanach leis an siopa. Fanann stóráil roghnach as go dtí go roghnaíonn tú. Féach na cuspóirí agus na soláthraithe sa bheartas fianán. Is féidir leat toiliú a dhiúltú, a athrú nó a tharraingt siar tráth ar bith sa bhuntásc.",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Cnaipe: Glac le gach ceann",
+            "type": "text",
+            "default": "Glac le gach ceann",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Cnaipe: Diúltaigh do na cinn roghnacha",
+            "type": "text",
+            "default": "Diúltaigh do na cinn roghnacha",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Cnaipe: Sábháil roghanna",
+            "type": "text",
+            "default": "Sábháil roghanna",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Cnaipe: Socruithe fianán",
+            "type": "text",
+            "default": "Socruithe fianán",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Cnaipe: Tarraing siar toiliú",
+            "type": "text",
+            "default": "Tarraing siar toiliú",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Catagóir: Riachtanach — gníomhach i gcónaí",
+            "type": "text",
+            "default": "Riachtanach — gníomhach i gcónaí",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Catagóir: Sainroghanna",
+            "type": "text",
+            "default": "Sainroghanna",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Catagóir: Anailísíocht",
+            "type": "text",
+            "default": "Anailísíocht",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Catagóir: Margaíocht",
+            "type": "text",
+            "default": "Margaíocht",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Nasc: Beartas fianán agus soláthraithe",
+            "type": "text",
+            "default": "Beartas fianán agus soláthraithe",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Cnaipe: Dún gan sábháil",
+            "type": "text",
+            "default": "Dún gan sábháil",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Téacs creidiúna sa bhuntásc",
+            "type": "text",
+            "default": "Modúl PrestaShop le",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Catagóir: Sonraí úsáideora a sheoladh chuig Google le haghaidh fógraíochta",
+            "type": "text",
+            "default": "Sonraí úsáideora a sheoladh chuig Google le haghaidh fógraíochta",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Catagóir: Fógraíocht phearsantaithe ó Google",
+            "type": "text",
+            "default": "Fógraíocht phearsantaithe ó Google",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Fógra faoin mód ardleibhéil",
+            "type": "textarea",
+            "default": "Féadfaidh Google tomhas teoranta gan fianáin a dhéanamh sula roghnaíonn tú. Fanann fianáin roghnacha as go dtí go dtoilíonn tú.",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Teachtaireacht earráide taifeadta",
+            "type": "textarea",
+            "default": "Tá do rogha sábháilte sa bhrabhsálaí seo, ach níorbh fhéidir an taifead toilithe a sheoladh.",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Cnaipe athiarrachta taifeadta",
+            "type": "text",
+            "default": "Bain triail eile as an taifeadadh",
+            "meaning": "text",
+            "text": "Cuir foclaíocht an lipéid nó na teachtaireachta seo in eagar. Ba chóir do lipéad gearr cnaipe cur síos soiléir a dhéanamh ar a ghníomh; úsáid gnáth-théacs níos faide do mhínithe amháin. Úsáideann folamh na réamhshocruithe teanga cuachta. Ní athraíonn foclaíocht loighic an toilithe; fanann an nasc riachtanach joobox.eu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Athchóirigh na téacsanna réamhshocraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Athchóirigh foclaíocht chuachta an tsiopa/na teanga roghnaithe trína sháruithe téacs saincheaptha a ghlanadh. Ní athraítear teangacha eile ná socruithe Google. Ní mhéadaíonn sábháil/athchóiriú leasú an bheartais go huathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Cuma",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Scéim dathanna",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Geal",
+                "meaning": "light",
+                "text": "Tosaigh le cúlraí geala agus téacs dorcha.",
+                "text_language": "ga"
+              },
+              {
+                "value": "dark",
+                "label": "Dorcha",
+                "meaning": "dark",
+                "text": "Tosaigh le cúlraí dorcha agus téacs geal.",
+                "text_language": "ga"
+              },
+              {
+                "value": "custom",
+                "label": "Saincheaptha",
+                "meaning": "custom_palette",
+                "text": "Úsáid do dhathanna aonair féin; seiceáil codarsnacht sna staideanna gnáth, ainlithe agus fócais méarchláir.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh pailéad dathanna tosaigh. Luchtaíonn Geal nó Dorcha dathanna an phailéid sin san eagarthóir; coinníonn Saincheaptha na dathanna aonair roghnaithe. Athbhreithnigh an réamhamharc agus sábháil an chuma chun na hathruithe a chur i bhfeidhm. Ní athraíonn aon phailéad an toiliú atá riachtanach.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Suíomh na meirge",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Bun",
+                "meaning": "bottom",
+                "text": "Cuir an mheirge ag an mbun.",
+                "text_language": "ga"
+              },
+              {
+                "value": "top",
+                "label": "Barr",
+                "meaning": "top",
+                "text": "Cuir an mheirge ag an mbarr.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an mbeidh an mheirge ag barr nó ag bun an amhairc. Ní athraíonn sé seo ach an suíomh; seiceáil nach gclúdaíonn sí nascleanúint ná rialuithe íocaíochta.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Leagan amach na meirge",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Leithead iomlán",
+                "meaning": "bar",
+                "text": "Úsáid meirge ar fud an leithid atá ar fáil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "card",
+                "label": "Cárta",
+                "meaning": "card",
+                "text": "Úsáid cárta dlúth ar snámh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh barra lánleithid nó cárta níos lú. Athraíonn sé seo cruth na meirge, ní na roghanna toilithe atá ar fáil. Tástáil aistriúcháin fhada ar fhóin phóca.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Spásáil",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Caighdeánach",
+                "meaning": "standard",
+                "text": "Úsáid gnáthspásáil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "compact",
+                "label": "Dlúth",
+                "meaning": "compact",
+                "text": "Úsáid spásáil níos lú.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh stuáil chaighdeánach don inléiteacht nó spásáil dhlúth do mheirge níos lú. Coinnigh an téacs agus na rialuithe compordach le léamh agus le húsáid.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Leagan amach cnaipí",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Timfhilleadh",
+                "meaning": "wrap",
+                "text": "Cuir cnaipí taobh le taobh má tá spás ann, agus bog iad go ró eile nuair is gá.",
+                "text_language": "ga"
+              },
+              {
+                "value": "stack",
+                "label": "Cruachadh",
+                "meaning": "stack",
+                "text": "Cuir cnaipí ceann faoi cheann. Is minic gur fusa é seo a léamh ar fhón póca.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh leagan amach na gcnaipí gnímh. Is rogha ar leith do scáileáin chúnga í Cnaipí móibíleacha. Coinnigh glacadh agus diúltú chomh furasta céanna le haimsiú.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Cnaipí soghluaiste",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Timfhilleadh",
+                "meaning": "wrap",
+                "text": "Cuir cnaipí taobh le taobh má tá spás ann, agus bog iad go ró eile nuair is gá.",
+                "text_language": "ga"
+              },
+              {
+                "value": "stack",
+                "label": "Cruachadh",
+                "meaning": "stack",
+                "text": "Cuir cnaipí ceann faoi cheann. Is minic gur fusa é seo a léamh ar fhón póca.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh leagan amach na gcnaipí gnímh. Is rogha ar leith do scáileáin chúnga í Cnaipí móibíleacha. Coinnigh glacadh agus diúltú chomh furasta céanna le haimsiú.",
+            "text_language": "ga"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Ga imlíne",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Socraigh cruinneas na gcúinní i bpicteilíní. Ciallaíonn 0 cúinní cearnacha; déanann luachanna níos mó iad níos cruinne. Socrú amhairc amháin é seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Ga cnaipí",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Socraigh cruinneas na gcúinní i bpicteilíní. Ciallaíonn 0 cúinní cearnacha; déanann luachanna níos mó iad níos cruinne. Socrú amhairc amháin é seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Leithead imlíne",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Socraigh tiús na himlíne infheicthe i bpicteilíní. Folaíonn 0 an imlíne; ní bhaineann sé táscairí fócais méarchláir.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Teimhneacht forleagain",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Socraigh dorchadas fhorleagan an leathanaigh taobh thiar den dialóg sainroghanna mar chéatadán. Clúdaíonn luachanna níos airde níos mó den leathanach; ná laghdaigh inléiteacht théacs na dialóige.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Meirge — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Meirge — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Meirge — Téacs tánaisteach",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Meirge — Ceannteideal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Meirge — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialóg — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialóg — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialóg — Téacs tánaisteach",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialóg — Ceannteideal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialóg — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialóg — Forleagan",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialóg — Ceannteidil catagóirí",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Naisc agus rialuithe — Naisc",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Naisc agus rialuithe — Ainliú naisc",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Naisc agus rialuithe — Fócas naisc",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Naisc agus rialuithe — Rialú gníomhach",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Naisc agus rialuithe — Rialú neamhghníomhach",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Naisc agus rialuithe — Imlíne rialaithe",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Naisc agus rialuithe — Fócas rialaithe",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Naisc agus rialuithe — Rialú díchumasaithe",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Glac le gach ceann — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Glac le gach ceann — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Glac le gach ceann — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Glac le gach ceann — Cúlra faoi chúrsóir",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Glac le gach ceann — Téacs faoi chúrsóir",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Glac le gach ceann — Imlíne faoi chúrsóir",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Glac le gach ceann — Fócas méarchláir",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Diúltaigh do na cinn roghnacha — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Diúltaigh do na cinn roghnacha — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Diúltaigh do na cinn roghnacha — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Diúltaigh do na cinn roghnacha — Cúlra faoi chúrsóir",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Diúltaigh do na cinn roghnacha — Téacs faoi chúrsóir",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Diúltaigh do na cinn roghnacha — Imlíne faoi chúrsóir",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Diúltaigh do na cinn roghnacha — Fócas méarchláir",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Sábháil roghanna — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Sábháil roghanna — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Sábháil roghanna — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Sábháil roghanna — Cúlra faoi chúrsóir",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Sábháil roghanna — Téacs faoi chúrsóir",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Sábháil roghanna — Imlíne faoi chúrsóir",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Sábháil roghanna — Fócas méarchláir",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Socruithe fianán — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Socruithe fianán — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Socruithe fianán — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Socruithe fianán — Cúlra faoi chúrsóir",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Socruithe fianán — Téacs faoi chúrsóir",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Socruithe fianán — Imlíne faoi chúrsóir",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Socruithe fianán — Fócas méarchláir",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Dún gan sábháil — Cúlra",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Dún gan sábháil — Príomhthéacs",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Dún gan sábháil — Imlíne",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Dún gan sábháil — Cúlra faoi chúrsóir",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Dún gan sábháil — Téacs faoi chúrsóir",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Dún gan sábháil — Imlíne faoi chúrsóir",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Dún gan sábháil — Fócas méarchláir",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Roghnaigh dath nó iontráil #RRGGBB, mar shampla #123047, don chomhpháirt agus don staid ainmnithe. Baineann cúlra/téacs/imlíne leis na dromchlaí sin; baineann Ainliú leis an bpointeoir os a gcionn; léiríonn Fócas nascleanúint méarchláir. Réamhamharc gach staid agus coinnigh an téacs inléite; comhairle í rabhadh, ní ceartú uathoibríoch.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Athshocraigh dath",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Athshocraigh an dath aonair seo chuig an réamhshocrú reatha san eagarthóir. Sábháil an chuma chun na dathanna curtha in eagar a fhoilsiú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Athchóirigh an chuma réamhshocraithe",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Tar éis deimhniú, athchóirigh gach socrú cuma don siopa seo go réamhshocruithe. Athsholáthraíonn sé dathanna agus geoiméadracht shaincheaptha, ní taifid toilithe, socruithe beartais ná foclaíocht éadan an tsiopa.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Méid réamhamhairc",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "deasc",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "mobile",
+                "label": "fón póca",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Comhpháirt réamhamhairc",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "meirge",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "dialog",
+                "label": "dialóg",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Staid réamhamhairc",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "gnáth",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "hover",
+                "label": "ainliú",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "focus",
+                "label": "fócas",
+                "meaning": "preview",
+                "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Ní dhéanann rialuithe réamhamhairc ach méid, comhpháirt nó staid a ionsamhlú san eagarthóir. Ní shábhálann siad sainrogha ná ní sheolann siad rianú. Úsáid Deasc/Fón póca, Meirge/Dialóg agus Gnáth/Ainliú/Fócas méarchláir chun gach radharc a iniúchadh.",
+            "text_language": "ga"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Toiliú",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Taifead cinntí toilithe",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Ar siúl: taifead cinntí sainráite nua na meirge dúchasaí don siopa roghnaithe. Sábháil uair amháin chun an dialann a thúsú. As: stop taifeadadh nua ach coinnigh taifid nach bhfuil imithe in éag. Ní féidir cinntí níos luaithe a athchruthú. Ní haitheantas pearsanta fíoraithe í tagairt brabhsálaí; scriosann díshuiteáil an dialann.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Laethanta coinneála",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Iontráil 30–730 lá; 180 an réamhshocrú. Baintear seanfhianaise le linn ghníomhaíocht an mhodúil, ní de réir sceidil chúlra ráthaithe. Roghnaigh tréimhse atá cuí do bheartas coinneála doiciméadaithe an tsiopa agus cosain easpórtálacha ar leithligh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Ó (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Roghnaigh an chéad dáta agus an dáta deireanach UTC le cur san áireamh. Tá na teorainneacha san áireamh agus féadfaidh an t-eatramh 367 lá féilire ar a mhéad a chlúdach. Úsáid eatramh níos lú dá mbeadh an easpórtáil mór.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Go (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Roghnaigh an chéad dáta agus an dáta deireanach UTC le cur san áireamh. Tá na teorainneacha san áireamh agus féadfaidh an t-eatramh 367 lá féilire ar a mhéad a chlúdach. Úsáid eatramh níos lú dá mbeadh an easpórtáil mór.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Íoslódáil CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Íoslódáil taifid don siopa agus don eatramh dátaí roghnaithe amháin. Tá tagairtí brabhsálaí, ID custaiméara ag am glactha más infheidhme, cinntí agus cóipeanna beartais sa CSV; láimhseáil iad mar shonraí pearsanta. Ní bhaineann íoslódáil taifid. Ní thaifeadtar cinntí CMP seachtrach anseo.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Liosta modúl",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Catagóir",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Gan sannadh",
+                "meaning": "unassigned",
+                "text": "Níl catagóir sannta; ní thosaíonn cúntóir na gcatagóirí comhtháthú roghnach anaithnid nó neamhshannta.",
+                "text_language": "ga"
+              },
+              {
+                "value": "necessary",
+                "label": "Riachtanach — gníomhach i gcónaí",
+                "meaning": "necessary",
+                "text": "Gníomhach i gcónaí tríd an gcúntóir. Úsáid é seo d'fheidhmiúlacht atá fíor-riachtanach don siopa amháin, riamh chun toiliú anailísíochta roghnaí a sheachaint. Fanann an mheirge féin Riachtanach.",
+                "text_language": "ga"
+              },
+              {
+                "value": "preferences",
+                "label": "Sainroghanna",
+                "meaning": "preferences",
+                "text": "Tosaigh an comhtháthú ceangailte ach amháin tar éis cead a thabhairt don chatagóir Sainroghanna.",
+                "text_language": "ga"
+              },
+              {
+                "value": "analytics",
+                "label": "Anailísíocht",
+                "meaning": "analytics",
+                "text": "Tosaigh an comhtháthú ceangailte ach amháin tar éis toiliú anailísíochta. Ní thugann sé seo cead margaíochta.",
+                "text_language": "ga"
+              },
+              {
+                "value": "marketing",
+                "label": "Margaíocht",
+                "meaning": "marketing",
+                "text": "Tosaigh an comhtháthú ceangailte ach amháin tar éis toiliú margaíochta. Fanann ad_user_data agus ad_personalization Google mar roghanna ar leith don chuairteoir.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh catagóir don mhodúl roghnaithe agus ansin sábháil Liosta modúl. Rialaíonn sannadh comhtháthuithe atá ceangailte leis an API toilithe, ní crúcaí treallacha modúl. Méadaíonn athruithe leasú an bheartais agus teastaíonn roghanna nua. Coinníonn GA4/Heureka riachtanais anailísíochta agus Meta riachtanais mhargaíochta fiú tar éis athshannadh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "@module_board",
+            "label": "Liosta modúl",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Cuardaigh de réir ainm nó aitheantóra an mhodúil, roghnaigh a chárta agus roghnaigh Sann anseo in aice le catagóir. Baineann Bain/Fill ar an liosta a shannadh; cuireann Sábháil na hathruithe i bhfeidhm. Ní shábhálann cuardach ná bogadh cártaí amháin aon rud.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Cuireann Sábháil an fhoirm reatha i bhfeidhm ar an siopa roghnaithe; ní shábhálann athrú lasca nó roghnóra amháin aon rud. In GA4 sábháiltear Tomhas, Orduithe agus Ardroghanna le chéile; sábháiltear foirmeacha ar leith na meirge go neamhspleách.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóisic",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Déanann diagnóisic cur síos ar chumraíocht shábháilte agus ar ainmneacha modúl dúblach aitheanta, ní ar thoiliú cuairteora bheo ná ar chruthúnas seachadta. Fíoraigh éadan/líonra iarbhír an tsiopa agus cuntas an tsoláthraí. Ní chruthúnas é easpa dúblaigh aitheanta nach bhfuil dúblach sa téama, in GTM ná ó thríú páirtí.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

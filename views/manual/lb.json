@@ -80,5 +80,1474 @@
       "title": "Auteur an Ënnerstëtzung",
       "text": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Astellungen",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Google Consent Mode v2-Signaler publizéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Un: den native Banner publizéiert Google-Consent-Standardwäerter an Aktualiséierungen. Aus: eng aner bewosst konfiguréiert Integratioun muss dës Kommandoe geréieren. Haalt nëmmen ee Verantwortlechen; Aus gëtt Google keng Erlaabnis an deaktivéiert d'Kategoriedecisioune vum Banner net.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Reklammdonnéeë verstoppen",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Un: freet Google fir Reklammendaten ze redigéieren, soulaang Reklammelagerung refuséiert ass. Recommandéierte Standard. Aus: dësen zousätzleche Google-Fändel gëtt net ugefrot. Et ersetzt keng Zoustëmmung a läscht keng scho geschéckt Donnéeën.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Donnéeën iwwer d’URL weiderginn",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Un: erlaabt Google URL passthrough, Attributiounsinformatioun iwwer Linken no senge Reegelen weiderzeginn. Aus: freet dëst Verhalen net un. Loosst et aus, ausser Dir verstitt d'URL-/Dateschutzkonsequenzen a braucht et fir Är Google-Konfiguratioun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Quell vun der Zoustëmmung",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatesch (nativen Joobox oder iwwerpréifte Cookiebot)",
+                "meaning": "auto",
+                "text": "Benotzt als éischt déi bestoend nativ JOObox-API, soss en eendeiteg erkannte Cookiebot. Wielt dëst fir de standardméisseg integréierten Opbau; et installéiert kee vun deenen zwee Consent-Manageren.",
+                "text_language": "lb"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-Cookie-Zoustëmmung a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlaangt de JOObox-Cookiebanner a seng tatsächlech Zoustëmmungsdecisioun. Wielt dëst, wann dee Banner d'Zoustëmmung geréiert; ass seng API net verfügbar, bleift optional Tracking blockéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Benotzt de separat installéierte Cookiebot a seng ausdrécklech Kategoriedecisiounen. JOObox weist keen zweeten nativen Banner an iwwerhëlt net dem Cookiebot seng Google-Consent-Kommandoen. Konfiguréiert an test Cookiebot separat.",
+                "text_language": "lb"
+              },
+              {
+                "value": "custom",
+                "label": "Eegene CMP-Adapter",
+                "meaning": "custom",
+                "text": "Benotzt eng aner CMP nëmmen iwwer e bewosst implementéierten Adapter, dee seng iwwerpréiften Decisioune publizéiert. Dat ass fir en Integrateur, keng automatesch Erkennung vun all Cookie-Plugin. Ouni Adapter, deen Decisioune publizéiert, bleift Tracking blockéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt de Consent-Manager, deen dëse Buttek wierklech benotzt, an déi selwecht Quell an zesummeschaffende Moduler. Eng feelend oder konfliktuell Quell hält optional Tracking blockéiert; wielt keng aner Quell nëmme fir Miessung ze forcéieren.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-Modus",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Basis (recommandéiert)",
+                "meaning": "basic",
+                "text": "Haalt bedeelegt Google-Miessung blockéiert bis déi relevant Erlaabnis. Recommandéierte Startpunkt, wann Dir keng optional Google-Miessung virun Zoustëmmung wëllt.",
+                "text_language": "lb"
+              },
+              {
+                "value": "advanced",
+                "label": "Erweidert (Miessung ouni Cookien)",
+                "meaning": "advanced",
+                "text": "Erlaabt limitéiert Google-Ufroen ouni Cookië virun optionaler Zoustëmmung. Zousätzlech Bestätegung an eng korrekt Visiteurinformatioun si néideg. Dëst ass net gläichbedeitend mat kengen Netzwierkufroe virun Zoustëmmung.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt, wat bedeelegt Google-Tags virun optionaler Zoustëmmung maache kënnen. Dëst ass kee Schalter, dee fir de Visiteur Analys- oder Marketingzoustëmmung gëtt. Heureka a Meta brauche weider hir eege Kategorieerlaabnesser.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS-URL vun der Cookie-Richtlinn",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Gitt déi komplett HTTPS-URL vun der Cookie-Politik vum Buttek an, zum Beispill https://example.org/cookies. De Banner verlinkt drop; dëst Feld schreift d'Politik net fir Iech. Beschreift tatsächlech Fournisseuren, Zwecker a Lagerung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Versioun vun der Richtlinn",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Gitt eng positiv ganz Zuel an. Erhéicht se bei Ännerunge vu Fournisseuren oder Zwecker, fir datt al gespäichert Decisioune bei spéidere Säiteluedunge refuséiert ginn an d'Visiteuren nei wielen. Kosmetesch Faarfännerunge verlaangen net eleng eng nei Revisioun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Optional GTM-Container-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Optional: gitt d'GTM-Container-ID an, keng G-Miessungs-ID. Loosst eidel fir direkt Google-Tag-Integratioun. Konfiguréiert déi nativ Consent-Virlag an d'Tags separat am GTM; luet dee selwechte Container net nach eng Kéier am Thema.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Waardezäit op Zoustëmmung (Millisekonnen, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Gitt 0–2000 Millisekonnen an; Standard 500. Google ka kuerz op restauréiert Zoustëmmung virun der Miessung waarden. Dëst verzögert de Banner net a waart net onendlech op eng Visiteurwahl. Behaalt de Standard, ausser Tester weisen e Grond fir eng Ännerung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Ech erlaben am erweiderte Modus Google-Miessungen ouni Cookien virun der optionaler Zoustëmmung.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Markéiert nëmmen no bewosster Wiel vun Erweidert an Iwwerpréiwung vun der Wierkung. Ouni Bestätegung refuséiert de Modul d'Späichere vun Erweidert. Dat ass d'Unerkennung vum Administrateur, net d'Zoustëmmung vum Visiteur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Zwecker, Ubidder, Cookie-Nimm a Späicherdauer",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Beschreift fir all Butteksprooch déi tatsächlech Zwecker, Fournisseuren, Cookie-/Späichernimm a Liewensdaueren. Benotzt liesbare Kloertext, kee Tracking-Code. Feelenden Inhalt benotzt d'Standardsprooch vum Buttek; haalt all relevant Iwwersetzung korrekt.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Buttekstexter",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Sprooch",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Wielt déi installéiert Butteksprooch, déi Dir ännere wëllt. Beim Späichere vum Formular ännert sech nëmmen de Buttekstext vun där Sprooch; d'Sproochwahl iwwersetzt net automatesch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Iwwerschrëft",
+            "type": "text",
+            "default": "Är Cookie-Auswiel",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Zoustëmmungsmeldung",
+            "type": "textarea",
+            "default": "Noutwendege Späicher erméiglecht de Buttek. Optionale Späicher bleift aus bis zu Ärer Auswiel. Zwecker an Ubidder stinn an der Cookie-Richtlinn. Dir kënnt Är Zoustëmmung zu all Moment am Foussberäich ofleenen, änneren oder zréckzéien.",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Knäppchen: Alles akzeptéieren",
+            "type": "text",
+            "default": "Alles akzeptéieren",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Knäppchen: Optional ofleenen",
+            "type": "text",
+            "default": "Optional ofleenen",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Knäppchen: Auswiel späicheren",
+            "type": "text",
+            "default": "Auswiel späicheren",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Knäppchen: Cookie-Astellungen",
+            "type": "text",
+            "default": "Cookie-Astellungen",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Knäppchen: Zoustëmmung zréckzéien",
+            "type": "text",
+            "default": "Zoustëmmung zréckzéien",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorie: Noutwendeg — ëmmer aktiv",
+            "type": "text",
+            "default": "Noutwendeg — ëmmer aktiv",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorie: Preferenzen",
+            "type": "text",
+            "default": "Preferenzen",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorie: Analys",
+            "type": "text",
+            "default": "Analys",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Cookie-Richtlinn an Ubidder",
+            "type": "text",
+            "default": "Cookie-Richtlinn an Ubidder",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Knäppchen: Ouni Späicheren zoumaachen",
+            "type": "text",
+            "default": "Ouni Späicheren zoumaachen",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Attributiounstext am Footer",
+            "type": "text",
+            "default": "PrestaShop-Modul vu",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorie: Benotzerdonnéeë fir Reklammen u Google schécken",
+            "type": "text",
+            "default": "Benotzerdonnéeë fir Reklammen u Google schécken",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorie: Personaliséiert Reklamme vu Google",
+            "type": "text",
+            "default": "Personaliséiert Reklamme vu Google",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Hiweis zum erweiderte Modus",
+            "type": "textarea",
+            "default": "Google ka virun Ärer Auswiel ageschränkt ouni Cookie moossen. Optional Cookie bleiwen ouni Är Zoustëmmung ausgeschalt.",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Feeler beim Ophuelen",
+            "type": "textarea",
+            "default": "Äre Choix ass an dësem Browser gespäichert, mee d’Zoustëmmungsopnam konnt net geschéckt ginn.",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Knäppche fir nach eng Kéier opzehuelen",
+            "type": "text",
+            "default": "Nach eng Kéier ophuelen",
+            "meaning": "text",
+            "text": "Ännert de gewisene Wierderlaut fir dëse Label oder dës Meldung. E kuerze Knäppchentext soll seng Aktioun kloer beschreiwen; benotzt méi laange Kloertext nëmme fir Erklärungen. Eidel benotzt déi matgeliwwert Sproochstandarder. Wierderlaut ännert keng Consent-Logik; de verlaangte joobox.eu-Link bleift.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Standardtexter restauréieren",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Restauréiert déi matgeliwwert Texter vum gewielte Buttek/der Sprooch andeems Dir individuell Iwwerschreiwunge läscht. Aner Sproochen a Google-Astellunge bleiwen onverännert. Späicheren/Restauréieren erhéicht d'Politikrevisioun net automatesch.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Ausgesinn",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Faarfvirlag",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Hell",
+                "meaning": "light",
+                "text": "Start mat hellen Hannergrënn an däischterem Text.",
+                "text_language": "lb"
+              },
+              {
+                "value": "dark",
+                "label": "Donkel",
+                "meaning": "dark",
+                "text": "Start mat däischteren Hannergrënn an hellem Text.",
+                "text_language": "lb"
+              },
+              {
+                "value": "custom",
+                "label": "Benotzerdefinéiert",
+                "meaning": "custom_palette",
+                "text": "Benotzt Är eege Faarwen; kontrolléiert de Kontrast am normalen Zoustand, beim Hover a mam Tastaturfokus.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt eng Ausgangsfaarfpalett. Hell oder Däischter lued hir Faarwen an den Editeur; Individuell behält eenzel gewielte Faarwen. Kontrolléiert d'Virschau a späichert d'Ausgesinn fir d'Ännerungen unzewenden. Keng Palett ännert déi néideg Zoustëmmung.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerpositioun",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Ënnen",
+                "meaning": "bottom",
+                "text": "Plazéiert de Banner ënnen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "top",
+                "label": "Uewen",
+                "meaning": "top",
+                "text": "Plazéiert de Banner uewen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt, ob de Banner uewen oder ënnen am Siichtberäich läit. Dat ännert nëmmen d'Plazéierung; kontrolléiert, datt Navigatioun oder Keeskontrollen net verstoppt ginn.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bannerlayout",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Ganz Breet",
+                "meaning": "bar",
+                "text": "Benotzt e Banner iwwer déi ganz verfügbar Breet.",
+                "text_language": "lb"
+              },
+              {
+                "value": "card",
+                "label": "Kaart",
+                "meaning": "card",
+                "text": "Benotzt eng kompakt schwiewend Kaart.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt eng Bar iwwer déi ganz Breet oder eng méi kleng Kaart. Dat ännert d'Bannerform, net déi verfügbar Zoustëmmungswahlen. Test laang Iwwersetzungen um Handy.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Ofstänn",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Benotzt normal Ofstänn.",
+                "text_language": "lb"
+              },
+              {
+                "value": "compact",
+                "label": "Kompakt",
+                "meaning": "compact",
+                "text": "Benotzt méi kleng Ofstänn.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt Standardofstänn fir Liesbarkeet oder kompakt Ofstänn fir e méi klenge Banner. Haalt Text a Kontrollen agreabel liesbar a benotzbar.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Knäppchenunuerdnung",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Ëmbriechen",
+                "meaning": "wrap",
+                "text": "Plazéiert Knäppercher niefteneen, wou Plaz ass, mat Ëmbroch an eng nei Rei wann néideg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "stack",
+                "label": "Ënnerteneen",
+                "meaning": "stack",
+                "text": "Plazéiert Knäppercher ënnerteneen. Dacks méi liesbar um Handy.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt d'Uerdnung vun den Aktiounsknäppercher. Mobilknäppercher ass eng separat Wahl fir schmuel Ecranen. Haalt Akzeptéieren a Refuséieren gläich liicht fënnbar.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobil Knäppercher",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Ëmbriechen",
+                "meaning": "wrap",
+                "text": "Plazéiert Knäppercher niefteneen, wou Plaz ass, mat Ëmbroch an eng nei Rei wann néideg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "stack",
+                "label": "Ënnerteneen",
+                "meaning": "stack",
+                "text": "Plazéiert Knäppercher ënnerteneen. Dacks méi liesbar um Handy.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt d'Uerdnung vun den Aktiounsknäppercher. Mobilknäppercher ass eng separat Wahl fir schmuel Ecranen. Haalt Akzeptéieren a Refuséieren gläich liicht fënnbar.",
+            "text_language": "lb"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Randradius",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Setzt d'Eckeronnung a Pixelen. 0 bedeit eckeg Ecker; méi héich Wäerter ronnen méi staark. Dat ass nëmmen eng visuell Astellung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Knäppchenradius",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Setzt d'Eckeronnung a Pixelen. 0 bedeit eckeg Ecker; méi héich Wäerter ronnen méi staark. Dat ass nëmmen eng visuell Astellung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Randbreet",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Setzt déi siichtbar Randdéckt a Pixelen. 0 verstoppt de Rand, awer entfernt keng Tastaturfokusindikatoren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Deckkraaft vun der Iwwerlagerung",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Setzt d'Donkelheet vun der Säiteniwwerlagerung hannert dem Preferenzdialog a Prozent. Méi héich Wäerter verdecken méi vun der Säit; verschlechtert d'Liesbarkeet vum Dialogtext net.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Sekundärtext",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Iwwerschrëft",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Sekundärtext",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Iwwerschrëft",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Iwwerlagerung",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Kategorieiwwerschrëften",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Linken a Kontrollen — Linken",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Linken a Kontrollen — Link-Hover",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Linken a Kontrollen — Linkfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Linken a Kontrollen — Aktiv Kontroll",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Linken a Kontrollen — Inaktiv Kontroll",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Linken a Kontrollen — Kontrollrand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Linken a Kontrollen — Kontrollfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Linken a Kontrollen — Deaktivéiert Kontroll",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Alles akzeptéieren — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Alles akzeptéieren — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Alles akzeptéieren — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Alles akzeptéieren — Hannergrond beim Driwwerfueren",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Alles akzeptéieren — Text beim Driwwerfueren",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Alles akzeptéieren — Rand beim Driwwerfueren",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Alles akzeptéieren — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Optional ofleenen — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Optional ofleenen — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Optional ofleenen — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Optional ofleenen — Hannergrond beim Driwwerfueren",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Optional ofleenen — Text beim Driwwerfueren",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Optional ofleenen — Rand beim Driwwerfueren",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Optional ofleenen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Auswiel späicheren — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Auswiel späicheren — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Auswiel späicheren — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Auswiel späicheren — Hannergrond beim Driwwerfueren",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Auswiel späicheren — Text beim Driwwerfueren",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Auswiel späicheren — Rand beim Driwwerfueren",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Auswiel späicheren — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Cookie-Astellungen — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Cookie-Astellungen — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Cookie-Astellungen — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Cookie-Astellungen — Hannergrond beim Driwwerfueren",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Cookie-Astellungen — Text beim Driwwerfueren",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Cookie-Astellungen — Rand beim Driwwerfueren",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Cookie-Astellungen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Ouni Späicheren zoumaachen — Hannergrond",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Ouni Späicheren zoumaachen — Haapttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Ouni Späicheren zoumaachen — Rand",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Ouni Späicheren zoumaachen — Hannergrond beim Driwwerfueren",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Ouni Späicheren zoumaachen — Text beim Driwwerfueren",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Ouni Späicheren zoumaachen — Rand beim Driwwerfueren",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Ouni Späicheren zoumaachen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wielt eng Faarf oder gitt #RRGGBB an, zum Beispill #123047, fir déi benannt Komponent an den Zoustand. Hannergrond/Text/Rand beaflossen dës Flächen; Hover gëllt ënnert dem Zeiger; Fokus markéiert Tastaturnavigatioun. Kontrolléiert all Zoustand an der Virschau a behalt liesbaren Text; eng Warnung ass Berodung, keng automatesch Korrektur.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Faarf restauréieren",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Setzt dës eenzel Faarf op déi aktuell Virastellung am Editeur zréck. Späichert d'Ausgesinn fir déi geännert Faarwen ze publizéieren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Standardausgesinn restauréieren",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Restauréiert no Bestätegung all Ausgesinnsastellunge fir dëse Buttek op Standard. Dat ersetzt individuell Faarwen a Geometrie, net Zoustëmmungsrecords, Politikastellungen oder Buttekstexter.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Virschaugréisst",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "Desktop",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "mobile",
+                "label": "Mobil",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+            "text_language": "lb"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Virschaukomponent",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "Banner",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "dialog",
+                "label": "Dialog",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+            "text_language": "lb"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Virschauzoustand",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "Normal",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "hover",
+                "label": "Hover",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "focus",
+                "label": "Fokus",
+                "meaning": "preview",
+                "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Virschaukontrolle simuléieren nëmmen eng Gréisst, Komponent oder en Zoustand am Editeur. Si späichere keng Preferenz a schécke keen Tracking. Benotzt Desktop/Mobil, Banner/Dialog an Normal/Hover/Tastaturfokus fir all Vue ze iwwerpréiwen.",
+            "text_language": "lb"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Zoustëmmung",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Zoustëmmungsentscheedungen ophuelen",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Un: registréiert nei ausdrécklech Decisioune vum native Banner fir de gewielte Buttek. Späichert eemol fir de Journal z'initialiséieren. Aus: stoppt nei Opzeechnungen, behält awer net ofgelafe Records. Fréier Decisioune kënnen net rekonstruéiert ginn. Eng Browserreferenz ass keng iwwerpréift perséinlech Identitéit; Desinstallatioun läscht de Journal.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Opbewarungsdeeg",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Gitt 30–730 Deeg an; Standard 180. Eeler Beweiser ginn während Modulaktivitéit geläscht, net iwwer e garantéierten Hannergrondplang. Wielt eng Period passend zu der dokumentéierter Späicherpolitik vum Buttek a schützt Exporter separat.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Vun (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wielt den éischten a leschten UTC-Datum, deen agebonne soll ginn. Béid Grenzen zielen mat; héchstens 367 Kalennerdeeg si méiglech. Benotzt e méi klengen Intervall, wann den Export grouss wier.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Bis (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wielt den éischten a leschten UTC-Datum, deen agebonne soll ginn. Béid Grenzen zielen mat; héchstens 367 Kalennerdeeg si méiglech. Benotzt e méi klengen Intervall, wann den Export grouss wier.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "CSV eroflueden",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Luet Records nëmme fir de gewielte Buttek/Datumsintervall erof. CSV enthält Browserreferenzen, Clients-ID beim Empfang wann zoutrëffend, Decisiounen a Politik-Snapshots; behandelt et als perséinlech Donnéeën. Eroflueden läscht keng Records. Extern CMP-Decisioune ginn hei net registréiert.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modullëscht",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Net zougewisen",
+                "meaning": "unassigned",
+                "text": "Keng Kategorie zougeuerdent; de Kategoriehëllefer start keng onbekannt oder net zougeuerdent optional Integratioun.",
+                "text_language": "lb"
+              },
+              {
+                "value": "necessary",
+                "label": "Noutwendeg — ëmmer aktiv",
+                "meaning": "necessary",
+                "text": "Ëmmer aktiv iwwer den Hëllefer. Benotzt nëmme fir strikt néideg Butteksfunktiounen, ni fir optional Analyszoustëmmung z'ëmgoen. De Banner selwer bleift Néideg.",
+                "text_language": "lb"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferenzen",
+                "meaning": "preferences",
+                "text": "Start déi verbonnen Integratioun eréischt no Erlaabnis fir d'Kategorie Preferenzen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "analytics",
+                "label": "Analys",
+                "meaning": "analytics",
+                "text": "Start déi verbonnen Integratioun eréischt no Analyszoustëmmung. Dat gëtt keng Marketingerlaabnis.",
+                "text_language": "lb"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Start déi verbonnen Integratioun eréischt no Marketingzoustëmmung. Google ad_user_data an ad_personalization bleiwen separat Visiteurwahlen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt eng Kategorie fir de Modul a späichert duerno d'Modullëscht. D'Zouuerdnung steiert Integratioune mat Verbindung zur Consent-API, net beliebeg Modul-Hooks. Ännerungen erhéijen d'Politikrevisioun a verlaangen nei Wahlen. GA4/Heureka behalen Analysufuerderungen a Meta Marketingufuerderungen och no enger Neizouuerdnung.",
+            "text_language": "lb"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modullëscht",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Sicht no Modulnumm oder Identifikator, wielt seng Kaart an Zouuerdnen hei nieft enger Kategorie. Ewechhuelen/Zréck op d'Lëscht léist d'Zouuerdnung; Späicheren applizéiert d'Ännerungen. Sichen a Kaarte verréckelen eleng späichert näischt.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren applizéiert den aktuelle Formular op de gewielte Buttek; nëmmen e Schalter oder eng Lëscht z'änneren späichert net. Am GA4 ginn Miessung, Bestellungen an Erweidert zesumme gespäichert; déi separat Formulare vum Banner ginn onofhängeg gespäichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnos",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beschreift gespäichert Konfiguratioun an erkannt Nimm vun duebele Moduler, net d'Zoustëmmung vun engem aktuelle Visiteur oder e Liwwerbeweis. Kontrolléiert de richtege Buttek/Netzwierk an de Fournisseurskonto. Keng erkannt Dublett beweist net, datt et keng am Thema/GTM/bei Drëttpersoune gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualiséierunge kontrolléieren",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

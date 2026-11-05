@@ -80,5 +80,1474 @@
       "title": "Auteur et assistance",
       "text": "Ce module GitHub gratuit ne comprend pas d’assistance technique individuelle. Installation, configuration, tests en production, mises à jour et dépannage relèvent des services payants Joobox PrestaShop Cloud ou convenus expressément avec JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Paramètres",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publier les signaux Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Activé : la bannière native publie les valeurs par défaut et les mises à jour du consentement Google. Désactivé : une autre intégration configurée délibérément doit gérer ces commandes. Conservez un seul responsable ; désactiver cette option n’accorde aucune permission à Google et ne désactive pas les décisions par catégorie de la bannière.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Masquage des données publicitaires",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Activé : demandez à Google de masquer les données publicitaires lorsque le stockage publicitaire est refusé. Valeur par défaut recommandée. Désactivé : cet indicateur Google supplémentaire n’est pas demandé. Il ne remplace pas le consentement et ne supprime pas les données déjà envoyées.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Transmission des données par URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Activé : autorisez Google URL passthrough à transmettre des informations d’attribution par les liens selon ses règles. Désactivé : ce comportement n’est pas demandé. Laissez désactivé sauf si vous comprenez les implications pour les URL et la confidentialité et en avez besoin pour votre configuration Google.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Source du consentement",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatique (Joobox natif ou Cookiebot vérifié)",
+                "meaning": "auto",
+                "text": "Utilisez d’abord l’API native JOObox existante, sinon un Cookiebot détecté sans ambiguïté. Choisissez cette option pour l’intégration standard ; elle n’installe aucun des deux gestionnaires de consentement.",
+                "text_language": "fr"
+              },
+              {
+                "value": "joobox",
+                "label": "Consentement cookies RGPD et Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Exigez la bannière de cookies JOObox et sa décision effective de consentement. Choisissez cette option lorsque cette bannière gère le consentement ; si son API est indisponible, le suivi facultatif reste bloqué.",
+                "text_language": "fr"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Utilisez Cookiebot installé séparément et ses décisions explicites par catégorie. JOObox n’affiche pas une seconde bannière native et ne reprend pas les commandes de consentement Google de Cookiebot. Configurez et testez Cookiebot séparément.",
+                "text_language": "fr"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptateur CMP personnalisé",
+                "meaning": "custom",
+                "text": "Utilisez une autre CMP uniquement au moyen d’un adaptateur mis en œuvre délibérément qui publie ses décisions vérifiées. Cette option s’adresse à un intégrateur ; elle ne détecte pas automatiquement les extensions de cookies. Sans adaptateur publiant des décisions, le suivi reste bloqué.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Sélectionnez le gestionnaire de consentement réellement utilisé par cette boutique et la même source dans les modules associés. Une source absente ou contradictoire maintient le suivi facultatif bloqué ; ne choisissez pas une autre source pour forcer la mesure.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Mode Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Basique (recommandé)",
+                "meaning": "basic",
+                "text": "Maintenez la mesure Google participante bloquée jusqu’à l’autorisation correspondante. Point de départ recommandé si vous ne souhaitez aucune mesure Google facultative avant le consentement.",
+                "text_language": "fr"
+              },
+              {
+                "value": "advanced",
+                "label": "Avancé (mesure sans cookies)",
+                "meaning": "advanced",
+                "text": "Autorisez des requêtes Google limitées sans cookies avant le consentement facultatif. Une confirmation supplémentaire et une information exacte du visiteur sont requises. Cela n’équivaut pas à l’absence de requêtes réseau avant le consentement.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez ce que les balises Google participantes peuvent faire avant le consentement facultatif. Ce réglage n’accorde pas le consentement analytique ou marketing du visiteur. Heureka et Meta nécessitent toujours leurs propres autorisations de catégorie.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_policy",
+            "label": "URL HTTPS de la politique des cookies",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Saisissez l’URL HTTPS complète de la politique de cookies de cette boutique, par exemple https://example.org/cookies. La bannière y renvoie ; ce champ ne rédige pas la politique à votre place. Décrivez les fournisseurs, finalités et stockages réels.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Révision de la politique",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Saisissez un entier positif. Augmentez-le lorsque les fournisseurs ou les finalités changent, afin que les anciennes décisions enregistrées soient rejetées aux chargements de page suivants et que les visiteurs choisissent à nouveau. De simples changements de couleur n’exigent pas une nouvelle révision.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "ID de conteneur GTM facultatif",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Facultatif : saisissez l’identifiant de conteneur GTM-, pas un identifiant de mesure G-. Laissez vide pour une intégration directe de la balise Google. Configurez séparément le modèle de consentement natif et les balises dans GTM ; ne rechargez pas le même conteneur dans le thème.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Délai de consentement (millisecondes, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Saisissez 0–2000 millisecondes ; valeur par défaut 500. Google peut attendre brièvement le rétablissement du consentement avant la mesure. Cela ne retarde pas la bannière et n’attend pas indéfiniment le choix du visiteur. Gardez la valeur par défaut sauf si les tests justifient une modification.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "J’autorise la mesure Google sans cookies avant le consentement facultatif en mode avancé.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Cochez uniquement après avoir choisi délibérément Avancé et examiné son effet. Sans confirmation, le module refuse d’enregistrer Avancé. Il s’agit de la reconnaissance de l’administrateur, pas du consentement du visiteur.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Finalités, fournisseurs, noms des cookies et durées de conservation",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Pour chaque langue de la boutique, décrivez les finalités, fournisseurs, noms de cookies et de stockages ainsi que leurs durées réelles. Utilisez du texte brut lisible, pas du code de suivi. Le contenu manquant utilise la langue par défaut de la boutique ; maintenez chaque traduction utile exacte.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Textes de la boutique",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Langue",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Choisissez la langue installée de la boutique à modifier. Seuls les textes de cette langue en boutique changent à l’enregistrement du formulaire ; choisir une langue ne traduit pas automatiquement le texte.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Titre",
+            "type": "text",
+            "default": "Vos choix de cookies",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Message de consentement",
+            "type": "textarea",
+            "default": "Le stockage nécessaire permet le fonctionnement de la boutique. Le stockage facultatif reste désactivé jusqu’à votre choix. Consultez les finalités et fournisseurs dans la politique des cookies. Vous pouvez refuser, modifier ou retirer votre consentement à tout moment dans le pied de page.",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Bouton: Tout accepter",
+            "type": "text",
+            "default": "Tout accepter",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Bouton: Refuser les cookies facultatifs",
+            "type": "text",
+            "default": "Refuser les cookies facultatifs",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Bouton: Enregistrer mes choix",
+            "type": "text",
+            "default": "Enregistrer mes choix",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Bouton: Paramètres des cookies",
+            "type": "text",
+            "default": "Paramètres des cookies",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Bouton: Retirer le consentement",
+            "type": "text",
+            "default": "Retirer le consentement",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Catégorie: Nécessaires — toujours actifs",
+            "type": "text",
+            "default": "Nécessaires — toujours actifs",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Catégorie: Préférences",
+            "type": "text",
+            "default": "Préférences",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Catégorie: Statistiques",
+            "type": "text",
+            "default": "Statistiques",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Catégorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Lien: Politique des cookies et fournisseurs",
+            "type": "text",
+            "default": "Politique des cookies et fournisseurs",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Bouton: Fermer sans enregistrer",
+            "type": "text",
+            "default": "Fermer sans enregistrer",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Texte d’attribution du pied de page",
+            "type": "text",
+            "default": "Module PrestaShop par",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Catégorie: Envoyer des données utilisateur publicitaires à Google",
+            "type": "text",
+            "default": "Envoyer des données utilisateur publicitaires à Google",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Catégorie: Publicité personnalisée par Google",
+            "type": "text",
+            "default": "Publicité personnalisée par Google",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Avis du mode avancé",
+            "type": "textarea",
+            "default": "Google peut effectuer des mesures limitées sans cookies avant votre choix. Les cookies facultatifs restent désactivés sans votre consentement.",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Message d’erreur d’enregistrement",
+            "type": "textarea",
+            "default": "Votre choix est enregistré dans ce navigateur, mais le consentement n’a pas pu être envoyé au registre.",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Bouton de nouvel enregistrement",
+            "type": "text",
+            "default": "Réessayer l’enregistrement",
+            "meaning": "text",
+            "text": "Modifiez le texte affiché pour ce libellé ou ce message. Un libellé de bouton court doit décrire clairement son action ; réservez les textes bruts plus longs aux explications. Vide utilise les textes par défaut fournis pour la langue. Modifier les textes ne change pas la logique du consentement ; le lien obligatoire joobox.eu reste présent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Rétablir les textes par défaut",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Rétablissez les textes fournis pour la boutique et la langue sélectionnées en supprimant leurs personnalisations. Les autres langues et les réglages Google restent inchangés. L’enregistrement ou la restauration n’augmente pas automatiquement la révision de la politique.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Apparence",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Palette prédéfinie",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Claire",
+                "meaning": "light",
+                "text": "Commencez avec des fonds clairs et du texte sombre.",
+                "text_language": "fr"
+              },
+              {
+                "value": "dark",
+                "label": "Sombre",
+                "meaning": "dark",
+                "text": "Commencez avec des fonds sombres et du texte clair.",
+                "text_language": "fr"
+              },
+              {
+                "value": "custom",
+                "label": "Personnalisée",
+                "meaning": "custom_palette",
+                "text": "Utilisez vos propres couleurs ; vérifiez le contraste à l’état normal, au survol et au focus clavier.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez une palette de couleurs initiale. Clair ou Sombre charge les couleurs de la palette dans l’éditeur ; Personnalisé conserve les couleurs choisies individuellement. Vérifiez l’aperçu et enregistrez l’apparence pour appliquer les modifications. Aucune palette ne modifie les consentements requis.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Position de la bannière",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "En bas",
+                "meaning": "bottom",
+                "text": "Placez la bannière en bas.",
+                "text_language": "fr"
+              },
+              {
+                "value": "top",
+                "label": "En haut",
+                "meaning": "top",
+                "text": "Placez la bannière en haut.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez si la bannière apparaît en haut ou en bas de la fenêtre. Seul son emplacement change ; vérifiez qu’elle ne masque ni la navigation ni les commandes du paiement.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Disposition de la bannière",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Pleine largeur",
+                "meaning": "bar",
+                "text": "Utilisez une bannière sur toute la largeur disponible.",
+                "text_language": "fr"
+              },
+              {
+                "value": "card",
+                "label": "Carte",
+                "meaning": "card",
+                "text": "Utilisez une carte flottante compacte.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez une barre pleine largeur ou une carte plus petite. Cela modifie la forme de la bannière, pas les choix de consentement. Testez les traductions longues sur mobile.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Espacement",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Utilisez un espacement normal.",
+                "text_language": "fr"
+              },
+              {
+                "value": "compact",
+                "label": "Compact",
+                "meaning": "compact",
+                "text": "Utilisez un espacement réduit.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez des marges intérieures standard pour la lisibilité, ou compactes pour une bannière plus petite. Gardez des textes et commandes agréables à lire et à utiliser.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Disposition des boutons",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Retour à la ligne",
+                "meaning": "wrap",
+                "text": "Placez les boutons côte à côte si l’espace le permet, en passant à la ligne si nécessaire.",
+                "text_language": "fr"
+              },
+              {
+                "value": "stack",
+                "label": "Empilés",
+                "meaning": "stack",
+                "text": "Placez les boutons les uns sous les autres. Souvent plus lisible sur mobile.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez la disposition des boutons d’action. Boutons mobiles est un choix distinct pour les écrans étroits. Rendez l’acceptation et le refus aussi faciles à trouver.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Boutons sur mobile",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Retour à la ligne",
+                "meaning": "wrap",
+                "text": "Placez les boutons côte à côte si l’espace le permet, en passant à la ligne si nécessaire.",
+                "text_language": "fr"
+              },
+              {
+                "value": "stack",
+                "label": "Empilés",
+                "meaning": "stack",
+                "text": "Placez les boutons les uns sous les autres. Souvent plus lisible sur mobile.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez la disposition des boutons d’action. Boutons mobiles est un choix distinct pour les écrans étroits. Rendez l’acceptation et le refus aussi faciles à trouver.",
+            "text_language": "fr"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Rayon des bordures",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Définissez l’arrondi des angles en pixels. 0 donne des angles droits ; des valeurs plus élevées les arrondissent davantage. Ce réglage est uniquement visuel.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Rayon des boutons",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Définissez l’arrondi des angles en pixels. 0 donne des angles droits ; des valeurs plus élevées les arrondissent davantage. Ce réglage est uniquement visuel.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Épaisseur des bordures",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Définissez l’épaisseur visible de la bordure en pixels. 0 masque la bordure ; cela ne supprime pas les indicateurs de focus clavier.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Opacité de la superposition",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Définissez en pourcentage l’obscurcissement de la page derrière la boîte de dialogue des préférences. Des valeurs plus élevées masquent davantage la page ; ne réduisez pas la lisibilité du texte de la boîte de dialogue.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Bannière — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Bannière — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Bannière — Texte secondaire",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Bannière — Titre",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Bannière — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Boîte de dialogue — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Boîte de dialogue — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Boîte de dialogue — Texte secondaire",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Boîte de dialogue — Titre",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Boîte de dialogue — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Boîte de dialogue — Superposition",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Boîte de dialogue — Titres des catégories",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Liens et commandes — Liens",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Liens et commandes — Survol du lien",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Liens et commandes — Focus du lien",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Liens et commandes — Commande active",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Liens et commandes — Commande inactive",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Liens et commandes — Bordure de commande",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Liens et commandes — Focus de commande",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Liens et commandes — Commande désactivée",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Tout accepter — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Tout accepter — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Tout accepter — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Tout accepter — Arrière-plan au survol",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Tout accepter — Texte au survol",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Tout accepter — Bordure au survol",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Tout accepter — Focus clavier",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Refuser les cookies facultatifs — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Refuser les cookies facultatifs — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Refuser les cookies facultatifs — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Refuser les cookies facultatifs — Arrière-plan au survol",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Refuser les cookies facultatifs — Texte au survol",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Refuser les cookies facultatifs — Bordure au survol",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Refuser les cookies facultatifs — Focus clavier",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Enregistrer mes choix — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Enregistrer mes choix — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Enregistrer mes choix — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Enregistrer mes choix — Arrière-plan au survol",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Enregistrer mes choix — Texte au survol",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Enregistrer mes choix — Bordure au survol",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Enregistrer mes choix — Focus clavier",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Paramètres des cookies — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Paramètres des cookies — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Paramètres des cookies — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Paramètres des cookies — Arrière-plan au survol",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Paramètres des cookies — Texte au survol",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Paramètres des cookies — Bordure au survol",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Paramètres des cookies — Focus clavier",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Fermer sans enregistrer — Arrière-plan",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Fermer sans enregistrer — Texte principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Fermer sans enregistrer — Bordure",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Fermer sans enregistrer — Arrière-plan au survol",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Fermer sans enregistrer — Texte au survol",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Fermer sans enregistrer — Bordure au survol",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Fermer sans enregistrer — Focus clavier",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choisissez une couleur ou saisissez #RRGGBB, par exemple #123047, pour le composant et l’état indiqués. Fond/texte/bordure concernent ces surfaces ; Survol s’applique sous le pointeur ; Focus indique la navigation au clavier. Prévisualisez tous les états et gardez le texte lisible ; un avertissement est un conseil, pas une correction automatique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Rétablir la couleur",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Rétablissez cette couleur individuelle selon le préréglage actuel dans l’éditeur. Enregistrez l’apparence pour publier les couleurs modifiées.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Rétablir l’apparence par défaut",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Après confirmation, rétablissez les valeurs par défaut de tous les réglages d’apparence de cette boutique. Cela remplace les couleurs et la géométrie personnalisées, pas les preuves de consentement, les réglages de politique ou les textes de la boutique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Taille de l’aperçu",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "bureau",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              },
+              {
+                "value": "mobile",
+                "label": "mobile",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+            "text_language": "fr"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Composant aperçu",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "bannière",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              },
+              {
+                "value": "dialog",
+                "label": "boîte de dialogue",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+            "text_language": "fr"
+          },
+          {
+            "name": "@preview-state",
+            "label": "État aperçu",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              },
+              {
+                "value": "hover",
+                "label": "survol",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              },
+              {
+                "value": "focus",
+                "label": "focus",
+                "meaning": "preview",
+                "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Les commandes d’aperçu simulent seulement une taille, un composant ou un état dans l’éditeur. Elles n’enregistrent pas de préférence et n’envoient aucun suivi. Utilisez Bureau/Mobile, Bannière/Dialogue et Normal/Survol/Focus clavier pour examiner toutes les vues.",
+            "text_language": "fr"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Consentement",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Enregistrer les décisions de consentement",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Activé : enregistrez les nouvelles décisions explicites de la bannière native pour la boutique sélectionnée. Enregistrez une fois pour initialiser le journal. Désactivé : cessez les nouveaux enregistrements mais conservez ceux non expirés. Les décisions antérieures ne peuvent pas être reconstituées. Une référence de navigateur n’est pas une identité personnelle vérifiée ; la désinstallation supprime le journal.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Durée de conservation en jours",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Saisissez 30–730 jours ; valeur par défaut 180. Les preuves plus anciennes sont supprimées pendant l’activité du module, pas selon un calendrier d’arrière-plan garanti. Choisissez une durée conforme à la politique de conservation documentée de la boutique et protégez séparément les exports.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Du (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Sélectionnez les première et dernière dates UTC à inclure. L’intervalle inclut les deux dates et peut couvrir au maximum 367 jours calendaires. Utilisez un intervalle plus court si l’export risque d’être volumineux.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Au (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Sélectionnez les première et dernière dates UTC à inclure. L’intervalle inclut les deux dates et peut couvrir au maximum 367 jours calendaires. Utilisez un intervalle plus court si l’export risque d’être volumineux.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Télécharger le CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Téléchargez uniquement les enregistrements de la boutique et de l’intervalle sélectionnés. Le CSV contient des références de navigateur, l’ID client à la réception le cas échéant, les décisions et des instantanés des politiques ; traitez-le comme des données personnelles. Le téléchargement ne supprime pas les enregistrements. Les décisions des CMP externes ne sont pas enregistrées ici.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Liste des modules",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Catégorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Non attribué",
+                "meaning": "unassigned",
+                "text": "Aucune catégorie affectée ; l’assistant de catégories ne démarre pas une intégration facultative inconnue ou non affectée.",
+                "text_language": "fr"
+              },
+              {
+                "value": "necessary",
+                "label": "Nécessaires — toujours actifs",
+                "meaning": "necessary",
+                "text": "Toujours actif via l’assistant. Utilisez uniquement pour les fonctions strictement nécessaires de la boutique, jamais pour contourner le consentement analytique facultatif. La bannière elle-même reste Nécessaire.",
+                "text_language": "fr"
+              },
+              {
+                "value": "preferences",
+                "label": "Préférences",
+                "meaning": "preferences",
+                "text": "Démarrez l’intégration connectée uniquement après l’autorisation de la catégorie Préférences.",
+                "text_language": "fr"
+              },
+              {
+                "value": "analytics",
+                "label": "Statistiques",
+                "meaning": "analytics",
+                "text": "Démarrez l’intégration connectée uniquement après le consentement analytique. Cela n’accorde aucune permission marketing.",
+                "text_language": "fr"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Démarrez l’intégration connectée uniquement après le consentement marketing. Les choix Google ad_user_data et ad_personalization restent distincts pour le visiteur.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez une catégorie pour le module sélectionné, puis enregistrez Liste des modules. L’affectation contrôle les intégrations connectées à l’API de consentement, pas les hooks arbitraires des modules. Les changements augmentent la révision de la politique et exigent de nouveaux choix. GA4/Heureka conservent leurs exigences analytiques et Meta ses exigences marketing même après réaffectation.",
+            "text_language": "fr"
+          },
+          {
+            "name": "@module_board",
+            "label": "Liste des modules",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Recherchez par nom ou identifiant de module, sélectionnez sa carte et choisissez Affecter ici près d’une catégorie. Retirer/Retour à la liste supprime l’affectation ; Enregistrer applique les modifications. La recherche et le déplacement des cartes seuls n’enregistrent rien.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Opérations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Enregistrer",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Enregistrer applique le formulaire actuel à la boutique sélectionnée ; modifier un interrupteur ou une sélection ne suffit pas. Dans GA4, l’enregistrement couvre ensemble Mesure, Commandes et Avancé ; les formulaires distincts de la bannière sont enregistrés indépendamment.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostic",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Les diagnostics décrivent la configuration enregistrée et les noms de modules en doublon reconnus, pas le consentement d’un visiteur actuel ni une preuve de transmission. Vérifiez la boutique réelle, le réseau et le compte du fournisseur. L’absence de doublon reconnu ne prouve pas l’absence de doublon dans le thème, GTM ou un tiers.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Vérification des mises à jour",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Vérifiez les métadonnées de la dernière version stable sur GitHub. Aucun code n’est téléchargé ni installé. La version installée, la dernière version et l’heure de vérification UTC sont des valeurs différentes ; indisponible ne signifie pas à jour. Installez uniquement le ZIP d’installation de la version, accompagné de son SHA256.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Retrouvez le même onglet et le même nom de réglage que dans le formulaire de configuration. Chaque entrée explique son effet, la valeur à saisir et les choix disponibles. Modifiez les réglages d’une boutique, puis utilisez le bouton Enregistrer de la section concernée.",
+      "default": "Valeur par défaut",
+      "expected": "Que saisir / choisir",
+      "choices": "Choix disponibles",
+      "on": "Activé",
+      "off": "Désactivé",
+      "empty": "Vide",
+      "action": "Action ; aucune valeur enregistrée",
+      "dynamic": "Selon la boutique / la langue sélectionnée"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

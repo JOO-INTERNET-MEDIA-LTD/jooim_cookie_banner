@@ -80,5 +80,1474 @@
       "title": "Höfundur og aðstoð",
       "text": "Þessi ókeypis GitHub-eining býður ekki einstaklingsbundna tækniaðstoð. Uppsetning, stillingar, framleiðsluprófanir, uppfærslur og úrræðaleit eru gjaldskyld Joobox PrestaShop Cloud-þjónusta eða sérstaklega samið við JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Stillingar",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Birta Google Consent Mode v2 merki",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Kveikt: innbyggði borðinn birtir sjálfgefin samþykkisgildi Google og uppfærslur. Slökkt: önnur vísvitandi stillt samþætting verður að stjórna þessum skipunum. Hafðu aðeins einn stjórnanda; að slökkva veitir Google ekki leyfi og slekkur ekki á flokkaákvörðunum borðans.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Afmáning auglýsingagagna",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Kveikt: biddu Google að afmá auglýsingagögn á meðan auglýsingageymslu er hafnað. Ráðlögð sjálfgefin stilling. Slökkt: ekki er óskað eftir þessu viðbótarflaggi Google. Það kemur hvorki í stað samþykkis né eyðir þegar sendum gögnum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Miðlun vefslóðargagna",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Kveikt: leyfðu Google URL passthrough að flytja eignunarupplýsingar gegnum tengla samkvæmt reglum þess. Slökkt: ekki óska eftir þeirri hegðun. Hafðu slökkt nema þú skiljir áhrif á URL og friðhelgi og þurfir þetta fyrir Google-uppsetninguna.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Uppruni samþykkis",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Sjálfvirkt (innbyggt Joobox eða staðfest Cookiebot)",
+                "meaning": "auto",
+                "text": "Notaðu fyrst fyrirliggjandi innbyggt JOObox API, annars ótvírætt greindan Cookiebot. Veldu þetta fyrir hefðbundna samþætta uppsetningu; þetta setur ekki upp neinn samþykkisstjóra.",
+                "text_language": "is"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-samþykki vafrakaka og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Krefstu JOObox-vafrakökuborðans og raunverulegrar samþykkisákvörðunar hans. Veldu þegar sá borði stjórnar samþykki; ef API hans er ótiltækt helst valfrjáls rakning lokuð.",
+                "text_language": "is"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Notaðu Cookiebot sem er settur upp sérstaklega og skýrar flokkaákvarðanir hans. JOObox birtir ekki annan innbyggðan borða eða tekur yfir Google-samþykkisskipanir Cookiebot. Stilltu og prófaðu Cookiebot sérstaklega.",
+                "text_language": "is"
+              },
+              {
+                "value": "custom",
+                "label": "Sérsniðin CMP tenging",
+                "meaning": "custom",
+                "text": "Notaðu annað CMP aðeins með vísvitandi útfærðum millilið sem birtir staðfestar ákvarðanir þess. Þetta er fyrir samþættingaraðila, ekki sjálfvirk greining hvaða vafrakökuviðbótar sem er. Án milliliðar sem birtir ákvarðanir helst rakning lokuð.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu samþykkisstjórann sem verslunin notar í raun og sama uppruna í samstarfseiningum. Vanti uppruna eða sé hann ósamræmdur helst valfrjáls rakning lokuð; ekki velja annan uppruna eingöngu til að þvinga mælingu.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google hamur",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Grunnstilling (mælt með)",
+                "meaning": "basic",
+                "text": "Haltu Google-mælingum sem taka þátt lokuðum þar til viðeigandi leyfi fæst. Ráðlagður upphafspunktur þegar þú vilt engar valfrjálsar Google-mælingar fyrir samþykki.",
+                "text_language": "is"
+              },
+              {
+                "value": "advanced",
+                "label": "Ítarleg stilling (mæling án vafrakaka)",
+                "meaning": "advanced",
+                "text": "Leyfðu takmarkaðar Google-beiðnir án vafrakaka fyrir valfrjálst samþykki. Viðbótarstaðfesting og nákvæm upplýsingagjöf til gesta eru nauðsynleg. Þetta jafngildir ekki engum netbeiðnum fyrir samþykki.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu hvað Google-merki sem taka þátt mega gera fyrir valfrjálst samþykki. Þetta er ekki rofi sem veitir greiningar- eða markaðssamþykki gestsins. Heureka og Meta þurfa áfram leyfi eigin flokka.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS slóð vafrakökustefnu",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Sláðu inn fullt HTTPS URL vafrakökustefnu verslunarinnar, til dæmis https://example.org/cookies. Borðinn tengir á hana; reiturinn skrifar ekki stefnuna fyrir þig. Lýstu raunverulegum þjónustuaðilum, tilgangi og geymslu.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Útgáfa stefnu",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Sláðu inn jákvæða heiltölu. Hækkaðu hana þegar þjónustuaðilar eða tilgangur breytast svo eldri vistaðar ákvarðanir séu hafnaðar við seinni síðuhleðslur og gestir velji aftur. Útlitsbreytingar á litum einar og sér krefjast ekki nýrrar endurskoðunar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Auðkenni GTM geymis (valfrjálst)",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Valfrjálst: sláðu inn GTM- auðkenni gáms, ekki G- mælingaauðkenni. Hafðu tómt fyrir beina Google-merkjatengingu. Stilltu innbyggt samþykkissniðmát og merki í GTM sérstaklega; ekki hlaða sama gám aftur í þemanu.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Bið eftir samþykki (millisekúndur, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Sláðu inn 0–2000 millisekúndur; sjálfgefið 500. Google getur beðið stutt eftir endurheimtu samþykki fyrir mælingu. Þetta tefur ekki borðann og bíður ekki endalaust eftir vali gests. Haltu sjálfgefnu gildi nema prófanir réttlæti breytingu.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Ég heimila Google mælingar án vafrakaka fyrir valfrjálst samþykki í ítarlegri stillingu.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Merktu aðeins eftir að hafa valið Ítarlegt vísvitandi og skoðað áhrif þess. Án staðfestingar hafnar einingin vistun Ítarlegt. Þetta er staðfesting stjórnanda, ekki samþykki gestsins.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Tilgangur, þjónustuaðilar, nöfn vafrakaka og líftími",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Lýstu raunverulegum tilgangi, þjónustuaðilum, nöfnum vafrakaka og geymslu og líftíma fyrir hvert tungumál verslunarinnar. Notaðu læsilegan venjulegan texta, ekki rakningarkóða. Vanti efni er sjálfgefið tungumál verslunarinnar notað; haltu öllum viðeigandi þýðingum nákvæmum.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Textar verslunar",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Tungumál",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Veldu uppsett tungumál verslunarinnar til að breyta. Aðeins orðalag þess tungumáls í versluninni breytist þegar eyðublaðið er vistað; tungumálaval þýðir ekki texta sjálfkrafa.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Fyrirsögn borða",
+            "type": "text",
+            "default": "Val þitt á vafrakökum",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Samþykkisskilaboð",
+            "type": "textarea",
+            "default": "Nauðsynleg vistun styður rekstur verslunarinnar. Valfrjáls vistun er óvirk þar til þú velur. Skoðaðu tilgang og þjónustuaðila í vafrakökustefnunni. Þú getur hafnað, breytt eða afturkallað samþykki hvenær sem er með stjórntækjunum í síðufætinum.",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Samþykkishnappur",
+            "type": "text",
+            "default": "Samþykkja allt",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Höfnunarhnappur",
+            "type": "text",
+            "default": "Hafna valfrjálsum kökum",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Vistunarhnappur",
+            "type": "text",
+            "default": "Vista val",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Kjörstillingahnappur",
+            "type": "text",
+            "default": "Vafrakökustillingar",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Afturköllunarhnappur",
+            "type": "text",
+            "default": "Afturkalla samþykki fyrir vafrakökum",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Flokkur nauðsynlegra kaka",
+            "type": "text",
+            "default": "Nauðsynlegar — alltaf virkar",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Flokkur kjörstillinga",
+            "type": "text",
+            "default": "Kjörstillingar",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Greiningarflokkur",
+            "type": "text",
+            "default": "Greining",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Markaðssetningarflokkur",
+            "type": "text",
+            "default": "Markaðssetning",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Tengill á stefnu",
+            "type": "text",
+            "default": "Vafrakökustefna og þjónustuaðilar",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Lokunarhnappur",
+            "type": "text",
+            "default": "Loka án þess að vista",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Höfundartexti síðufótar",
+            "type": "text",
+            "default": "PrestaShop eining frá",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Flokkur notendagagna fyrir auglýsingar",
+            "type": "text",
+            "default": "Senda notendagögn fyrir auglýsingar til Google",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Flokkur persónusniðinna auglýsinga",
+            "type": "text",
+            "default": "Persónusniðnar auglýsingar frá Google",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Tilkynning um ítarlega stillingu",
+            "type": "textarea",
+            "default": "Google getur notað takmarkaðar mælingar án vafrakaka áður en þú velur. Valfrjálsar vafrakökur eru óvirkar þar til þú samþykkir.",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Villuskilaboð við skráningu",
+            "type": "textarea",
+            "default": "Val þitt er vistað í þessum vafra, en ekki tókst að senda samþykkisfærsluna.",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Hnappur til að endurtaka skráningu",
+            "type": "text",
+            "default": "Reyna skráningu aftur",
+            "meaning": "text",
+            "text": "Breyttu textanum fyrir þessa merkingu eða skilaboð. Stutt hnappaheiti ætti að lýsa aðgerðinni skýrt; notaðu lengri venjulegan texta aðeins fyrir útskýringar. Tómt notar meðfylgjandi sjálfgefinn tungumálatexta. Breytt orðalag breytir ekki samþykkisrökum; áskilinn joobox.eu-tengill helst.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Endurstilla sjálfgefna texta",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Endurheimtu meðfylgjandi orðalag valinnar verslunar og tungumáls með því að hreinsa sérsniðinn texta. Önnur tungumál og Google-stillingar haldast óbreytt. Vistun eða endurheimt hækkar ekki sjálfkrafa endurskoðun stefnunnar.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Útlit",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Litasnið",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Ljóst",
+                "meaning": "light",
+                "text": "Byrjaðu með ljósan bakgrunn og dökkan texta.",
+                "text_language": "is"
+              },
+              {
+                "value": "dark",
+                "label": "Dökkt",
+                "meaning": "dark",
+                "text": "Byrjaðu með dökkan bakgrunn og ljósan texta.",
+                "text_language": "is"
+              },
+              {
+                "value": "custom",
+                "label": "Sérsniðið",
+                "meaning": "custom_palette",
+                "text": "Notaðu eigin liti; athugaðu birtuskil í venjulegri stöðu, undir bendli og við lyklaborðsfókus.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu upphafslitapallettu. Ljóst eða Dökkt hleður litum pallettunnar í ritilinn; Sérsniðið heldur litum sem valdir eru sérstaklega. Skoðaðu forskoðunina og vistaðu útlit til að beita breytingum. Engin palletta breytir nauðsynlegu samþykki.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Staðsetning borða",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Neðst",
+                "meaning": "bottom",
+                "text": "Settu borðann neðst.",
+                "text_language": "is"
+              },
+              {
+                "value": "top",
+                "label": "Efst",
+                "meaning": "top",
+                "text": "Settu borðann efst.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu hvort borðinn sé efst eða neðst í sýnilega glugganum. Þetta breytir aðeins staðsetningu; athugaðu að hann feli ekki leiðsögn eða greiðslustýringar.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Uppsetning borða",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Full breidd",
+                "meaning": "bar",
+                "text": "Notaðu borða yfir alla tiltæka breidd.",
+                "text_language": "is"
+              },
+              {
+                "value": "card",
+                "label": "Spjald",
+                "meaning": "card",
+                "text": "Notaðu þétt fljótandi spjald.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu stiku í fullri breidd eða minna spjald. Þetta breytir lögun borðans, ekki samþykkisvalkostum. Prófaðu langar þýðingar í farsíma.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Bil",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Venjulegt",
+                "meaning": "standard",
+                "text": "Notaðu venjulegt bil.",
+                "text_language": "is"
+              },
+              {
+                "value": "compact",
+                "label": "Þétt",
+                "meaning": "compact",
+                "text": "Notaðu minna bil.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu hefðbundið innra bil fyrir læsileika eða þétt bil fyrir minni borða. Texti og stýringar skulu vera þægileg að lesa og nota.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Röðun hnappa",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Línuskipti",
+                "meaning": "wrap",
+                "text": "Settu hnappa hlið við hlið þegar pláss leyfir og færðu í nýja línu eftir þörfum.",
+                "text_language": "is"
+              },
+              {
+                "value": "stack",
+                "label": "Staflað",
+                "meaning": "stack",
+                "text": "Settu hnappa hvern undir öðrum. Oft auðlæsilegra í farsíma.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu uppröðun aðgerðahnappa. Farsímahnappur er sérstakt val fyrir mjóa skjái. Samþykki og höfnun skulu vera jafnauðfundin.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Hnappar í síma",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Línuskipti",
+                "meaning": "wrap",
+                "text": "Settu hnappa hlið við hlið þegar pláss leyfir og færðu í nýja línu eftir þörfum.",
+                "text_language": "is"
+              },
+              {
+                "value": "stack",
+                "label": "Staflað",
+                "meaning": "stack",
+                "text": "Settu hnappa hvern undir öðrum. Oft auðlæsilegra í farsíma.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu uppröðun aðgerðahnappa. Farsímahnappur er sérstakt val fyrir mjóa skjái. Samþykki og höfnun skulu vera jafnauðfundin.",
+            "text_language": "is"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Hornrúnnun ramma",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Stilltu rúnnun horna í pixlum. 0 merkir bein horn; hærri gildi rúna þau meira. Þetta er eingöngu sjónræn stilling.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Hornrúnnun hnappa",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Stilltu rúnnun horna í pixlum. 0 merkir bein horn; hærri gildi rúna þau meira. Þetta er eingöngu sjónræn stilling.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Breidd ramma",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Stilltu sýnilega rammaþykkt í pixlum. 0 felur rammann; það fjarlægir ekki lyklaborðsfókusmerki.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Ógegnsæi yfirlagningar",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Stilltu myrkvun yfirlagssíðu bak við kjörgluggann í prósentum. Hærri gildi hylja meira af síðunni; ekki draga úr læsileika texta gluggans.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Borði — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Borði — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Borði — Aukatexti",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Borði — Fyrirsögn",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Borði — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Gluggi — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Gluggi — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Gluggi — Aukatexti",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Gluggi — Fyrirsögn",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Gluggi — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Gluggi — Yfirlagning",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Gluggi — Fyrirsagnir flokka",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Tenglar og stýringar — Tenglar",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Tenglar og stýringar — Tengill undir bendli",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Tenglar og stýringar — Fókus tengils",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Tenglar og stýringar — Virk stýring",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Tenglar og stýringar — Óvirk stýring",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Tenglar og stýringar — Rammi stýringar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Tenglar og stýringar — Fókus stýringar",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Tenglar og stýringar — Óvirkjuð stýring",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Samþykkja allt — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Samþykkja allt — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Samþykkja allt — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Samþykkja allt — Bakgrunnur undir bendli",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Samþykkja allt — Texti undir bendli",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Samþykkja allt — Rammi undir bendli",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Samþykkja allt — Lyklaborðsfókus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Hafna valfrjálsum kökum — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Hafna valfrjálsum kökum — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Hafna valfrjálsum kökum — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Hafna valfrjálsum kökum — Bakgrunnur undir bendli",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Hafna valfrjálsum kökum — Texti undir bendli",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Hafna valfrjálsum kökum — Rammi undir bendli",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Hafna valfrjálsum kökum — Lyklaborðsfókus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Vista val — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Vista val — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Vista val — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Vista val — Bakgrunnur undir bendli",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Vista val — Texti undir bendli",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Vista val — Rammi undir bendli",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Vista val — Lyklaborðsfókus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Vafrakökustillingar — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Vafrakökustillingar — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Vafrakökustillingar — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Vafrakökustillingar — Bakgrunnur undir bendli",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Vafrakökustillingar — Texti undir bendli",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Vafrakökustillingar — Rammi undir bendli",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Vafrakökustillingar — Lyklaborðsfókus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Loka án þess að vista — Bakgrunnur",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Loka án þess að vista — Aðaltexti",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Loka án þess að vista — Rammi",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Loka án þess að vista — Bakgrunnur undir bendli",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Loka án þess að vista — Texti undir bendli",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Loka án þess að vista — Rammi undir bendli",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Loka án þess að vista — Lyklaborðsfókus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Veldu lit eða sláðu inn #RRGGBB, til dæmis #123047, fyrir nefndan hluta og stöðu. Bakgrunnur/texti/rammi hafa áhrif á þá fleti; Undir bendli gildir undir bendlinum; Fókus sýnir lyklaborðsleiðsögn. Forskoðaðu allar stöður og haltu texta læsilegum; viðvörun er ráðlegging, ekki sjálfvirk leiðrétting.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Endurstilla lit",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Endurstilltu þennan einstaka lit á núverandi forstillingu í ritlinum. Vistaðu útlit til að birta breytta liti.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Endurstilla sjálfgefið útlit",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Eftir staðfestingu skaltu endurheimta allar útlitsstillingar verslunarinnar í sjálfgefin gildi. Þetta skiptir út sérsniðnum litum og lögun, ekki samþykkisfærslum, stefnustillingum eða texta verslunarinnar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Stærð forskoðunar",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "tölva",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              },
+              {
+                "value": "mobile",
+                "label": "farsími",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+            "text_language": "is"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Hluti forskoðunar",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "borði",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              },
+              {
+                "value": "dialog",
+                "label": "gluggi",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+            "text_language": "is"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Staða forskoðunar",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "venjulegt",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              },
+              {
+                "value": "hover",
+                "label": "undir bendli",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              },
+              {
+                "value": "focus",
+                "label": "fókus",
+                "meaning": "preview",
+                "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Forskoðunarstýringar herma aðeins stærð, hluta eða stöðu í ritlinum. Þær vista ekki kjör eða senda rakningu. Notaðu Tölva/Farsími, Borði/Gluggi og Venjulegt/Undir bendli/Lyklaborðsfókus til að skoða öll útlit.",
+            "text_language": "is"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Samþykki",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Skrá samþykkisákvarðanir",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Kveikt: skráðu nýjar skýrar ákvarðanir innbyggða borðans fyrir valda verslun. Vistaðu einu sinni til að frumstilla skrána. Slökkt: stöðvaðu nýja skráningu en haltu óútrunnum færslum. Eldri ákvarðanir verða ekki endurgerðar. Tilvísun vafra er ekki staðfest persónuauðkenni; fjarlæging einingar eyðir skránni.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Varðveisludagar",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Sláðu inn 30–730 daga; sjálfgefið 180. Eldri sönnunargögn eru fjarlægð við virkni einingar, ekki eftir tryggðri bakgrunnsáætlun. Veldu tímabil samkvæmt skjalfestri varðveislustefnu verslunarinnar og verndaðu útflutning sérstaklega.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Frá (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Veldu fyrsta og síðasta UTC-dag til að taka með. Báðir endadagar eru innifaldir og tímabilið má ná yfir mest 367 almanaksdaga. Notaðu styttra tímabil ef útflutningur yrði stór.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Til (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Veldu fyrsta og síðasta UTC-dag til að taka með. Báðir endadagar eru innifaldir og tímabilið má ná yfir mest 367 almanaksdaga. Notaðu styttra tímabil ef útflutningur yrði stór.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Sækja CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Sæktu færslur aðeins fyrir valda verslun og dagabil. CSV inniheldur vafratilvísanir, viðskiptavinaauðkenni við móttöku þegar við á, ákvarðanir og afrit stefna; meðhöndlaðu það sem persónuupplýsingar. Niðurhal fjarlægir ekki færslur. Ákvarðanir ytri CMP eru ekki skráðar hér.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Einingalisti",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Flokkur",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Óflokkað",
+                "meaning": "unassigned",
+                "text": "Enginn flokkur úthlutaður; flokkahjálparinn ræsir ekki óþekkta eða óúthlutaða valfrjálsa samþættingu.",
+                "text_language": "is"
+              },
+              {
+                "value": "necessary",
+                "label": "Nauðsynlegar — alltaf virkar",
+                "meaning": "necessary",
+                "text": "Alltaf virkt í gegnum hjálparann. Notaðu aðeins fyrir stranglega nauðsynlega virkni verslunar, aldrei til að komast fram hjá valfrjálsu greiningarsamþykki. Borðinn sjálfur helst Nauðsynlegt.",
+                "text_language": "is"
+              },
+              {
+                "value": "preferences",
+                "label": "Kjörstillingar",
+                "meaning": "preferences",
+                "text": "Ræstu tengda samþættingu aðeins eftir að Kjör-flokkurinn hefur verið samþykktur.",
+                "text_language": "is"
+              },
+              {
+                "value": "analytics",
+                "label": "Greining",
+                "meaning": "analytics",
+                "text": "Ræstu tengda samþættingu aðeins eftir greiningarsamþykki. Það veitir ekki markaðsleyfi.",
+                "text_language": "is"
+              },
+              {
+                "value": "marketing",
+                "label": "Markaðssetning",
+                "meaning": "marketing",
+                "text": "Ræstu tengda samþættingu aðeins eftir markaðssamþykki. Google ad_user_data og ad_personalization haldast aðskildir valkostir gestsins.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu flokk fyrir valda einingu og vistaðu síðan Einingalista. Úthlutun stjórnar samþættingum tengdum samþykkis-API, ekki handahófskenndum einingakrókum. Breytingar hækka endurskoðun stefnunnar og krefjast nýs vals. GA4/Heureka halda greiningarkröfum og Meta markaðskröfum jafnvel eftir endurúthlutun.",
+            "text_language": "is"
+          },
+          {
+            "name": "@module_board",
+            "label": "Einingalisti",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Leitaðu eftir heiti eða auðkenni einingar, veldu spjaldið og Úthluta hér við flokk. Fjarlægja/Aftur á lista afturkallar úthlutun; Vista beitir breytingum. Leit og flutningur spjalda ein og sér vistar ekkert.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Aðgerðir",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Vista",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Vista beitir núverandi eyðublaði á valda verslun; breyting á rofa eða vali ein og sér vistar ekki. Í GA4 nær vistun saman yfir Mælingar, Pantanir og Ítarlegt; aðskilin eyðublöð borðans eru vistuð sjálfstætt.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Greiningar",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Greining lýsir vistaðri uppsetningu og þekktum heitum tvítekinna eininga, ekki samþykki núverandi gests eða sönnun um afhendingu. Athugaðu raunverulega verslun, netumferð og reikning þjónustuaðila. Engin greind tvítekning sannar ekki að engin sé í þema, GTM eða hjá þriðja aðila.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Athuga uppfærslur",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Athugaðu lýsigögn nýjustu stöðugu GitHub-útgáfunnar. Þetta sækir ekki eða setur upp kóða. Uppsett útgáfa, nýjasta útgáfa og UTC-tími athugunar eru ólík gildi; ótiltækt merkir ekki uppfært. Settu aðeins upp uppsetningar-ZIP útgáfunnar með tilheyrandi SHA256.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finndu sama flipa og heiti stillingar og í uppsetningareyðublaðinu. Hver færsla útskýrir áhrif, hvað skal slá inn og tiltæka valkosti. Breyttu stillingum einnar verslunar og notaðu síðan Vista-hnapp þess hluta.",
+      "default": "Sjálfgefið",
+      "expected": "Hvað á að slá inn / velja",
+      "choices": "Valkostir",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "empty": "Tómt",
+      "action": "Aðgerð; ekkert vistað gildi",
+      "dynamic": "Fer eftir verslun / völdu tungumáli"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

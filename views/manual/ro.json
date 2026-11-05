@@ -80,5 +80,1474 @@
       "title": "Autor și asistență",
       "text": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Setări",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publică semnale Google Consent Mode v2",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Activat: bannerul nativ publică valorile implicite și actualizările consimțământului Google. Dezactivat: o altă integrare configurată deliberat trebuie să gestioneze aceste comenzi. Păstrați un singur responsabil; dezactivarea nu acordă Google permisiune și nu dezactivează deciziile pe categorii ale bannerului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Ascunderea datelor publicitare",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Activat: solicitați Google mascarea datelor publicitare când stocarea publicitară este refuzată. Valoare implicită recomandată. Dezactivat: acest indicator Google suplimentar nu este solicitat. Nu înlocuiește consimțământul și nu șterge datele deja trimise.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Transmiterea datelor prin URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Activat: permiteți Google URL passthrough să transmită informații de atribuire prin linkuri conform regulilor sale. Dezactivat: nu solicitați acest comportament. Lăsați dezactivat dacă nu înțelegeți implicațiile pentru URL-uri și confidențialitate și nu este necesar configurației Google.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Sursa consimțământului",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automat (Joobox nativ sau Cookiebot verificat)",
+                "meaning": "auto",
+                "text": "Folosiți mai întâi API-ul nativ JOObox existent, altfel un Cookiebot detectat fără ambiguitate. Alegeți pentru configurația integrată standard; nu instalează niciun administrator de consimțământ.",
+                "text_language": "ro"
+              },
+              {
+                "value": "joobox",
+                "label": "Consimțământ cookie GDPR și Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Solicitați bannerul de cookie-uri JOObox și decizia lui efectivă de consimțământ. Alegeți când acel banner gestionează consimțământul; dacă API-ul său este indisponibil, urmărirea opțională rămâne blocată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Folosiți Cookiebot instalat separat și deciziile sale explicite pe categorii. JOObox nu afișează un al doilea banner nativ și nu preia comenzile de consimțământ Google ale Cookiebot. Configurați și testați Cookiebot separat.",
+                "text_language": "ro"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptor CMP personalizat",
+                "meaning": "custom",
+                "text": "Folosiți alt CMP numai printr-un adaptor implementat deliberat care publică deciziile sale verificate. Este destinat unui integrator, nu detectării automate a oricărui modul de cookie-uri. Fără un adaptor care publică decizii, urmărirea rămâne blocată.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Selectați administratorul de consimțământ folosit efectiv de magazin și aceeași sursă în modulele asociate. O sursă lipsă sau contradictorie menține urmărirea opțională blocată; nu alegeți altă sursă doar pentru a forța măsurarea.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Mod Google",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "De bază (recomandat)",
+                "meaning": "basic",
+                "text": "Mențineți măsurarea Google participantă blocată până la aprobarea relevantă. Punct de plecare recomandat când nu doriți măsurare Google opțională înainte de consimțământ.",
+                "text_language": "ro"
+              },
+              {
+                "value": "advanced",
+                "label": "Avansat (măsurare fără cookie-uri)",
+                "meaning": "advanced",
+                "text": "Permiteți solicitări Google restrânse, fără cookie-uri, înainte de consimțământul opțional. Sunt necesare confirmare suplimentară și informare corectă a vizitatorului. Nu echivalează cu absența solicitărilor de rețea înainte de consimțământ.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți ce pot face etichetele Google participante înaintea consimțământului opțional. Nu este un comutator care acordă consimțământul vizitatorului pentru analiză sau marketing. Heureka și Meta necesită în continuare aprobările propriilor categorii.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_policy",
+            "label": "URL HTTPS al politicii cookie-urilor",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Introduceți URL-ul HTTPS complet al politicii de cookie-uri a magazinului, de exemplu https://example.org/cookies. Bannerul trimite la ea; câmpul nu redactează politica în locul dvs. Descrieți furnizorii, scopurile și stocările reale.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Versiunea politicii",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Introduceți un întreg pozitiv. Măriți-l când se schimbă furnizorii sau scopurile, astfel încât deciziile vechi salvate să fie respinse la încărcări ulterioare ale paginilor, iar vizitatorii să aleagă din nou. Simplele schimbări cosmetice de culoare nu necesită o nouă revizie.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "ID opțional de container GTM",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Opțional: introduceți ID-ul containerului GTM-, nu un ID de măsurare G-. Lăsați gol pentru integrarea directă a etichetei Google. Configurați separat șablonul de consimțământ nativ și etichetele în GTM; nu încărcați din nou același container în temă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Așteptare consimțământ (milisecunde, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Introduceți 0–2000 milisecunde; implicit 500. Google poate aștepta puțin restabilirea consimțământului înainte de măsurare. Nu întârzie bannerul și nu așteaptă nelimitat alegerea vizitatorului. Păstrați valoarea implicită dacă testele nu justifică schimbarea.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Autorizez măsurarea Google fără cookie-uri înaintea consimțământului opțional în modul avansat.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Bifați numai după alegerea deliberată a modului Avansat și revizuirea efectului său. Fără confirmare, modulul refuză salvarea modului Avansat. Este confirmarea administratorului, nu consimțământul vizitatorului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Scopuri, furnizori, nume de cookie-uri și perioade de păstrare",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Pentru fiecare limbă a magazinului, descrieți scopurile, furnizorii, numele cookie-urilor și stocărilor și duratele reale. Folosiți text simplu lizibil, nu cod de urmărire. Conținutul lipsă folosește limba implicită a magazinului; păstrați corectă fiecare traducere relevantă.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Textele magazinului",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Limbă",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Alegeți limba instalată a magazinului pe care doriți să o editați. Salvarea formularului schimbă numai textele acelei limbi din magazin; alegerea limbii nu traduce automat textul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Titlu",
+            "type": "text",
+            "default": "Opțiunile tale pentru cookie-uri",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Mesaj de consimțământ",
+            "type": "textarea",
+            "default": "Stocarea necesară susține magazinul. Stocarea opțională rămâne oprită până alegi. Consultă scopurile și furnizorii în politica de cookie-uri. Poți refuza, modifica sau retrage consimțământul oricând din subsolul paginii.",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Buton: Acceptă toate",
+            "type": "text",
+            "default": "Acceptă toate",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Buton: Respinge opționalele",
+            "type": "text",
+            "default": "Respinge opționalele",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Buton: Salvează opțiunile",
+            "type": "text",
+            "default": "Salvează opțiunile",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Buton: Setări cookie-uri",
+            "type": "text",
+            "default": "Setări cookie-uri",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Buton: Retrage consimțământul",
+            "type": "text",
+            "default": "Retrage consimțământul",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Categorie: Necesare — mereu active",
+            "type": "text",
+            "default": "Necesare — mereu active",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Categorie: Preferințe",
+            "type": "text",
+            "default": "Preferințe",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Categorie: Analiză",
+            "type": "text",
+            "default": "Analiză",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Categorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Politica de cookie-uri și furnizorii",
+            "type": "text",
+            "default": "Politica de cookie-uri și furnizorii",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Buton: Închide fără salvare",
+            "type": "text",
+            "default": "Închide fără salvare",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Text de atribuire în subsol",
+            "type": "text",
+            "default": "Modul PrestaShop de la",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Categorie: Trimiterea datelor utilizatorului către Google pentru publicitate",
+            "type": "text",
+            "default": "Trimiterea datelor utilizatorului către Google pentru publicitate",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Categorie: Publicitate personalizată Google",
+            "type": "text",
+            "default": "Publicitate personalizată Google",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Notificare mod avansat",
+            "type": "textarea",
+            "default": "Google poate efectua măsurători limitate fără cookie-uri înainte de alegerea ta. Cookie-urile opționale rămân oprite până la consimțământ.",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Mesaj de eroare la înregistrare",
+            "type": "textarea",
+            "default": "Alegerea este salvată în acest browser, dar înregistrarea consimțământului nu a putut fi trimisă.",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Buton de reîncercare a înregistrării",
+            "type": "text",
+            "default": "Reîncearcă înregistrarea",
+            "meaning": "text",
+            "text": "Editați textul afișat pentru această etichetă sau mesaj. O etichetă scurtă de buton trebuie să descrie clar acțiunea; folosiți text simplu mai lung numai pentru explicații. Gol folosește textele implicite incluse pentru limbă. Schimbarea textului nu schimbă logica consimțământului; linkul obligatoriu joobox.eu rămâne.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Restabilește textele implicite",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Restabiliți textele incluse pentru magazinul și limba selectate ștergând personalizările lor. Celelalte limbi și setările Google rămân neschimbate. Salvarea sau restabilirea nu mărește automat revizia politicii.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Aspect",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Schemă de culori",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Luminoasă",
+                "meaning": "light",
+                "text": "Începeți cu fundaluri luminoase și text întunecat.",
+                "text_language": "ro"
+              },
+              {
+                "value": "dark",
+                "label": "Întunecată",
+                "meaning": "dark",
+                "text": "Începeți cu fundaluri întunecate și text luminos.",
+                "text_language": "ro"
+              },
+              {
+                "value": "custom",
+                "label": "Personalizată",
+                "meaning": "custom_palette",
+                "text": "Folosiți culorile proprii; verificați contrastul în starea normală, la trecerea indicatorului și la focalizarea tastaturii.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți o paletă inițială. Luminos sau Întunecat încarcă în editor culorile paletei; Personalizat păstrează culorile alese individual. Verificați previzualizarea și salvați aspectul pentru aplicare. Nicio paletă nu schimbă consimțământul necesar.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Poziție banner",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Jos",
+                "meaning": "bottom",
+                "text": "Plasați bannerul jos.",
+                "text_language": "ro"
+              },
+              {
+                "value": "top",
+                "label": "Sus",
+                "meaning": "top",
+                "text": "Plasați bannerul sus.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți dacă bannerul apare sus sau jos în fereastră. Schimbă numai poziția; verificați să nu ascundă navigarea ori controalele de finalizare a comenzii.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Aspect banner",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Lățime completă",
+                "meaning": "bar",
+                "text": "Folosiți un banner pe toată lățimea disponibilă.",
+                "text_language": "ro"
+              },
+              {
+                "value": "card",
+                "label": "Card",
+                "meaning": "card",
+                "text": "Folosiți un card plutitor compact.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți o bară pe toată lățimea sau un card mai mic. Schimbă forma bannerului, nu opțiunile de consimțământ. Testați traducerile lungi pe mobil.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Spațiere",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Folosiți spațiere normală.",
+                "text_language": "ro"
+              },
+              {
+                "value": "compact",
+                "label": "Compactă",
+                "meaning": "compact",
+                "text": "Folosiți spațiere redusă.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți spațiere interioară standard pentru lizibilitate sau compactă pentru un banner mai mic. Textul și controalele trebuie să rămână comode de citit și folosit.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Aranjare butoane",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Încadrare",
+                "meaning": "wrap",
+                "text": "Plasați butoanele alăturat unde permite spațiul, trecând pe alt rând la nevoie.",
+                "text_language": "ro"
+              },
+              {
+                "value": "stack",
+                "label": "Suprapuse",
+                "meaning": "stack",
+                "text": "Plasați butoanele unul sub altul. Adesea este mai lizibil pe mobil.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți aranjarea butoanelor de acțiune. Butoane mobile este o alegere separată pentru ecrane înguste. Acceptarea și refuzul trebuie să fie la fel de ușor de găsit.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Butoane pe mobil",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Încadrare",
+                "meaning": "wrap",
+                "text": "Plasați butoanele alăturat unde permite spațiul, trecând pe alt rând la nevoie.",
+                "text_language": "ro"
+              },
+              {
+                "value": "stack",
+                "label": "Suprapuse",
+                "meaning": "stack",
+                "text": "Plasați butoanele unul sub altul. Adesea este mai lizibil pe mobil.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți aranjarea butoanelor de acțiune. Butoane mobile este o alegere separată pentru ecrane înguste. Acceptarea și refuzul trebuie să fie la fel de ușor de găsit.",
+            "text_language": "ro"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Rază chenar",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Setați rotunjirea colțurilor în pixeli. 0 înseamnă colțuri drepte; valorile mai mari le rotunjesc mai mult. Este doar o setare vizuală.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Rază butoane",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Setați rotunjirea colțurilor în pixeli. 0 înseamnă colțuri drepte; valorile mai mari le rotunjesc mai mult. Este doar o setare vizuală.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Grosime chenar",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Setați grosimea vizibilă a bordurii în pixeli. 0 ascunde bordura; nu elimină indicatorii de focalizare a tastaturii.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Opacitatea suprapunerii",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Setați procentul de întunecare al stratului paginii din spatele dialogului de preferințe. Valorile mai mari ascund mai mult pagina; nu reduceți lizibilitatea textului dialogului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Text secundar",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Titlu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Bordură",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Text secundar",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Titlu",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Bordură",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Strat de suprapunere",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Titluri de categorii",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Linkuri și controale — Linkuri",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Linkuri și controale — Link la trecerea indicatorului",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Linkuri și controale — Focalizare link",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Linkuri și controale — Control activ",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Linkuri și controale — Control inactiv",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Linkuri și controale — Bordură control",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Linkuri și controale — Focalizare control",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Linkuri și controale — Control dezactivat",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Acceptă toate — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Acceptă toate — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Acceptă toate — Chenar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Acceptă toate — Fundal la trecerea cursorului",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Acceptă toate — Text la trecerea cursorului",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Acceptă toate — Chenar la trecerea cursorului",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Acceptă toate — Focalizare tastatură",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Respinge opționalele — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Respinge opționalele — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Respinge opționalele — Chenar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Respinge opționalele — Fundal la trecerea cursorului",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Respinge opționalele — Text la trecerea cursorului",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Respinge opționalele — Chenar la trecerea cursorului",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Respinge opționalele — Focalizare tastatură",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Salvează opțiunile — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Salvează opțiunile — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Salvează opțiunile — Chenar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Salvează opțiunile — Fundal la trecerea cursorului",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Salvează opțiunile — Text la trecerea cursorului",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Salvează opțiunile — Chenar la trecerea cursorului",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Salvează opțiunile — Focalizare tastatură",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Setări cookie-uri — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Setări cookie-uri — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Setări cookie-uri — Chenar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Setări cookie-uri — Fundal la trecerea cursorului",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Setări cookie-uri — Text la trecerea cursorului",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Setări cookie-uri — Chenar la trecerea cursorului",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Setări cookie-uri — Focalizare tastatură",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Închide fără salvare — Fundal",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Închide fără salvare — Text principal",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Închide fără salvare — Chenar",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Închide fără salvare — Fundal la trecerea cursorului",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Închide fără salvare — Text la trecerea cursorului",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Închide fără salvare — Chenar la trecerea cursorului",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Închide fără salvare — Focalizare tastatură",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Alegeți o culoare sau introduceți #RRGGBB, de exemplu #123047, pentru componenta și starea indicate. Fundal/text/bordură afectează acele suprafețe; Trecerea indicatorului se aplică sub indicator; Focalizare marchează navigarea cu tastatura. Previzualizați toate stările și mențineți textul lizibil; avertismentul este orientativ, nu o corectare automată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Restabilește culoarea",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Resetați această culoare individuală la presetarea curentă din editor. Salvați aspectul pentru a publica culorile editate.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Restabilește aspectul implicit",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "După confirmare, restabiliți toate setările de aspect ale magazinului la valorile implicite. Înlocuiește culorile și geometria personalizate, nu înregistrările de consimțământ, setările politicii sau textele magazinului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Dimensiune previzualizare",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "desktop",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+            "text_language": "ro"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Componentă previzualizată",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "dialog",
+                "label": "dialog",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+            "text_language": "ro"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Stare previzualizată",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "hover",
+                "label": "trecerea indicatorului",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "focus",
+                "label": "focalizare",
+                "meaning": "preview",
+                "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Controalele de previzualizare doar simulează o dimensiune, componentă sau stare în editor. Nu salvează preferințe și nu trimit urmărire. Folosiți Desktop/Mobil, Banner/Dialog și Normal/Trecerea indicatorului/Focalizare tastatură pentru a verifica fiecare vizualizare.",
+            "text_language": "ro"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Consimțământ",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Înregistrează deciziile de consimțământ",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Activat: înregistrați noile decizii explicite ale bannerului nativ pentru magazinul selectat. Salvați o dată pentru inițializarea jurnalului. Dezactivat: opriți înregistrările noi, dar păstrați-le pe cele neexpirate. Deciziile anterioare nu pot fi reconstruite. O referință de browser nu este o identitate personală verificată; dezinstalarea șterge jurnalul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Zile de păstrare",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Introduceți 30–730 zile; implicit 180. Dovezile mai vechi se elimină în timpul activității modulului, nu după un program de fundal garantat. Alegeți o perioadă potrivită politicii documentate de păstrare a magazinului și protejați separat exporturile.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "De la (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selectați prima și ultima dată UTC de inclus. Intervalul include ambele date și poate acoperi cel mult 367 zile calendaristice. Folosiți un interval mai mic dacă exportul ar fi mare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Până la (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Selectați prima și ultima dată UTC de inclus. Intervalul include ambele date și poate acoperi cel mult 367 zile calendaristice. Folosiți un interval mai mic dacă exportul ar fi mare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Descarcă CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Descărcați înregistrări numai pentru magazinul și intervalul selectate. CSV conține referințe de browser, ID-ul clientului la primire când este cazul, decizii și instantanee ale politicilor; tratați-l ca date personale. Descărcarea nu elimină înregistrările. Deciziile CMP externe nu sunt înregistrate aici.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Lista modulelor",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Categorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Neatribuit",
+                "meaning": "unassigned",
+                "text": "Nicio categorie atribuită; asistentul de categorii nu pornește o integrare opțională necunoscută sau neatribuită.",
+                "text_language": "ro"
+              },
+              {
+                "value": "necessary",
+                "label": "Necesare — mereu active",
+                "meaning": "necessary",
+                "text": "Întotdeauna activ prin asistent. Folosiți numai pentru funcții strict necesare ale magazinului, niciodată pentru ocolirea consimțământului analitic opțional. Bannerul însuși rămâne Necesar.",
+                "text_language": "ro"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferințe",
+                "meaning": "preferences",
+                "text": "Porniți integrarea conectată numai după aprobarea categoriei Preferințe.",
+                "text_language": "ro"
+              },
+              {
+                "value": "analytics",
+                "label": "Analiză",
+                "meaning": "analytics",
+                "text": "Porniți integrarea conectată numai după consimțământul pentru analiză. Nu acordă permisiune de marketing.",
+                "text_language": "ro"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Porniți integrarea conectată numai după consimțământul de marketing. Google ad_user_data și ad_personalization rămân alegeri separate ale vizitatorului.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți o categorie pentru modulul selectat, apoi salvați Lista modulelor. Atribuirea controlează integrările conectate la API-ul de consimțământ, nu hook-uri arbitrare ale modulelor. Schimbările cresc revizia politicii și necesită noi alegeri. GA4/Heureka păstrează cerințele de analiză, iar Meta pe cele de marketing și după reatribuire.",
+            "text_language": "ro"
+          },
+          {
+            "name": "@module_board",
+            "label": "Lista modulelor",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Căutați după numele sau identificatorul modulului, selectați cardul și Atribuie aici lângă o categorie. Elimină/Înapoi la listă anulează atribuirea; Salvare aplică schimbările. Căutarea și mutarea cardurilor singure nu salvează nimic.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvare aplică formularul curent magazinului selectat; simpla schimbare a unui comutator sau selector nu salvează. În GA4, salvarea acoperă împreună Măsurare, Comenzi și Avansat; formularele separate ale bannerului se salvează independent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosticare",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosticele descriu configurația salvată și numele recunoscute de module duplicate, nu consimțământul unui vizitator actual sau dovada livrării. Verificați magazinul real, rețeaua și contul furnizorului. Absența unui duplicat recunoscut nu dovedește lipsa duplicatelor din temă, GTM sau terți.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

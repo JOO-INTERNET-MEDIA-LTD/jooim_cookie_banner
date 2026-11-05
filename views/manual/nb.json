@@ -80,5 +80,1474 @@
       "title": "Forfatter og støtte",
       "text": "Denne gratis GitHub-modulen har ikke individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstester, oppdateringer og feilsøking er betalte Joobox PrestaShop Cloud-tjenester eller avtalt med JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Innstillinger",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publiser Google Consent Mode v2-signaler",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "På: det innebygde banneret publiserer standardverdier og oppdateringer for Google-samtykke. Av: en annen bevisst konfigurert integrasjon må eie disse kommandoene. Ha bare én eier; å slå av gir ikke Google tillatelse og deaktiverer ikke bannerets kategorivalg.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Skjuling av annonsedata",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "På: be Google sladde annonseringsdata mens annonselagring er avslått. Anbefalt standard. Av: dette ekstra Google-flagget forespørres ikke. Det erstatter ikke samtykke og sletter ikke allerede sendte data.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "Videresending av data via URL",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "På: tillat Google URL passthrough å sende attribusjonsinformasjon gjennom lenker etter Googles regler. Av: ikke be om denne atferden. La være av med mindre du forstår konsekvensene for URL-er og personvern og trenger dette i Google-oppsettet.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Samtykkekilde",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisk (innebygd Joobox eller verifisert Cookiebot)",
+                "meaning": "auto",
+                "text": "Bruk først eksisterende innebygd JOObox-API, ellers en entydig oppdaget Cookiebot. Velg dette for standard integrert oppsett; det installerer ingen av samtykkebehandlerne.",
+                "text_language": "nb"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-samtykke til informasjonskapsler og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Krev JOObox-cookiebanneret og dets faktiske samtykkevalg. Velg når dette banneret håndterer samtykke; hvis API-et er utilgjengelig, forblir valgfri sporing blokkert.",
+                "text_language": "nb"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Bruk separat installert Cookiebot og dets uttrykkelige kategorivalg. JOObox viser ikke et ekstra innebygd banner og overtar ikke Cookiebots Google-samtykkekommandoer. Konfigurer og test Cookiebot separat.",
+                "text_language": "nb"
+              },
+              {
+                "value": "custom",
+                "label": "Tilpasset CMP-adapter",
+                "meaning": "custom",
+                "text": "Bruk en annen CMP bare gjennom en bevisst implementert adapter som publiserer bekreftede valg. Dette er for en integrator, ikke automatisk oppdagelse av enhver cookieutvidelse. Uten en adapter som publiserer valg, forblir sporing blokkert.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg samtykkebehandleren butikken faktisk bruker, og samme kilde i samarbeidende moduler. En manglende eller motstridende kilde holder valgfri sporing blokkert; ikke velg en annen kilde bare for å tvinge frem måling.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-modus",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Grunnleggende (anbefalt)",
+                "meaning": "basic",
+                "text": "Hold deltakende Google-måling blokkert til relevant samtykke er gitt. Anbefalt utgangspunkt når valgfri Google-måling ikke skal skje før samtykke.",
+                "text_language": "nb"
+              },
+              {
+                "value": "advanced",
+                "label": "Avansert (måling uten informasjonskapsler)",
+                "meaning": "advanced",
+                "text": "Tillat begrensede Google-forespørsler uten informasjonskapsler før valgfritt samtykke. Ekstra bekreftelse og korrekt informasjon til besøkende kreves. Dette er ikke det samme som ingen nettverksforespørsler før samtykke.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg hva deltakende Google-tagger kan gjøre før valgfritt samtykke. Dette er ikke en bryter som gir analyse- eller markedsføringssamtykke på den besøkendes vegne. Heureka og Meta krever fortsatt egne kategoritillatelser.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS-URL til retningslinjene for informasjonskapsler",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Angi hele HTTPS-adressen til butikkens cookiepolicy, for eksempel https://example.org/cookies. Banneret lenker til den; feltet skriver ikke policyen for deg. Beskriv faktiske leverandører, formål og lagring.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Retningslinjeversjon",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Angi et positivt heltall. Øk det når leverandører eller formål endres, slik at eldre lagrede valg avvises ved senere sidelastinger og besøkende velger på nytt. Kosmetiske fargeendringer krever ikke i seg selv en ny revisjon.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Valgfri GTM-beholder-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Valgfritt: angi GTM- container-ID, ikke en G- målings-ID. La være tomt for direkte Google-tagintegrasjon. Konfigurer den innebygde samtykkemalen og taggene separat i GTM; ikke last samme container på nytt i temaet.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Ventetid på samtykke (millisekunder, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Angi 0–2000 millisekunder; standard 500. Google kan vente kort på gjenopprettet samtykke før måling. Dette forsinker ikke banneret og venter ikke ubegrenset på et valg. Behold standardverdien med mindre testing viser grunn til endring.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Jeg tillater Google-måling uten informasjonskapsler før valgfritt samtykke i avansert modus.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Kryss av først etter bevisst valg av Avansert og gjennomgang av virkningen. Uten bekreftelse avviser modulen lagring av Avansert. Dette er administratorens bekreftelse, ikke den besøkendes samtykke.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Formål, leverandører, navn på informasjonskapsler og lagringstider",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Beskriv faktiske formål, leverandører, cookie-/lagringsnavn og levetider for hvert butikkspråk. Bruk lesbar ren tekst, ikke sporingskode. Manglende innhold bruker butikkens standardspråk; hold alle relevante oversettelser korrekte.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Butikktekster",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Språk",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Velg det installerte butikkspråket du vil redigere. Bare dette språkets butikktekster endres når skjemaet lagres; språkvalg oversetter ikke tekst automatisk.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Overskrift",
+            "type": "text",
+            "default": "Dine informasjonskapselvalg",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Samtykkemelding",
+            "type": "textarea",
+            "default": "Nødvendig lagring støtter butikken. Valgfri lagring er avslått til du velger. Se formål og leverandører i retningslinjene. Du kan alltid avslå, endre eller trekke tilbake samtykket i bunnteksten.",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Knapp: Godta alle",
+            "type": "text",
+            "default": "Godta alle",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Knapp: Avvis valgfrie",
+            "type": "text",
+            "default": "Avvis valgfrie",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Knapp: Lagre valg",
+            "type": "text",
+            "default": "Lagre valg",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Knapp: Innstillinger for informasjonskapsler",
+            "type": "text",
+            "default": "Innstillinger for informasjonskapsler",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Knapp: Trekk tilbake samtykke",
+            "type": "text",
+            "default": "Trekk tilbake samtykke",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategori: Nødvendige — alltid aktive",
+            "type": "text",
+            "default": "Nødvendige — alltid aktive",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategori: Preferanser",
+            "type": "text",
+            "default": "Preferanser",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategori: Analyse",
+            "type": "text",
+            "default": "Analyse",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategori: Markedsføring",
+            "type": "text",
+            "default": "Markedsføring",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Lenke: Retningslinjer og leverandører",
+            "type": "text",
+            "default": "Retningslinjer og leverandører",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Knapp: Lukk uten å lagre",
+            "type": "text",
+            "default": "Lukk uten å lagre",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Kreditering i bunnteksten",
+            "type": "text",
+            "default": "PrestaShop-modul fra",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategori: Send brukerdata til Google for annonsering",
+            "type": "text",
+            "default": "Send brukerdata til Google for annonsering",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategori: Personlig tilpasset annonsering fra Google",
+            "type": "text",
+            "default": "Personlig tilpasset annonsering fra Google",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Varsel om avansert modus",
+            "type": "textarea",
+            "default": "Google kan utføre begrenset måling uten informasjonskapsler før du velger. Valgfrie informasjonskapsler er avslått til du samtykker.",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Feilmelding ved registrering",
+            "type": "textarea",
+            "default": "Valget ditt er lagret i denne nettleseren, men samtykkeposten kunne ikke sendes.",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Knapp for nytt registreringsforsøk",
+            "type": "text",
+            "default": "Prøv registreringen på nytt",
+            "meaning": "text",
+            "text": "Rediger teksten for denne etiketten eller meldingen. En kort knappetekst bør beskrive handlingen tydelig; bruk lengre ren tekst bare til forklaringer. Tomt bruker medfølgende språkstandarder. Tekstendringer endrer ikke samtykkelogikken; den påkrevde joobox.eu-lenken beholdes.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Gjenopprett standardtekster",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Gjenopprett medfølgende tekst for valgt butikk og språk ved å fjerne egendefinerte overstyringer. Andre språk og Google-innstillinger endres ikke. Lagring/gjenoppretting øker ikke policyrevisjonen automatisk.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Utseende",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Fargeskjema",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Lyst",
+                "meaning": "light",
+                "text": "Start med lyse bakgrunner og mørk tekst.",
+                "text_language": "nb"
+              },
+              {
+                "value": "dark",
+                "label": "Mørkt",
+                "meaning": "dark",
+                "text": "Start med mørke bakgrunner og lys tekst.",
+                "text_language": "nb"
+              },
+              {
+                "value": "custom",
+                "label": "Egendefinert",
+                "meaning": "custom_palette",
+                "text": "Bruk egne enkeltfarger; kontroller kontrast i normal tilstand, ved peker og med tastaturfokus.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg en startpalett. Lys eller Mørk laster palettens farger i redigereren; Egendefinert beholder individuelt valgte farger. Kontroller forhåndsvisningen og lagre utseendet for å bruke endringene. Ingen palett endrer påkrevd samtykke.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerplassering",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Nederst",
+                "meaning": "bottom",
+                "text": "Plasser banneret nederst.",
+                "text_language": "nb"
+              },
+              {
+                "value": "top",
+                "label": "Øverst",
+                "meaning": "top",
+                "text": "Plasser banneret øverst.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg om banneret skal ligge øverst eller nederst i visningsområdet. Dette endrer bare plassering; kontroller at navigasjon og kassekontroller ikke skjules.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Banneroppsett",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Full bredde",
+                "meaning": "bar",
+                "text": "Bruk et banner over hele tilgjengelige bredden.",
+                "text_language": "nb"
+              },
+              {
+                "value": "card",
+                "label": "Kort",
+                "meaning": "card",
+                "text": "Bruk et kompakt flytende kort.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg en stolpe i full bredde eller et mindre kort. Dette endrer bannerets form, ikke tilgjengelige samtykkevalg. Test lange oversettelser på mobil.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Avstand",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Bruk normal avstand.",
+                "text_language": "nb"
+              },
+              {
+                "value": "compact",
+                "label": "Kompakt",
+                "meaning": "compact",
+                "text": "Bruk mindre avstand.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg standard innvendig avstand for lesbarhet eller kompakt avstand for et mindre banner. Hold tekst og kontroller behagelige å lese og bruke.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Knappeplassering",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Bryt linje",
+                "meaning": "wrap",
+                "text": "Plasser knapper ved siden av hverandre der det er plass, med linjeskift ved behov.",
+                "text_language": "nb"
+              },
+              {
+                "value": "stack",
+                "label": "Stablet",
+                "meaning": "stack",
+                "text": "Plasser knapper under hverandre. Ofte lettere å lese på mobil.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg oppsett for handlingsknappene. Mobilknapper er et separat valg for smale skjermer. Gjør godta og avslå like lette å finne.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobilknapper",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Bryt linje",
+                "meaning": "wrap",
+                "text": "Plasser knapper ved siden av hverandre der det er plass, med linjeskift ved behov.",
+                "text_language": "nb"
+              },
+              {
+                "value": "stack",
+                "label": "Stablet",
+                "meaning": "stack",
+                "text": "Plasser knapper under hverandre. Ofte lettere å lese på mobil.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg oppsett for handlingsknappene. Mobilknapper er et separat valg for smale skjermer. Gjør godta og avslå like lette å finne.",
+            "text_language": "nb"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Kantradius",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Angi hjørneavrunding i piksler. 0 betyr firkantede hjørner; større verdier runder mer av. Dette er bare en visuell innstilling.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Knapperadius",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Angi hjørneavrunding i piksler. 0 betyr firkantede hjørner; større verdier runder mer av. Dette er bare en visuell innstilling.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Kantbredde",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Angi synlig kanttykkelse i piksler. 0 skjuler kanten, men fjerner ikke indikatorer for tastaturfokus.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Overleggets dekkevne",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Angi mørkheten til sideoverlegget bak innstillingsdialogen i prosent. Høyere verdier skjuler mer av siden; ikke svekk lesbarheten i dialogen.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Sekundærtekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Overskrift",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Sekundærtekst",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Overskrift",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Overlegg",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Kategorioverskrifter",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Lenker og kontroller — Lenker",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Lenker og kontroller — Lenke ved peker",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Lenker og kontroller — Lenkefokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Lenker og kontroller — Aktiv kontroll",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Lenker og kontroller — Inaktiv kontroll",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Lenker og kontroller — Kontrollkant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Lenker og kontroller — Kontrollfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Lenker og kontroller — Deaktivert kontroll",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Godta alle — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Godta alle — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Godta alle — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Godta alle — Bakgrunn ved peker",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Godta alle — Tekst ved peker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Godta alle — Kant ved peker",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Godta alle — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Avvis valgfrie — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Avvis valgfrie — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Avvis valgfrie — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Avvis valgfrie — Bakgrunn ved peker",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Avvis valgfrie — Tekst ved peker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Avvis valgfrie — Kant ved peker",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Avvis valgfrie — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Lagre valg — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Lagre valg — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Lagre valg — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Lagre valg — Bakgrunn ved peker",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Lagre valg — Tekst ved peker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Lagre valg — Kant ved peker",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Lagre valg — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Innstillinger for informasjonskapsler — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Innstillinger for informasjonskapsler — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Innstillinger for informasjonskapsler — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Innstillinger for informasjonskapsler — Bakgrunn ved peker",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Innstillinger for informasjonskapsler — Tekst ved peker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Innstillinger for informasjonskapsler — Kant ved peker",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Innstillinger for informasjonskapsler — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Lukk uten å lagre — Bakgrunn",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Lukk uten å lagre — Hovedtekst",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Lukk uten å lagre — Kant",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Lukk uten å lagre — Bakgrunn ved peker",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Lukk uten å lagre — Tekst ved peker",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Lukk uten å lagre — Kant ved peker",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Lukk uten å lagre — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Velg en farge eller angi #RRGGBB, for eksempel #123047, for angitt komponent og tilstand. Bakgrunn/tekst/kant påvirker disse flatene; Peker gjelder under pekeren; Fokus markerer tastaturnavigasjon. Forhåndsvis alle tilstander og bevar lesbarheten; en advarsel er veiledende, ikke automatisk korrigering.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Gjenopprett farge",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Tilbakestill denne enkeltfargen til gjeldende forhåndsvalg i redigereren. Lagre utseendet for å publisere de redigerte fargene.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Gjenopprett standardutseende",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Gjenopprett alle utseendeinnstillinger for butikken til standard etter bekreftelse. Dette erstatter egne farger og geometri, ikke samtykkeregistre, policyinnstillinger eller butikktekster.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Forhåndsvisningsstørrelse",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "skrivebord",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              },
+              {
+                "value": "mobile",
+                "label": "mobil",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+            "text_language": "nb"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Forhåndsvist komponent",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              },
+              {
+                "value": "dialog",
+                "label": "dialog",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+            "text_language": "nb"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Forhåndsvist tilstand",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              },
+              {
+                "value": "hover",
+                "label": "peker over",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              },
+              {
+                "value": "focus",
+                "label": "fokus",
+                "meaning": "preview",
+                "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Forhåndsvisningskontroller simulerer bare en størrelse, komponent eller tilstand i redigereren. De lagrer ingen preferanse og sender ingen sporing. Bruk Skrivebord/Mobil, Banner/Dialog og Normal/Peker/Tastaturfokus for å kontrollere alle visninger.",
+            "text_language": "nb"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Samtykke",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Registrer samtykkevalg",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "På: registrer nye uttrykkelige valg fra det innebygde banneret for valgt butikk. Lagre én gang for å initialisere journalen. Av: stopp nye registreringer, men behold ikke-utløpte oppføringer. Tidligere valg kan ikke rekonstrueres. En nettleserreferanse er ikke bekreftet personlig identitet; avinstallering sletter journalen.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Oppbevaringsdager",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Angi 30–730 dager; standard 180. Eldre bevis fjernes under modulaktivitet, ikke etter en garantert bakgrunnsplan. Velg en periode som passer butikkens dokumenterte lagringspolicy, og beskytt eksporter separat.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Fra (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Velg første og siste UTC-dato som skal inkluderes. Intervallet inkluderer begge datoer og kan dekke høyst 367 kalenderdager. Bruk et kortere intervall hvis eksporten blir stor.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Til (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Velg første og siste UTC-dato som skal inkluderes. Intervallet inkluderer begge datoer og kan dekke høyst 367 kalenderdager. Bruk et kortere intervall hvis eksporten blir stor.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Last ned CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Last ned oppføringer bare for valgt butikk og datointervall. CSV inneholder nettleserreferanser, kunde-ID ved mottak når relevant, valg og policyøyeblikksbilder; behandle dette som personopplysninger. Nedlasting fjerner ikke oppføringer. Eksterne CMP-valg registreres ikke her.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modulliste",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategori",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Ikke tildelt",
+                "meaning": "unassigned",
+                "text": "Ingen kategori tildelt; kategorihjelperen starter ikke en ukjent eller utildelt valgfri integrasjon.",
+                "text_language": "nb"
+              },
+              {
+                "value": "necessary",
+                "label": "Nødvendige — alltid aktive",
+                "meaning": "necessary",
+                "text": "Alltid aktiv gjennom hjelperen. Bruk bare til strengt nødvendig butikkfunksjonalitet, aldri for å omgå valgfritt analysesamtykke. Selve banneret forblir Nødvendig.",
+                "text_language": "nb"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferanser",
+                "meaning": "preferences",
+                "text": "Start tilkoblet integrasjon først etter samtykke til kategorien Preferanser.",
+                "text_language": "nb"
+              },
+              {
+                "value": "analytics",
+                "label": "Analyse",
+                "meaning": "analytics",
+                "text": "Start tilkoblet integrasjon først etter analysesamtykke. Dette gir ikke markedsføringstillatelse.",
+                "text_language": "nb"
+              },
+              {
+                "value": "marketing",
+                "label": "Markedsføring",
+                "meaning": "marketing",
+                "text": "Start tilkoblet integrasjon først etter markedsføringssamtykke. Google ad_user_data og ad_personalization forblir separate valg for den besøkende.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg en kategori for modulen, og lagre deretter Modulliste. Tildelingen styrer integrasjoner koblet til samtykke-API-et, ikke vilkårlige modulkroker. Endringer øker policyrevisjonen og krever nye valg. GA4/Heureka beholder analysekrav og Meta markedsføringskrav også etter ny tildeling.",
+            "text_language": "nb"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modulliste",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Søk etter modulnavn eller identifikator, velg kortet og velg Tildel her ved en kategori. Fjern/Tilbake til listen fjerner tildelingen; Lagre bruker endringene. Søk og flytting av kort alene lagrer ingenting.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operasjoner",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Lagre",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Lagre bruker gjeldende skjema på valgt butikk; endring av en bryter eller liste lagrer ikke alene. I GA4 lagres Måling, Bestillinger og Avansert samlet; bannerets separate skjemaer lagres uavhengig.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostikk",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostikk beskriver lagret konfigurasjon og gjenkjente navn på dupliserte moduler, ikke en aktuell besøkendes samtykke eller leveringsbevis. Kontroller den faktiske butikken/nettverket og leverandørkontoen. Fravær av en gjenkjent duplikat beviser ikke at tema/GTM/tredjepart er uten duplikater.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Se etter oppdateringer",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontroller metadata for siste stabile GitHub-utgivelse. Dette laster ikke ned eller installerer kode. Installert versjon, nyeste versjon og kontrolltid i UTC er ulike verdier; utilgjengelig betyr ikke oppdatert. Installer bare utgivelsens installasjons-ZIP med tilhørende SHA256.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finn samme fane og innstillingsnavn som i konfigurasjonsskjemaet. Hver oppføring forklarer virkningen, hva du skal angi og tilgjengelige valg. Endre innstillingene for én butikk, og bruk deretter Lagre i den aktuelle delen.",
+      "default": "Standardverdi",
+      "expected": "Hva du skal skrive inn / velge",
+      "choices": "Tilgjengelige valg",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tom",
+      "action": "Handling; ingen lagret verdi",
+      "dynamic": "Avhenger av butikken / det valgte språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,1474 @@
       "title": "Author and support",
       "text": "This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Publish Google Consent Mode v2 signals",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "On: the native banner publishes Google consent defaults and updates. Off: another deliberately configured integration must own these commands. Keep one owner only; turning this off does not grant Google permission or disable the banner’s category decisions.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Ads data redaction",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "On: request Google advertising-data redaction while ad storage is denied. Recommended default. Off: this extra Google flag is not requested. It neither replaces consent nor deletes data already sent.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "URL passthrough",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "On: allow Google URL passthrough to pass attribution information through links under its rules. Off: do not request that behavior. Leave off unless you understand the URL/privacy implications and need it for your Google setup.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Consent source",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatic (native Joobox or verified Cookiebot)",
+                "meaning": "auto",
+                "text": "Use the existing native JOObox API first, otherwise an unambiguously detected Cookiebot. Choose this for the standard integrated setup; it does not install either consent manager.",
+                "text_language": "en"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR Cookie Consent & Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Require the JOObox cookie banner and its actual consent decision. Choose when that banner manages consent; if its API is unavailable, optional tracking remains blocked.",
+                "text_language": "en"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Use the separately installed Cookiebot and its explicit category decisions. JOObox does not display a second native banner or take over Cookiebot’s Google consent commands. Configure and test Cookiebot separately.",
+                "text_language": "en"
+              },
+              {
+                "value": "custom",
+                "label": "Custom CMP adapter",
+                "meaning": "custom",
+                "text": "Use another CMP only through a deliberately implemented adapter that publishes its verified decisions. This is for an integrator, not automatic detection of any cookie plugin. Without an adapter publishing decisions, tracking stays blocked.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Select the consent manager actually used by this shop and select the same source in cooperating modules. A missing or conflicting source keeps optional tracking blocked; do not choose another source just to force measurement.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google mode",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Basic (recommended)",
+                "meaning": "basic",
+                "text": "Keep participating Google measurement blocked until the relevant grant. Recommended starting point when you require no optional Google measurement before consent.",
+                "text_language": "en"
+              },
+              {
+                "value": "advanced",
+                "label": "Advanced (cookieless measurement)",
+                "meaning": "advanced",
+                "text": "Allow restricted cookieless Google requests before optional consent. Additional confirmation and an accurate visitor notice are required. This is not equivalent to no network requests before consent.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose what participating Google tags may do before optional consent. This is not a switch granting analytics or marketing consent to the visitor. Heureka and Meta still require their own category grants.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS cookie policy URL",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Enter the full HTTPS URL of this shop’s cookie policy, for example https://example.org/cookies. The banner links to it; this field does not write the policy for you. Describe actual vendors, purposes and storage.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Policy revision",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Enter a positive integer. Increase it when vendors or purposes change so older saved decisions are rejected on later page loads and visitors choose again. Cosmetic color changes do not themselves require a new revision.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Optional GTM container ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Optional: enter the GTM- container ID, not a G- Measurement ID. Leave empty for direct Google-tag integration. Configure the native consent template and tags in GTM separately; do not load the same container again in the theme.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Consent wait (milliseconds, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Enter 0–2000 milliseconds; default 500. Google can wait briefly for restored consent before measurement. This does not delay the banner or wait indefinitely for a visitor’s choice. Leave the default unless testing shows a reason to change it.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "I authorize cookieless Google measurement before optional consent in Advanced mode.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Tick only after intentionally choosing Advanced and reviewing its effect. Without confirmation the module rejects saving Advanced. This is the administrator’s acknowledgement, not the visitor’s consent.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Purposes, vendors, cookie names and lifetimes",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "For each shop language, describe actual purposes, vendors, cookie/storage names and lifetimes. Use readable plain text, not tracking code. Missing content falls back to the shop’s default language; keep every relevant translation accurate.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Storefront texts",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Language",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Choose the installed shop language you want to edit. Only that language’s storefront wording is changed when its form is saved; choosing a language does not translate text automatically.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Banner heading",
+            "type": "text",
+            "default": "Your cookie choices",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Consent message",
+            "type": "textarea",
+            "default": "Necessary storage supports the shop. Optional storage stays off until you choose. Review purposes and vendors in the cookie policy. You can refuse, change or withdraw consent at any time using the footer controls.",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Accept button",
+            "type": "text",
+            "default": "Accept all",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Reject button",
+            "type": "text",
+            "default": "Reject optional",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Save button",
+            "type": "text",
+            "default": "Save choices",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Preferences button",
+            "type": "text",
+            "default": "Cookie settings",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Withdrawal button",
+            "type": "text",
+            "default": "Withdraw cookie consent",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Necessary category",
+            "type": "text",
+            "default": "Necessary — always active",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Preferences category",
+            "type": "text",
+            "default": "Preferences",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Analytics category",
+            "type": "text",
+            "default": "Analytics",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Marketing category",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Policy link",
+            "type": "text",
+            "default": "Cookie policy and vendors",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Close button",
+            "type": "text",
+            "default": "Close without saving",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Footer attribution text",
+            "type": "text",
+            "default": "PrestaShop module by",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Advertising user data category",
+            "type": "text",
+            "default": "Send advertising user data to Google",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Advertising personalization category",
+            "type": "text",
+            "default": "Personalized advertising by Google",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Advanced mode notice",
+            "type": "textarea",
+            "default": "Google may use restricted measurement without cookies before you choose. Optional cookies remain disabled until you consent.",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Recording error message",
+            "type": "textarea",
+            "default": "Your preference is saved in this browser, but the consent record could not be sent.",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Retry recording button",
+            "type": "text",
+            "default": "Retry recording",
+            "meaning": "text",
+            "text": "Edit the wording shown for this label or message. A short button label should describe its action clearly; use longer plain text only for explanations. Empty uses bundled language defaults. Changing wording does not change consent logic; the required joobox.eu link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Restore default texts",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Restore the selected shop/language’s bundled wording by clearing its custom text overrides. Other languages and Google settings stay unchanged. Save/restore does not automatically increase the policy revision.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Appearance",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Color preset",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Light",
+                "meaning": "light",
+                "text": "Start with light backgrounds and dark text.",
+                "text_language": "en"
+              },
+              {
+                "value": "dark",
+                "label": "Dark",
+                "meaning": "dark",
+                "text": "Start with dark backgrounds and light text.",
+                "text_language": "en"
+              },
+              {
+                "value": "custom",
+                "label": "Custom",
+                "meaning": "custom_palette",
+                "text": "Use your own individual colors; check contrast for normal, hover and keyboard-focus states.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose a starting color palette. Light or Dark loads that palette’s colors into the editor; Custom keeps individually chosen colors. Review the preview and save appearance to apply changes. No palette changes what consent is required.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Banner position",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Bottom",
+                "meaning": "bottom",
+                "text": "Place the banner at the bottom.",
+                "text_language": "en"
+              },
+              {
+                "value": "top",
+                "label": "Top",
+                "meaning": "top",
+                "text": "Place the banner at the top.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose whether the banner sits at the top or bottom of the viewport. This changes placement only; check that it does not hide navigation or checkout controls.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Banner layout",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Full width",
+                "meaning": "bar",
+                "text": "Use a banner across the available width.",
+                "text_language": "en"
+              },
+              {
+                "value": "card",
+                "label": "Card",
+                "meaning": "card",
+                "text": "Use a compact floating card.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose a full-width bar or a smaller card. This changes the banner shape, not available consent choices. Test long translations on mobile.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Spacing",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Use normal spacing.",
+                "text_language": "en"
+              },
+              {
+                "value": "compact",
+                "label": "Compact",
+                "meaning": "compact",
+                "text": "Use smaller spacing.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose standard padding for readability or compact spacing for a smaller banner. Keep text and controls comfortable to read and use.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Button arrangement",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Wrap",
+                "meaning": "wrap",
+                "text": "Place buttons alongside each other where space permits, wrapping to another row when needed.",
+                "text_language": "en"
+              },
+              {
+                "value": "stack",
+                "label": "Stack",
+                "meaning": "stack",
+                "text": "Place buttons below each other. Often easier to read on mobile.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose how action buttons are arranged. Mobile buttons is a separate narrow-screen choice. Keep accept and reject equally discoverable.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobile buttons",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Wrap",
+                "meaning": "wrap",
+                "text": "Place buttons alongside each other where space permits, wrapping to another row when needed.",
+                "text_language": "en"
+              },
+              {
+                "value": "stack",
+                "label": "Stack",
+                "meaning": "stack",
+                "text": "Place buttons below each other. Often easier to read on mobile.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose how action buttons are arranged. Mobile buttons is a separate narrow-screen choice. Keep accept and reject equally discoverable.",
+            "text_language": "en"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Border radius",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Set corner rounding in pixels. 0 means square corners; larger values round them more. This is a visual setting only.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Button radius",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Set corner rounding in pixels. 0 means square corners; larger values round them more. This is a visual setting only.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Border width",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Set the visible border thickness in pixels. 0 hides the border; it does not remove keyboard focus indicators.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Overlay opacity",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Set the darkness of the page overlay behind the preferences dialog in percent. Higher values obscure more of the page; do not make dialog text less readable.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Secondary text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Heading",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Secondary text",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Heading",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Overlay",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Category headings",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Links and controls — Links",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Links and controls — Link hover",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Links and controls — Link focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Links and controls — Active control",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Links and controls — Inactive control",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Links and controls — Control border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Links and controls — Control focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Links and controls — Disabled control",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Accept all — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Accept all — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Accept all — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Accept all — Hover background",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Accept all — Hover text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Accept all — Hover border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Accept all — Keyboard focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Reject optional — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Reject optional — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Reject optional — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Reject optional — Hover background",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Reject optional — Hover text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Reject optional — Hover border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Reject optional — Keyboard focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Save choices — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Save choices — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Save choices — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Save choices — Hover background",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Save choices — Hover text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Save choices — Hover border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Save choices — Keyboard focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Cookie settings — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Cookie settings — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Cookie settings — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Cookie settings — Hover background",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Cookie settings — Hover text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Cookie settings — Hover border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Cookie settings — Keyboard focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Close without saving — Background",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Close without saving — Main text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Close without saving — Border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Close without saving — Hover background",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Close without saving — Hover text",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Close without saving — Hover border",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Close without saving — Keyboard focus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Choose a color or enter #RRGGBB, for example #123047, for the named component and state. Background/text/border affect those surfaces; Hover applies under the pointer; Focus marks keyboard navigation. Preview all states and keep text readable; a warning is advisory, not automatic correction.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Reset color",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Reset this individual color to the current preset in the editor. Save appearance to publish the edited colors.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Restore default appearance",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "After confirmation, restore all appearance settings for this shop to defaults. This replaces custom colors and geometry, not consent records, policy settings or storefront wording.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Preview size",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "desktop",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              },
+              {
+                "value": "mobile",
+                "label": "mobile",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+            "text_language": "en"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Preview component",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "banner",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              },
+              {
+                "value": "dialog",
+                "label": "dialog",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+            "text_language": "en"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Preview state",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "normal",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              },
+              {
+                "value": "hover",
+                "label": "hover",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              },
+              {
+                "value": "focus",
+                "label": "focus",
+                "meaning": "preview",
+                "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Preview controls only simulate a size, component or state inside the editor. They do not save a preference or send tracking. Use Desktop/Mobile, Banner/Dialog and Normal/Hover/Keyboard focus to inspect every view.",
+            "text_language": "en"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Consent",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Record consent decisions",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "On: record new explicit native-banner decisions for the selected shop. Save once to initialize the journal. Off: stop new recording but keep unexpired records. Earlier decisions cannot be reconstructed. A browser reference is not verified personal identity; uninstalling deletes the journal.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Retention days",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Enter 30–730 days; default 180. Older evidence is removed during module activity, not by a guaranteed background schedule. Choose a period appropriate to the shop’s documented retention policy and protect exports separately.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "From (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Select the first and last UTC date to include. The interval is inclusive and may cover at most 367 calendar days. Use a smaller interval if the export would be large.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "To (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Select the first and last UTC date to include. The interval is inclusive and may cover at most 367 calendar days. Use a smaller interval if the export would be large.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "Download CSV",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Download records only for the selected shop/date interval. CSV contains browser references, customer ID at receipt when applicable, decisions and policy snapshots; treat it as personal data. Downloading does not remove records. External CMP decisions are not recorded here.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Module list",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Category",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Unassigned",
+                "meaning": "unassigned",
+                "text": "No category assigned; the category helper does not start an unknown/unassigned optional integration.",
+                "text_language": "en"
+              },
+              {
+                "value": "necessary",
+                "label": "Necessary — always active",
+                "meaning": "necessary",
+                "text": "Always active through the helper. Use only for strictly necessary shop functionality, never to bypass optional analytics consent. The banner itself stays Necessary.",
+                "text_language": "en"
+              },
+              {
+                "value": "preferences",
+                "label": "Preferences",
+                "meaning": "preferences",
+                "text": "Start the connected integration only after the Preferences category is granted.",
+                "text_language": "en"
+              },
+              {
+                "value": "analytics",
+                "label": "Analytics",
+                "meaning": "analytics",
+                "text": "Start the connected integration only after analytics consent. This does not grant marketing permission.",
+                "text_language": "en"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Start the connected integration only after marketing consent. Google ad_user_data and ad_personalization remain separate visitor choices.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose a category for the selected module, then save Module list. Assignment controls integrations connected to the consent API, not arbitrary module hooks. Changes raise the policy revision and require fresh choices. GA4/Heureka keep analytics requirements and Meta keeps marketing requirements even after reassignment.",
+            "text_language": "en"
+          },
+          {
+            "name": "@module_board",
+            "label": "Module list",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Search by module name or identifier, select its card and choose Assign here next to a category. Remove/Return to list unassigns it; Save applies the changes. Search and moving cards alone do not save anything.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Save",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Save applies the current form to the selected shop; changing a switch/select alone does not save. In GA4 the save covers Measurement, Orders and Advanced together; the banner’s separate forms are saved independently.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostics",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostics describe saved configuration and recognized duplicate-module names, not a live visitor’s consent or proof of delivery. Verify the real storefront/network and the vendor account. A missing recognized duplicate is not proof that no theme/GTM/third-party duplicate exists.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update check",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Check the latest stable GitHub release metadata. It does not download or install code. The installed version, latest version and UTC check time are different values; unavailable is not the same as up to date. Install only the release installation ZIP with its SHA256.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.",
+      "default": "Default",
+      "expected": "What to enter / choose",
+      "choices": "Available choices",
+      "on": "On",
+      "off": "Off",
+      "empty": "Empty",
+      "action": "Action; no saved value",
+      "dynamic": "Depends on the shop / selected language"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

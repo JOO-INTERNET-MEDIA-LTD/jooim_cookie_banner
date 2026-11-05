@@ -93,10 +93,11 @@
     googleListeners.slice().forEach(function (callback) { try { callback(Object.assign({}, state)); } catch (ignored) {} });
     if (!settings.gtm && settings.googleOwner !== 'disabled') w.gtag('consent', 'update', state);
     w.dataLayer.push({event: 'joobox_consent_update', joobox_consent: Object.assign({}, state), joobox_consent_mode: settings.mode});
+    // Establish the GTM container queue before consumers publish their first events.
+    loadContainer();
     apply();
     subscribers.slice().forEach(function (item) { try { item.callback(stateSnapshot(), {source:'joobox', shop:settings.shop, conflict:conflict}); } catch (ignored) {} });
     w.dispatchEvent(new CustomEvent('joobox:consent', {detail: snapshot()}));
-    loadContainer();
   }
   function cleanup(previous) {
     var revokedAnalytics = previous.analytics_storage === 'granted' && !allowed('analytics');
@@ -144,7 +145,8 @@
       }
     } catch (ignored) {}
     w.dispatchEvent(new CustomEvent('joobox:decision', {detail:{receipt:Object.assign({},receipt),action:withdrawn===true?'withdraw':(['accept','reject','save'].indexOf(action)!==-1?action:'change')}}));
-    changed(previous, persistence !== 'memory');
+    // Explicit choices update participating integrations in place; do not interrupt regrant.
+    changed(previous, false);
   }
   function refresh() {
     var next = read();

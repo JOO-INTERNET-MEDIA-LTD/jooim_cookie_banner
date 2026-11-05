@@ -80,5 +80,1474 @@
       "title": "Autor und Support",
       "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Einstellungen",
+        "fields": [
+          {
+            "name": "joo_google_enabled",
+            "label": "Signale für Google Consent Mode v2 senden",
+            "type": "switch",
+            "default": true,
+            "meaning": "signals",
+            "text": "Ein: Das native Banner veröffentlicht Google-Einwilligungsvorgaben und Aktualisierungen. Aus: Eine andere gezielt konfigurierte Integration muss diese Befehle verantworten. Es darf nur einen Verantwortlichen geben; Ausschalten erteilt Google keine Erlaubnis und deaktiviert nicht die Kategorieentscheidungen des Banners.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_redaction",
+            "label": "Schwärzung von Werbedaten",
+            "type": "switch",
+            "default": true,
+            "meaning": "redaction",
+            "text": "Ein: Fordern Sie bei verweigerter Werbespeicherung die Schwärzung von Google-Werbedaten an. Empfohlene Vorgabe. Aus: Dieses zusätzliche Google-Flag wird nicht angefordert. Es ersetzt weder die Einwilligung noch löscht es bereits gesendete Daten.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_passthrough",
+            "label": "URL-Datenweitergabe",
+            "type": "switch",
+            "default": false,
+            "meaning": "passthrough",
+            "text": "Ein: Erlauben Sie Google URL passthrough, Attributionsinformationen gemäß dessen Regeln über Links weiterzugeben. Aus: Fordern Sie dieses Verhalten nicht an. Lassen Sie dies ausgeschaltet, sofern Sie die URL-/Datenschutzfolgen nicht verstehen und es nicht für Ihre Google-Einrichtung benötigen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_source",
+            "label": "Einwilligungsquelle",
+            "type": "select",
+            "default": "joobox",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (nativer Joobox oder geprüftes Cookiebot)",
+                "meaning": "auto",
+                "text": "Verwenden Sie zuerst die vorhandene native JOObox-API, andernfalls einen eindeutig erkannten Cookiebot. Wählen Sie dies für die standardmäßige integrierte Einrichtung; keiner der beiden Einwilligungsmanager wird dadurch installiert.",
+                "text_language": "de"
+              },
+              {
+                "value": "joobox",
+                "label": "DSGVO-Cookie-Einwilligung und Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlangen Sie das JOObox-Cookie-Banner und dessen tatsächliche Einwilligungsentscheidung. Wählen Sie dies, wenn dieses Banner die Einwilligung verwaltet; ist seine API nicht verfügbar, bleibt optionales Tracking gesperrt.",
+                "text_language": "de"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Verwenden Sie den separat installierten Cookiebot und dessen ausdrückliche Kategorieentscheidungen. JOObox zeigt kein zweites natives Banner an und übernimmt nicht die Google-Einwilligungsbefehle von Cookiebot. Konfigurieren und testen Sie Cookiebot separat.",
+                "text_language": "de"
+              },
+              {
+                "value": "custom",
+                "label": "Eigener CMP-Adapter",
+                "meaning": "custom",
+                "text": "Verwenden Sie eine andere CMP ausschließlich über einen gezielt implementierten Adapter, der ihre verifizierten Entscheidungen veröffentlicht. Dies richtet sich an Integratoren und ist keine automatische Erkennung beliebiger Cookie-Plugins. Ohne Adapter, der Entscheidungen veröffentlicht, bleibt Tracking gesperrt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie den tatsächlich vom Shop verwendeten Einwilligungsmanager und dieselbe Quelle in zusammenarbeitenden Modulen. Eine fehlende oder widersprüchliche Quelle hält optionales Tracking gesperrt; wählen Sie keine andere Quelle, nur um Messungen zu erzwingen.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_google_mode",
+            "label": "Google-Modus",
+            "type": "select",
+            "default": "basic",
+            "meaning": "mode",
+            "options": [
+              {
+                "value": "basic",
+                "label": "Basis (empfohlen)",
+                "meaning": "basic",
+                "text": "Halten Sie beteiligte Google-Messungen bis zur entsprechenden Einwilligung gesperrt. Empfohlener Ausgangspunkt, wenn vor Einwilligung keine optionalen Google-Messungen stattfinden sollen.",
+                "text_language": "de"
+              },
+              {
+                "value": "advanced",
+                "label": "Erweitert (Messung ohne Cookies)",
+                "meaning": "advanced",
+                "text": "Erlauben Sie eingeschränkte Google-Anfragen ohne Cookies vor optionaler Einwilligung. Zusätzliche Bestätigung und ein zutreffender Besucherhinweis sind erforderlich. Dies bedeutet nicht, dass vor Einwilligung keine Netzwerkanfragen erfolgen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie, was beteiligte Google-Tags vor optionaler Einwilligung tun dürfen. Dieser Schalter erteilt keine Analyse- oder Marketingeinwilligung für Besucher. Heureka und Meta benötigen weiterhin die jeweiligen Kategorieeinwilligungen.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_policy",
+            "label": "HTTPS-URL der Cookie-Richtlinie",
+            "type": "url",
+            "default": "",
+            "meaning": "policy",
+            "expected": "https://example.org/cookies",
+            "text": "Geben Sie die vollständige HTTPS-URL der Cookie-Richtlinie dieses Shops ein, beispielsweise https://example.org/cookies. Das Banner verlinkt darauf; dieses Feld schreibt die Richtlinie nicht für Sie. Beschreiben Sie die tatsächlichen Anbieter, Zwecke und Speicherungen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_revision",
+            "label": "Richtlinienversion",
+            "type": "number",
+            "default": 1,
+            "meaning": "revision",
+            "expected": "1–2147483647",
+            "text": "Geben Sie eine positive ganze Zahl ein. Erhöhen Sie sie bei Änderungen an Anbietern oder Zwecken, damit ältere gespeicherte Entscheidungen bei späteren Seitenaufrufen verworfen werden und Besucher erneut wählen. Rein optische Farbänderungen erfordern für sich keine neue Revision.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_gtm",
+            "label": "Optionale GTM-Container-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "gtm",
+            "expected": "GTM-ABC1234",
+            "text": "Optional: Geben Sie die GTM-Container-ID mit GTM- ein, keine Mess-ID mit G-. Für direkte Google-Tag-Integration leer lassen. Konfigurieren Sie die native Einwilligungsvorlage und Tags in GTM separat; laden Sie denselben Container nicht zusätzlich im Theme.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_wait",
+            "label": "Wartezeit auf Einwilligung (Millisekunden, 0–2000)",
+            "type": "number",
+            "default": 500,
+            "meaning": "wait",
+            "expected": "0–2000 ms",
+            "text": "Geben Sie 0–2000 Millisekunden ein; Standard 500. Google kann vor der Messung kurz auf wiederhergestellte Einwilligungen warten. Dies verzögert weder das Banner noch wartet es unbegrenzt auf eine Besucherentscheidung. Behalten Sie die Vorgabe bei, sofern Tests keinen Änderungsgrund zeigen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_advanced_confirm",
+            "label": "Ich erlaube im erweiterten Modus die Google-Messung ohne Cookies vor der optionalen Einwilligung.",
+            "type": "switch",
+            "default": false,
+            "meaning": "confirm_advanced",
+            "text": "Aktivieren Sie dies erst, nachdem Sie bewusst Erweitert gewählt und die Wirkung geprüft haben. Ohne Bestätigung verweigert das Modul das Speichern von Erweitert. Dies ist die Bestätigung des Administrators, keine Einwilligung des Besuchers.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_inventory[*]",
+            "label": "Zwecke, Anbieter, Cookie-Namen und Speicherdauer",
+            "type": "textarea",
+            "default": "",
+            "meaning": "inventory",
+            "text": "Beschreiben Sie für jede Shopsprache tatsächliche Zwecke, Anbieter, Cookie-/Speichernamen und Laufzeiten. Verwenden Sie lesbaren Klartext, keinen Trackingcode. Bei fehlendem Inhalt wird auf die Standardsprache des Shops zurückgegriffen; halten Sie alle relevanten Übersetzungen korrekt.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "texts",
+        "title": "Shop-Texte",
+        "fields": [
+          {
+            "name": "joo_language_picker",
+            "label": "Sprache",
+            "type": "select",
+            "default": null,
+            "meaning": "text_language",
+            "text": "Wählen Sie die installierte Shopsprache, die Sie bearbeiten möchten. Beim Speichern ihres Formulars werden nur die Texte dieser Sprache im Shop geändert; die Sprachauswahl übersetzt Texte nicht automatisch.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[title]",
+            "label": "Überschrift",
+            "type": "text",
+            "default": "Ihre Cookie-Auswahl",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[message]",
+            "label": "Einwilligungstext",
+            "type": "textarea",
+            "default": "Notwendiger Speicher ermöglicht den Shopbetrieb. Optionaler Speicher bleibt bis zu Ihrer Auswahl deaktiviert. Zwecke und Anbieter finden Sie in der Cookie-Richtlinie. Sie können Ihre Einwilligung jederzeit über die Fußzeile ablehnen, ändern oder widerrufen.",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[accept]",
+            "label": "Schaltfläche: Alle akzeptieren",
+            "type": "text",
+            "default": "Alle akzeptieren",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[reject]",
+            "label": "Schaltfläche: Optionale ablehnen",
+            "type": "text",
+            "default": "Optionale ablehnen",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[save]",
+            "label": "Schaltfläche: Auswahl speichern",
+            "type": "text",
+            "default": "Auswahl speichern",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[settings]",
+            "label": "Schaltfläche: Cookie-Einstellungen",
+            "type": "text",
+            "default": "Cookie-Einstellungen",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[withdraw]",
+            "label": "Schaltfläche: Einwilligung widerrufen",
+            "type": "text",
+            "default": "Einwilligung widerrufen",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[necessary]",
+            "label": "Kategorie: Notwendig — immer aktiv",
+            "type": "text",
+            "default": "Notwendig — immer aktiv",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[preferences]",
+            "label": "Kategorie: Präferenzen",
+            "type": "text",
+            "default": "Präferenzen",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[analytics]",
+            "label": "Kategorie: Statistik",
+            "type": "text",
+            "default": "Statistik",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[marketing]",
+            "label": "Kategorie: Marketing",
+            "type": "text",
+            "default": "Marketing",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[policy]",
+            "label": "Link: Cookie-Richtlinie und Anbieter",
+            "type": "text",
+            "default": "Cookie-Richtlinie und Anbieter",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[close]",
+            "label": "Schaltfläche: Ohne Speichern schließen",
+            "type": "text",
+            "default": "Ohne Speichern schließen",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[attribution]",
+            "label": "Attributionstext in der Fußzeile",
+            "type": "text",
+            "default": "PrestaShop-Modul von",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_user_data]",
+            "label": "Kategorie: Nutzerdaten für Werbung an Google senden",
+            "type": "text",
+            "default": "Nutzerdaten für Werbung an Google senden",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[ad_personalization]",
+            "label": "Kategorie: Personalisierte Werbung durch Google",
+            "type": "text",
+            "default": "Personalisierte Werbung durch Google",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[advanced_notice]",
+            "label": "Hinweis zum erweiterten Modus",
+            "type": "textarea",
+            "default": "Google kann vor Ihrer Auswahl eingeschränkt ohne Cookies messen. Optionale Cookies bleiben bis zu Ihrer Einwilligung deaktiviert.",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_error]",
+            "label": "Fehlermeldung zur Aufzeichnung",
+            "type": "textarea",
+            "default": "Ihre Auswahl ist in diesem Browser gespeichert, der Einwilligungsnachweis konnte jedoch nicht gesendet werden.",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_texts[recording_retry]",
+            "label": "Schaltfläche zum erneuten Aufzeichnen",
+            "type": "text",
+            "default": "Aufzeichnung erneut senden",
+            "meaning": "text",
+            "text": "Bearbeiten Sie den angezeigten Text für diese Beschriftung oder Nachricht. Eine kurze Schaltflächenbeschriftung sollte ihre Aktion klar beschreiben; längere Klartexte sind für Erklärungen vorgesehen. Leer verwendet die mitgelieferten Sprachvorgaben. Textänderungen ändern die Einwilligungslogik nicht; der erforderliche joobox.eu-Link bleibt bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_reset_texts",
+            "label": "Standardtexte wiederherstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_text",
+            "text": "Stellen Sie die mitgelieferten Texte des ausgewählten Shops und der Sprache wieder her, indem Sie deren individuelle Textüberschreibungen entfernen. Andere Sprachen und Google-Einstellungen bleiben unverändert. Speichern/Wiederherstellen erhöht die Richtlinienrevision nicht automatisch.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "title": "Erscheinungsbild",
+        "fields": [
+          {
+            "name": "joo_appearance[preset]",
+            "label": "Farbvorlage",
+            "type": "select",
+            "default": "light",
+            "meaning": "preset",
+            "options": [
+              {
+                "value": "light",
+                "label": "Hell",
+                "meaning": "light",
+                "text": "Beginnen Sie mit hellen Hintergründen und dunklem Text.",
+                "text_language": "de"
+              },
+              {
+                "value": "dark",
+                "label": "Dunkel",
+                "meaning": "dark",
+                "text": "Beginnen Sie mit dunklen Hintergründen und hellem Text.",
+                "text_language": "de"
+              },
+              {
+                "value": "custom",
+                "label": "Benutzerdefiniert",
+                "meaning": "custom_palette",
+                "text": "Verwenden Sie eigene Farben; prüfen Sie den Kontrast im normalen Zustand, beim Darüberfahren und bei Tastaturfokus.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie eine Ausgangsfarbpalette. Hell oder Dunkel lädt die jeweilige Palette in den Editor; Benutzerdefiniert behält individuell gewählte Farben. Prüfen Sie die Vorschau und speichern Sie das Erscheinungsbild, um Änderungen anzuwenden. Keine Palette ändert die erforderlichen Einwilligungen.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[position]",
+            "label": "Bannerposition",
+            "type": "select",
+            "default": "bottom",
+            "meaning": "position",
+            "options": [
+              {
+                "value": "bottom",
+                "label": "Unten",
+                "meaning": "bottom",
+                "text": "Platzieren Sie das Banner unten.",
+                "text_language": "de"
+              },
+              {
+                "value": "top",
+                "label": "Oben",
+                "meaning": "top",
+                "text": "Platzieren Sie das Banner oben.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie, ob das Banner oben oder unten im sichtbaren Bereich sitzt. Dies ändert nur die Position; prüfen Sie, dass Navigation oder Bedienelemente des Bestellvorgangs nicht verdeckt werden.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[layout]",
+            "label": "Bannerlayout",
+            "type": "select",
+            "default": "bar",
+            "meaning": "layout",
+            "options": [
+              {
+                "value": "bar",
+                "label": "Volle Breite",
+                "meaning": "bar",
+                "text": "Verwenden Sie ein Banner über die verfügbare Breite.",
+                "text_language": "de"
+              },
+              {
+                "value": "card",
+                "label": "Karte",
+                "meaning": "card",
+                "text": "Verwenden Sie eine kompakte schwebende Karte.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie einen Balken über die volle Breite oder eine kleinere Karte. Dies ändert die Bannerform, nicht die verfügbaren Einwilligungsoptionen. Testen Sie lange Übersetzungen auf Mobilgeräten.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[spacing]",
+            "label": "Abstände",
+            "type": "select",
+            "default": "standard",
+            "meaning": "spacing",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard",
+                "meaning": "standard",
+                "text": "Verwenden Sie normale Abstände.",
+                "text_language": "de"
+              },
+              {
+                "value": "compact",
+                "label": "Kompakt",
+                "meaning": "compact",
+                "text": "Verwenden Sie kleinere Abstände.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie Standardabstände für Lesbarkeit oder kompakte Abstände für ein kleineres Banner. Text und Bedienelemente sollten angenehm lesbar und bedienbar bleiben.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[buttons]",
+            "label": "Schaltflächenanordnung",
+            "type": "select",
+            "default": "wrap",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Umbrechen",
+                "meaning": "wrap",
+                "text": "Platzieren Sie Schaltflächen nebeneinander, soweit Platz vorhanden ist; bei Bedarf erfolgt ein Zeilenumbruch.",
+                "text_language": "de"
+              },
+              {
+                "value": "stack",
+                "label": "Untereinander",
+                "meaning": "stack",
+                "text": "Platzieren Sie Schaltflächen untereinander. Auf Mobilgeräten ist dies häufig leichter lesbar.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die Anordnung der Aktionsschaltflächen. Mobile Schaltflächen ist eine getrennte Auswahl für schmale Bildschirme. Zustimmen und Ablehnen sollten gleichermaßen auffindbar bleiben.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[mobile_buttons]",
+            "label": "Mobile Schaltflächen",
+            "type": "select",
+            "default": "stack",
+            "meaning": "arrangement",
+            "options": [
+              {
+                "value": "wrap",
+                "label": "Umbrechen",
+                "meaning": "wrap",
+                "text": "Platzieren Sie Schaltflächen nebeneinander, soweit Platz vorhanden ist; bei Bedarf erfolgt ein Zeilenumbruch.",
+                "text_language": "de"
+              },
+              {
+                "value": "stack",
+                "label": "Untereinander",
+                "meaning": "stack",
+                "text": "Platzieren Sie Schaltflächen untereinander. Auf Mobilgeräten ist dies häufig leichter lesbar.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die Anordnung der Aktionsschaltflächen. Mobile Schaltflächen ist eine getrennte Auswahl für schmale Bildschirme. Zustimmen und Ablehnen sollten gleichermaßen auffindbar bleiben.",
+            "text_language": "de"
+          },
+          {
+            "name": "joo_appearance[radius]",
+            "label": "Rahmenradius",
+            "type": "number",
+            "default": 10,
+            "meaning": "radius",
+            "expected": "0–32 px",
+            "text": "Stellen Sie die Eckenrundung in Pixeln ein. 0 bedeutet eckige Ecken; größere Werte runden stärker. Dies ist ausschließlich eine optische Einstellung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[button_radius]",
+            "label": "Schaltflächenradius",
+            "type": "number",
+            "default": 6,
+            "meaning": "radius",
+            "expected": "0–24 px",
+            "text": "Stellen Sie die Eckenrundung in Pixeln ein. 0 bedeutet eckige Ecken; größere Werte runden stärker. Dies ist ausschließlich eine optische Einstellung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[border_width]",
+            "label": "Rahmenbreite",
+            "type": "number",
+            "default": 1,
+            "meaning": "border_width",
+            "expected": "0–4 px",
+            "text": "Stellen Sie die sichtbare Rahmenstärke in Pixeln ein. 0 blendet den Rahmen aus, entfernt aber keine Tastaturfokusanzeigen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[overlay_opacity]",
+            "label": "Deckkraft der Überlagerung",
+            "type": "number",
+            "default": 50,
+            "meaning": "opacity",
+            "expected": "0–90 %",
+            "text": "Stellen Sie die Verdunklung der Seitenüberlagerung hinter dem Einstellungsdialog in Prozent ein. Höhere Werte verdecken mehr von der Seite; beeinträchtigen Sie nicht die Lesbarkeit des Dialogtexts.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_bg]",
+            "label": "Banner — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_text]",
+            "label": "Banner — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_secondary]",
+            "label": "Banner — Sekundärtext",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_heading]",
+            "label": "Banner — Überschrift",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[banner_border]",
+            "label": "Banner — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_bg]",
+            "label": "Dialog — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_text]",
+            "label": "Dialog — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_secondary]",
+            "label": "Dialog — Sekundärtext",
+            "type": "color",
+            "default": "#536B7D",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_heading]",
+            "label": "Dialog — Überschrift",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_border]",
+            "label": "Dialog — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_overlay]",
+            "label": "Dialog — Überlagerung",
+            "type": "color",
+            "default": "#000000",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[dialog_category]",
+            "label": "Dialog — Kategorieüberschriften",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link]",
+            "label": "Links und Bedienelemente — Links",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_hover]",
+            "label": "Links und Bedienelemente — Link beim Darüberfahren",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[link_focus]",
+            "label": "Links und Bedienelemente — Linkfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_active]",
+            "label": "Links und Bedienelemente — Aktives Bedienelement",
+            "type": "color",
+            "default": "#005493",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_inactive]",
+            "label": "Links und Bedienelemente — Inaktives Bedienelement",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_border]",
+            "label": "Links und Bedienelemente — Rahmen des Bedienelements",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_focus]",
+            "label": "Links und Bedienelemente — Fokus des Bedienelements",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[control_disabled]",
+            "label": "Links und Bedienelemente — Deaktiviertes Bedienelement",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_bg]",
+            "label": "Alle akzeptieren — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_text]",
+            "label": "Alle akzeptieren — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_border]",
+            "label": "Alle akzeptieren — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_bg]",
+            "label": "Alle akzeptieren — Hintergrund bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_text]",
+            "label": "Alle akzeptieren — Text bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_hover_border]",
+            "label": "Alle akzeptieren — Rahmen bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[accept_focus]",
+            "label": "Alle akzeptieren — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_bg]",
+            "label": "Optionale ablehnen — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_text]",
+            "label": "Optionale ablehnen — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_border]",
+            "label": "Optionale ablehnen — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_bg]",
+            "label": "Optionale ablehnen — Hintergrund bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_text]",
+            "label": "Optionale ablehnen — Text bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_hover_border]",
+            "label": "Optionale ablehnen — Rahmen bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[reject_focus]",
+            "label": "Optionale ablehnen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_bg]",
+            "label": "Auswahl speichern — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_text]",
+            "label": "Auswahl speichern — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_border]",
+            "label": "Auswahl speichern — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_bg]",
+            "label": "Auswahl speichern — Hintergrund bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_text]",
+            "label": "Auswahl speichern — Text bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_hover_border]",
+            "label": "Auswahl speichern — Rahmen bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[save_focus]",
+            "label": "Auswahl speichern — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_bg]",
+            "label": "Cookie-Einstellungen — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_text]",
+            "label": "Cookie-Einstellungen — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_border]",
+            "label": "Cookie-Einstellungen — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_bg]",
+            "label": "Cookie-Einstellungen — Hintergrund bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_text]",
+            "label": "Cookie-Einstellungen — Text bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_hover_border]",
+            "label": "Cookie-Einstellungen — Rahmen bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[open_focus]",
+            "label": "Cookie-Einstellungen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_bg]",
+            "label": "Ohne Speichern schließen — Hintergrund",
+            "type": "color",
+            "default": "#FFFFFF",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_text]",
+            "label": "Ohne Speichern schließen — Haupttext",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_border]",
+            "label": "Ohne Speichern schließen — Rahmen",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_bg]",
+            "label": "Ohne Speichern schließen — Hintergrund bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#E7F0F5",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_text]",
+            "label": "Ohne Speichern schließen — Text bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#172B3A",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_hover_border]",
+            "label": "Ohne Speichern schließen — Rahmen bei Mauszeigerkontakt",
+            "type": "color",
+            "default": "#637785",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_appearance[close_focus]",
+            "label": "Ohne Speichern schließen — Tastaturfokus",
+            "type": "color",
+            "default": "#005FCC",
+            "meaning": "color",
+            "expected": "#RRGGBB",
+            "text": "Wählen Sie eine Farbe oder geben Sie #RRGGBB ein, beispielsweise #123047, für die benannte Komponente und den Zustand. Hintergrund/Text/Rahmen betreffen diese Flächen; Hover gilt unter dem Mauszeiger; Fokus kennzeichnet Tastaturnavigation. Prüfen Sie alle Zustände in der Vorschau und erhalten Sie die Lesbarkeit; eine Warnung ist ein Hinweis, keine automatische Korrektur.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@reset_color",
+            "label": "Farbe zurücksetzen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_color",
+            "text": "Setzen Sie diese einzelne Farbe im Editor auf die aktuelle Voreinstellung zurück. Speichern Sie das Erscheinungsbild, um die bearbeiteten Farben zu veröffentlichen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_reset_appearance",
+            "label": "Standarddarstellung wiederherstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "reset_appearance",
+            "text": "Stellen Sie nach Bestätigung alle Erscheinungsbildeinstellungen dieses Shops auf die Vorgaben zurück. Dies ersetzt individuelle Farben und Geometrie, nicht Einwilligungsnachweise, Richtlinieneinstellungen oder Shoptexte.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@preview-size",
+            "label": "Vorschaugröße",
+            "type": "select",
+            "default": "desktop",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "desktop",
+                "label": "Desktop",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              },
+              {
+                "value": "mobile",
+                "label": "Mobil",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+            "text_language": "de"
+          },
+          {
+            "name": "@preview-surface",
+            "label": "Vorschaubereich",
+            "type": "select",
+            "default": "banner",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "banner",
+                "label": "Banner",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              },
+              {
+                "value": "dialog",
+                "label": "Dialog",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+            "text_language": "de"
+          },
+          {
+            "name": "@preview-state",
+            "label": "Vorschauzustand",
+            "type": "select",
+            "default": "normal",
+            "meaning": "preview",
+            "options": [
+              {
+                "value": "normal",
+                "label": "Normal",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              },
+              {
+                "value": "hover",
+                "label": "Darüberfahren",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              },
+              {
+                "value": "focus",
+                "label": "Fokus",
+                "meaning": "preview",
+                "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Vorschausteuerungen simulieren nur Größe, Komponente oder Zustand im Editor. Sie speichern keine Präferenz und senden kein Tracking. Prüfen Sie mit Desktop/Mobil, Banner/Dialog und Normal/Hover/Tastaturfokus jede Ansicht.",
+            "text_language": "de"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "title": "Einwilligung",
+        "fields": [
+          {
+            "name": "joo_audit_enabled",
+            "label": "Einwilligungsentscheidungen aufzeichnen",
+            "type": "switch",
+            "default": false,
+            "meaning": "record",
+            "text": "Ein: Zeichnen Sie neue ausdrückliche Entscheidungen des nativen Banners für den ausgewählten Shop auf. Speichern Sie einmal, um das Journal zu initialisieren. Aus: Beenden Sie neue Aufzeichnungen, erhalten Sie aber nicht abgelaufene Nachweise. Frühere Entscheidungen können nicht rekonstruiert werden. Eine Browserreferenz ist keine verifizierte persönliche Identität; eine Deinstallation löscht das Journal.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_retention",
+            "label": "Aufbewahrungstage",
+            "type": "number",
+            "default": 180,
+            "meaning": "retention",
+            "expected": "30–730",
+            "text": "Geben Sie 30–730 Tage ein; Standard 180. Ältere Nachweise werden bei Modulaktivität entfernt, nicht durch einen garantierten Hintergrundzeitplan. Wählen Sie einen Zeitraum passend zur dokumentierten Aufbewahrungsrichtlinie des Shops und schützen Sie Exporte gesondert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_from",
+            "label": "Von (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wählen Sie das erste und letzte einzuschließende UTC-Datum. Das Intervall schließt beide Daten ein und darf höchstens 367 Kalendertage umfassen. Verwenden Sie bei großen Exporten ein kleineres Intervall.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_to",
+            "label": "Bis (UTC)",
+            "type": "date",
+            "default": null,
+            "meaning": "dates",
+            "expected": "YYYY-MM-DD",
+            "text": "Wählen Sie das erste und letzte einzuschließende UTC-Datum. Das Intervall schließt beide Daten ein und darf höchstens 367 Kalendertage umfassen. Verwenden Sie bei großen Exporten ein kleineres Intervall.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "joo_export_consent",
+            "label": "CSV herunterladen",
+            "type": "action",
+            "default": null,
+            "meaning": "csv",
+            "text": "Laden Sie nur Nachweise für den ausgewählten Shop und Datumsbereich herunter. CSV enthält Browserreferenzen, gegebenenfalls die Kunden-ID beim Empfang, Entscheidungen und Richtlinienmomentaufnahmen; behandeln Sie es als personenbezogene Daten. Herunterladen entfernt keine Nachweise. Entscheidungen externer CMPs werden hier nicht aufgezeichnet.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "modules",
+        "title": "Modulliste",
+        "fields": [
+          {
+            "name": "joo_modules[*]",
+            "label": "Kategorie",
+            "type": "select",
+            "default": "unassigned",
+            "meaning": "classification",
+            "options": [
+              {
+                "value": "unassigned",
+                "label": "Nicht zugeordnet",
+                "meaning": "unassigned",
+                "text": "Keine Kategorie zugewiesen; die Kategoriehilfe startet keine unbekannte oder nicht zugewiesene optionale Integration.",
+                "text_language": "de"
+              },
+              {
+                "value": "necessary",
+                "label": "Notwendig — immer aktiv",
+                "meaning": "necessary",
+                "text": "Über die Hilfe immer aktiv. Nur für unbedingt erforderliche Shopfunktionen verwenden, niemals zur Umgehung optionaler Analyseeinwilligung. Das Banner selbst bleibt Erforderlich.",
+                "text_language": "de"
+              },
+              {
+                "value": "preferences",
+                "label": "Präferenzen",
+                "meaning": "preferences",
+                "text": "Starten Sie die verbundene Integration erst nach Einwilligung in die Kategorie Präferenzen.",
+                "text_language": "de"
+              },
+              {
+                "value": "analytics",
+                "label": "Statistik",
+                "meaning": "analytics",
+                "text": "Starten Sie die verbundene Integration erst nach Analyseeinwilligung. Dies erteilt keine Marketingerlaubnis.",
+                "text_language": "de"
+              },
+              {
+                "value": "marketing",
+                "label": "Marketing",
+                "meaning": "marketing",
+                "text": "Starten Sie die verbundene Integration erst nach Marketingeinwilligung. Google ad_user_data und ad_personalization bleiben getrennte Besucherentscheidungen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie eine Kategorie für das ausgewählte Modul und speichern Sie anschließend die Modulliste. Die Zuordnung steuert Integrationen an der Einwilligungs-API, keine beliebigen Modul-Hooks. Änderungen erhöhen die Richtlinienrevision und erfordern neue Entscheidungen. GA4/Heureka benötigen auch nach Neuzuordnung Analyse- und Meta Marketingeinwilligung.",
+            "text_language": "de"
+          },
+          {
+            "name": "@module_board",
+            "label": "Modulliste",
+            "type": "action",
+            "default": null,
+            "meaning": "module_move",
+            "text": "Suchen Sie nach Modulname oder Kennung, wählen Sie seine Karte und anschließend Hier zuweisen neben einer Kategorie. Entfernen/Zurück zur Liste hebt die Zuordnung auf; Speichern übernimmt Änderungen. Suchen und Verschieben allein speichert nichts.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern übernimmt das aktuelle Formular für den ausgewählten Shop; allein das Ändern eines Schalters oder einer Auswahl speichert nichts. In GA4 werden Messung, Bestellungen und Erweitert gemeinsam gespeichert; die getrennten Bannerformulare werden unabhängig gespeichert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnose",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosen beschreiben gespeicherte Konfiguration und erkannte Namen doppelter Module, nicht die Einwilligung eines aktuellen Besuchers oder einen Zustellnachweis. Prüfen Sie den tatsächlichen Shop, Netzwerkverkehr und das Anbieterkonto. Das Fehlen eines erkannten Duplikats beweist nicht, dass keine Duplikate in Theme, GTM oder Drittanbieterintegrationen existieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update-Prüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
