@@ -31,12 +31,12 @@ check(strpos($html,'id="joo-tab-settings"')!==false&&strpos($html,'id="joo-tab-t
 $dom = new DOMDocument();
 libxml_use_internal_errors(true); $dom->loadHTML('<?xml encoding="utf-8" ?>'.$html); libxml_clear_errors();
 $xpath = new DOMXPath($dom);
-check($module->displayName==='GDPR Cookie Consent & Google Consent Mode v2','Correct module display name');
+check($module->displayName==='Cookie Consent Management','Correct module display name');
 check($xpath->query('//form[@data-joo-language="1"]//input[@type="text"]')->length===16,'Short labels use single-line inputs');
 check($xpath->query('//form[@data-joo-language="1"]//textarea')->length===3,'Only long messages use textareas');
 check($xpath->query('//form[@data-joo-language="1"]//input[@name="joo_texts[accept]"]')->item(0)->getAttribute('value')==='Accept all','English default prefilled');
 check($xpath->query('//form[@data-joo-language="2"]//input[@name="joo_texts[accept]"]')->item(0)->getAttribute('value')==='Prijať všetky','Selected-language default prefilled');
 preg_match_all('/\bid="([^"]+)"/',$html,$ids);check(count($ids[1])===count(array_unique($ids[1])),'Form controls have unique IDs across languages');
-check($module->version==='1.02.01'&&version_compare($module->version,'1.1.0','>'),'Approved patch version sorts after published 1.1.0');
+check($module->version==='1.02.02'&&version_compare($module->version,'1.1.0','>'),'Approved patch version sorts after published 1.1.0');
 $module->uninstall();check(!isset(Configuration::$data[1]['JOO_CB_TEXTS']),'Uninstall removes custom texts');
 echo "PASS storefront text persistence, fallback, reset, shop/language isolation, validation, XSS, CSRF, permissions and tabs\n";

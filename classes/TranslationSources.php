@@ -104,8 +104,8 @@ class JooimCookieBannerTranslationSources
         $translator->trans('Joobox Cookie Banner', [], 'Modules.Jooimcookiebanner.Admin');
         $translator->trans('jooim Cookie banner', [], 'Modules.Jooimcookiebanner.Admin');
         $translator->trans('Restore default texts', [], 'Modules.Jooimcookiebanner.Admin');
-        $translator->trans('GDPR Cookie Consent & Google Consent Mode v2', [], 'Modules.Jooimcookiebanner.Admin');
-        $translator->trans('Manage visitor cookie preferences, analytics and marketing consent, with Google Consent Mode v2 support and integrations for compatible tracking modules.', [], 'Modules.Jooimcookiebanner.Admin');
+        $translator->trans('Cookie Consent Management', [], 'Modules.Jooimcookiebanner.Admin');
+        $translator->trans('Manage cookie consent and withdrawal, record consent decisions, and integrate with Google Consent Mode v2.', [], 'Modules.Jooimcookiebanner.Admin');
         $translator->trans('Invalid appearance settings. Use HEX colors and values within the allowed ranges.', [], 'Modules.Jooimcookiebanner.Admin');
         $translator->trans('Appearance saved for this shop.', [], 'Modules.Jooimcookiebanner.Admin');
         $translator->trans('Appearance & Colors', [], 'Modules.Jooimcookiebanner.Admin');

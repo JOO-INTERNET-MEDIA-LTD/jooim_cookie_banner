@@ -5,15 +5,15 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 DATA=Path(__file__).with_name('locales.json')
 SECTIONS=['overview','features','requirements','platforms','installation','configuration','consent','usage','verification','troubleshooting','limitations','faq','updates','license','support']
-NAMES={'jooim_cookie_banner':'GDPR Cookie Consent & Google Consent Mode v2','jooim_ga4_v2':'Google Analytics 4 – Ecommerce Tracking','jooim_heureka_conversion':'Heureka Conversion Tracking'}
-MODULE=next(n for n in NAMES if (ROOT/(n+'.php')).exists())
+MODULE='jooim_cookie_banner'
 VERSION=re.search(r"\$this->version = '([^']+)'",(ROOT/(MODULE+'.php')).read_text()).group(1)
 ALIASES={'en-us':'en','en-ca':'en','en-ie':'en','fr-fr':'fr','fr-be':'fr','fr-ca':'fr','fr-lu':'fr','de-de':'de','de-be':'de','de-lu':'de','nl-nl':'nl','nl-be':'nl','lb-lu':'lb','nb-no':'nb','no':'nb','nn':'nb','nn-no':'nb','is-is':'is'}
 def target(lang):return 'README.md' if lang=='en' else 'README.'+lang+'.md'
 def render(data,lang):
  entry=data[lang];common=entry['common'];specific=entry['modules'][MODULE];nav=' · '.join('['+data[code]['name']+']('+target(code)+')' for code in data)
  regional=' · '.join('`'+code+'` → ['+data[lang]['name']+']('+target(lang)+')' for code,lang in ALIASES.items())
- lines=['# '+NAMES[MODULE],'',nav,'',regional,'','`'+MODULE+'` · `'+VERSION+'`','',common['scope'],'']
+ metadata=json.loads((ROOT/'translations'/(lang+'.json')).read_text())
+ lines=['# '+metadata['module_name'],'',metadata['module_description'],'',nav,'',regional,'','`'+MODULE+'` · `'+VERSION+'`','',common['scope'],'']
  for i,key in enumerate(SECTIONS):
   lines+=['<!-- user-guide:'+key+' -->','## '+entry['headings'][i],'']
   body=specific.get(key,common.get(key,''))
