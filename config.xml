@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
   <name>jooim_cookie_banner</name>
-  <displayName><![CDATA[GDPR Cookie Consent & Google Consent Mode v2]]></displayName>
-  <version><![CDATA[1.02.01]]></version>
-  <description><![CDATA[Manage visitor cookie preferences, analytics and marketing consent, with Google Consent Mode v2 support and integrations for compatible tracking modules.]]></description>
+  <displayName><![CDATA[Cookie Consent Management]]></displayName>
+  <version><![CDATA[1.02.02]]></version>
+  <description><![CDATA[Manage cookie consent and withdrawal, record consent decisions, and integrate with Google Consent Mode v2.]]></description>
   <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
   <tab><![CDATA[front_office_features]]></tab>
   <is_configurable>1</is_configurable>
